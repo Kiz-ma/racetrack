@@ -1,0 +1,47 @@
+const express = require('express');
+const expressLayouts = require('express-ejs-layouts');
+const app = express();
+
+// Serve static files from public directory
+app.use(express.static('public'));
+// Parse incoming JSON requests
+app.use(express.json());
+
+// Set templating engine to use EJS
+app.set('view engine', 'ejs');
+app.use(expressLayouts);
+
+app.set('layout', 'layouts/main');
+
+// Default landing page
+app.get('/', (req, res) => {
+    res.render('index', { title: 'Home Page' });
+});
+
+
+// Employee interfaces
+app.get('/front-desk', (req, res) => {
+    res.render('employee/front-desk', { title: 'Front Desk' });
+});
+app.get('/race-control', (req, res) => {
+    res.render('employee/race-control', { title: 'Race Control' });
+});
+app.get('/lap-line-tracker', (req, res) => {
+    res.render('employee/lap-line-tracker', { title: 'Lap-line Tracker' });
+});
+
+// Public displays
+app.get('/leader-board', (req, res) => {
+    res.render('public/leader-board', { title: 'Leader Board' });
+});
+app.get('/next-race', (req, res) => {
+    res.render('public/next-race', { title: 'Next Race' });
+});
+app.get('/race-countdown', (req, res) => {
+    res.render('public/race-countdown', { title: 'Race Countdown' });
+});
+app.get('/race-flags', (req, res) => {
+    res.render('public/race-flags', { title: 'Race Flags' });
+});
+
+module.exports = app;
