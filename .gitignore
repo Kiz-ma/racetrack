@@ -25,3 +25,4 @@ Thumbs.db
 # Build output (if you ever add a build step)
 dist/
 build/
+UI_elements/Logo.psd
