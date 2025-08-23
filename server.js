@@ -6,6 +6,7 @@ const app = require('./app')
 const port = 3000;
 
 // Load .env file
+//TEST COMMENT
 dotenv.config();
 
 // Create HTTP server
