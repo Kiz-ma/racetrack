@@ -1,21 +1,19 @@
-const express = require('express');
 const http = require('http');
 const socketIO = require('socket.io');
 const dotenv = require('dotenv');
+const app = require('./app')
+
+const port = 3000;
 
 // Load .env file
+//TEST COMMENT
 dotenv.config();
 
-const app = express();
+// Create HTTP server
 const server = http.createServer(app);
 const io = socketIO(server);
 
-app.get('/', (req, res) => {
-    res.send('<h1>Racetrack server is running!</h1>');
-});
-
-app.use(express.static('public'));
-
+// SocketIO events
 io.on('connection', (socket) => {
     console.log('A user connected');
     socket.emit('message', 'Welcome to the Racetrack!');
@@ -24,6 +22,6 @@ io.on('connection', (socket) => {
     });
 });
 
-server.listen(3000, () => {
-    console.log('Server running on http://localhost:3000');
+server.listen(port, () => {
+    console.log(`Server running on http://localhost:${port}`);
 });
