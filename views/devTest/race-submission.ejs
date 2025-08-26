@@ -1,0 +1,48 @@
+<h1>Create a New Race</h1>
+
+<form action="/api/races" method="POST">
+    <label for="name">Race Name:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="startTime">Start Time:</label>
+    <input type="datetime-local" id="startTime" name="startTime" required />
+
+    <h3>Assign Racers (max 8)</h3>
+    <div id="racers"></div>
+
+    <button type="button" onclick="addRacer()">+ Add Racer</button>
+    <button type="submit">Create Race</button>
+</form>
+
+<script>
+    let racerCount = 0;
+    let allRacers = [];
+
+    // Fetch existing racers from API
+    fetch('/api/racers')
+        .then(res => res.json())
+        .then(data => { allRacers = data; });
+
+    function addRacer() {
+        if (racerCount >= 8) return alert("Max 8 racers per race");
+
+        const div = document.createElement("div");
+        div.classList.add("racer");
+
+        // Create racer dropdown
+        let racerSelect = `<select name="racers[${racerCount}][id]" required>`;
+        racerSelect += `<option value="">-- Select Racer --</option>`;
+        allRacers.forEach(r => {
+            racerSelect += `<option value="${r._id}">${r.firstName} ${r.lastName}</option>`;
+        });
+        racerSelect += `</select>`;
+
+        div.innerHTML = `
+    ${racerSelect}
+    <input type="number" name="racers[${racerCount}][carNumber]" placeholder="Car #" required />
+  `;
+
+        document.getElementById("racers").appendChild(div);
+        racerCount++;
+    }
+</script>

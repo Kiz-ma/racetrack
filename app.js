@@ -1,6 +1,8 @@
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const app = express();
+const raceRoutes = require('./routes/races');
+const racerRoutes = require('./routes/racers');
 
 // Serve static files from public directory
 app.use(express.static('public'));
@@ -10,14 +12,16 @@ app.use(express.json());
 // Set templating engine to use EJS
 app.set('view engine', 'ejs');
 app.use(expressLayouts);
-
 app.set('layout', 'layouts/main');
+
+// Import API routes
+app.use('/api/races', raceRoutes);
+app.use('/api/racers', racerRoutes);
 
 // Default landing page
 app.get('/', (req, res) => {
     res.render('index', { title: 'Home Page' });
 });
-
 
 // Employee interfaces
 app.get('/front-desk', (req, res) => {
@@ -42,6 +46,15 @@ app.get('/race-countdown', (req, res) => {
 });
 app.get('/race-flags', (req, res) => {
     res.render('public/race-flags', { title: 'Race Flags' });
+});
+
+// dev testing links
+app.get('/dev/submit-racer', (req, res) => {
+    res.render('devTest/racer-submission', { title: 'Dev racer submission' });
+});
+
+app.get('/dev/submit-race', (req, res) => {
+    res.render('devTest/race-submission', { title: 'Dev race submission' });
 });
 
 module.exports = app;

@@ -1,0 +1,26 @@
+<h1>Add New Racer</h1>
+
+<form id="racerForm">
+    <input name="firstName" placeholder="First Name">
+    <input name="lastName" placeholder="Last Name">
+    <button type="submit">Add Racer</button>
+</form>
+
+<script>
+    const form = document.getElementById('racerForm');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            firstName: form.firstName.value,
+            lastName: form.lastName.value
+        };
+        const res = await fetch('/api/racers', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        console.log(result);
+    });
+</script>
+
