@@ -1,29 +1,29 @@
 const express = require('express');
 const router = express.Router();
-const Racer = require('../model/Racer');
+const racerStore = require('../racerStore');
 
 // GET all racers
-router.get('/', async (req, res) => {
-    const racers = await Racer.find();
-    res.json(racers);
+router.get('/', (req, res) => {
+    res.json(racerStore.getAll());
 });
 
-// POST create new racer
-router.post('/', async (req, res) => {
+// POST new racer
+router.post('/', (req, res) => {
     try {
-        const racer = new Racer({
-            firstName: req.body.firstName,
-            lastName: req.body.lastName
-        });
-        await racer.save();
-        res.status(201).json(racer);
+        const newRacer = racerStore.addRacer(req.body);
+        res.status(201).json(newRacer);
     } catch (err) {
-        if (err.code === 11000) { // duplicate key error
-            res.status(400).json({ error: "Racer already exists" });
-        } else {
-            res.status(500).json({ error: "Failed to create racer" });
-        }
+        res.status(400).json({ error: err.message });
     }
+});
+
+// DELETE racer by ID
+router.delete('/:id', (req, res) => {
+    const deleted = racerStore.deleteRacer(req.params.id);
+    if (!deleted) {
+        return res.status(404).json({ error: 'Racer not found' });
+    }
+    res.json(deleted);
 });
 
 module.exports = router;

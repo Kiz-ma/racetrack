@@ -1,38 +1,33 @@
-// create a schema for races with validation
-const RaceSchema = new mongoose.Schema({
-    name: { type: String, required: true, trim: true },
-    startTime: { type: Date, required: true },
-    participants: {
-        type: [
-            {
-                racer: { type: mongoose.Schema.Types.ObjectId, ref: 'Racer', required: true },
-                carNumber: { type: Number, required: true, min: 1, max: 8},
-            }
-        ],
-        validate: [
-            {
-                validator: function(value) {
-                    return value.length <= 8;
-                },
-                message: 'Race can only have up to 8 racers'
-            },
-            {
-                validator: function(value) {
-                    const numbers = value.map(racer => racer.carNumber);
-                    return numbers.length === new Set(numbers).size;
-                },
-                message: 'Car numbers must be unique within a race'
-            }
-        ]
-    }
-    ,
-    raceStatus: {
-        type: String,
-        enum: ['safe', 'hazard', 'danger', 'finished'],
-        default: 'safe'
-    }
+const Joi = require('joi');
+
+const participantSchema = Joi.object({
+    racer: Joi.string().required(), // reference racer by ID or name
+    carNumber: Joi.number().integer().min(1).max(8).required()
 });
 
-const Race = mongoose.model('Race', RaceSchema);
+const raceSchema = Joi.object({
+    name: Joi.string().trim().required(),
+    startTime: Joi.date().required(),
+    participants: Joi.array()
+        .items(participantSchema)
+        .max(8)
+        .custom((participants, helper) => {
+            // Unique car numbers
+            const numbers = participants.map(p => p.carNumber);
+            if (numbers.length !== new Set(numbers).size) {
+                return helper.message("Car numbers must be unique within a race");
+            }
 
-module.exports = Race;
+            // Unique racers
+            const racerIds = participants.map(p => p.racer);
+            if (racerIds.length !== new Set(racerIds).size) {
+                return helper.message("A racer can only participate once per race");
+            }
+
+            return participants;
+        })
+        .required(),
+    raceStatus: Joi.string().valid('safe','hazard','danger','finished').default('safe')
+});
+
+module.exports = raceSchema;

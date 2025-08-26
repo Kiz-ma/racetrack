@@ -1,6 +1,4 @@
-<h1>Create a New Race</h1>
-
-<form action="/api/races" method="POST">
+<form id="raceForm">
     <label for="name">Race Name:</label>
     <input type="text" id="name" name="name" required />
 
@@ -10,39 +8,105 @@
     <h3>Assign Racers (max 8)</h3>
     <div id="racers"></div>
 
-    <button type="button" onclick="addRacer()">+ Add Racer</button>
+    <button type="button" id="addRacerBtn">+ Add Racer</button>
     <button type="submit">Create Race</button>
 </form>
 
 <script>
-    let racerCount = 0;
-    let allRacers = [];
+    document.addEventListener("DOMContentLoaded", () => {
+        let racerCount = 0;
+        let allRacers = [];
 
-    // Fetch existing racers from API
-    fetch('/api/racers')
-        .then(res => res.json())
-        .then(data => { allRacers = data; });
+        const addBtn = document.getElementById("addRacerBtn");
+        const racersDiv = document.getElementById("racers");
+        const form = document.getElementById("raceForm");
 
-    function addRacer() {
-        if (racerCount >= 8) return alert("Max 8 racers per race");
+        // Fetch existing racers
+        fetch('/api/racers')
+            .then(res => res.json())
+            .then(data => { allRacers = data; });
 
-        const div = document.createElement("div");
-        div.classList.add("racer");
+        // Function to reindex racer input names after remove
+        function reindexRacers() {
+            Array.from(racersDiv.children).forEach((div, index) => {
+                div.querySelector('select').setAttribute('name', `racers[${index}][id]`);
+                div.querySelector('input[type="number"]').setAttribute('name', `racers[${index}][carNumber]`);
+            });
+            racerCount = racersDiv.children.length;
+        }
 
-        // Create racer dropdown
-        let racerSelect = `<select name="racers[${racerCount}][id]" required>`;
-        racerSelect += `<option value="">-- Select Racer --</option>`;
-        allRacers.forEach(r => {
-            racerSelect += `<option value="${r._id}">${r.firstName} ${r.lastName}</option>`;
+        addBtn.addEventListener("click", () => {
+            if (racerCount >= 8) return alert("Max 8 racers per race");
+
+            const div = document.createElement("div");
+            div.classList.add("racer");
+
+            let racerSelect = `<select name="racers[${racerCount}][id]" required>`;
+            racerSelect += `<option value="">-- Select Racer --</option>`;
+            allRacers.forEach(r => {
+                racerSelect += `<option value="${r.id}">${r.firstName} ${r.lastName}</option>`;
+            });
+            racerSelect += `</select>`;
+
+            const removeBtn = `<button type="button" class="removeRacerBtn">Remove</button>`;
+
+            div.innerHTML = `
+            ${racerSelect}
+            <input type="number" name="racers[${racerCount}][carNumber]" placeholder="Car #" required />
+            ${removeBtn}
+        `;
+
+            // Append to container
+            racersDiv.appendChild(div);
+            racerCount++;
+
+            // Add event listener to remove button
+            div.querySelector(".removeRacerBtn").addEventListener("click", () => {
+                div.remove();
+                reindexRacers();
+            });
         });
-        racerSelect += `</select>`;
 
-        div.innerHTML = `
-    ${racerSelect}
-    <input type="number" name="racers[${racerCount}][carNumber]" placeholder="Car #" required />
-  `;
+        // Handle form submission
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
 
-        document.getElementById("racers").appendChild(div);
-        racerCount++;
-    }
+            const formData = new FormData(form);
+            const racers = [];
+            Array.from(racersDiv.children).forEach((div, index) => {
+                const racerId = formData.get(`racers[${index}][id]`);
+                const carNumber = formData.get(`racers[${index}][carNumber]`);
+                if (racerId && carNumber) {
+                    racers.push({ racer: racerId, carNumber: Number(carNumber) });
+                }
+            });
+
+            const data = {
+                name: formData.get("name"),
+                startTime: formData.get("startTime"),
+                participants: racers
+            };
+
+            try {
+                const res = await fetch('/api/races', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+
+                if (!res.ok) {
+                    alert("Error: " + (result.error || "Unknown error"));
+                } else {
+                    alert("Race created successfully!");
+                    form.reset();
+                    racersDiv.innerHTML = '';
+                    racerCount = 0;
+                }
+            } catch (err) {
+                alert("Network error: " + err.message);
+            }
+        });
+    });
 </script>

@@ -3,6 +3,7 @@ const expressLayouts = require('express-ejs-layouts');
 const app = express();
 const raceRoutes = require('./routes/races');
 const racerRoutes = require('./routes/racers');
+const raceStore = require('./raceStore');
 
 // Serve static files from public directory
 app.use(express.static('public'));
@@ -15,7 +16,15 @@ app.use(expressLayouts);
 app.set('layout', 'layouts/main');
 
 // Import API routes
-app.use('/api/races', raceRoutes);
+app.post('/api/races', (req, res) => {
+    try {
+        const newRace = raceStore.scheduleRace(req.body);
+        res.status(201).json(newRace);
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
 app.use('/api/racers', racerRoutes);
 
 // Default landing page

@@ -1,11 +1,8 @@
-// create schema for racers and add validation
-const RacerSchema = new mongoose.Schema({
-    firstName: { type: String, required: true, trim: true },
-    lastName: { type: String, required: true, trim: true }
-}, {timestamps: true});
+const Joi = require('joi');
 
-// prevent dupes
-RacerSchema.index({ firstName: 1, lastName: 1 }, { unique: true });
+const racerSchema = Joi.object({
+    firstName: Joi.string().trim().required(),
+    lastName: Joi.string().trim().required()
+});
 
-const Racer = mongoose.model('Racer', RacerSchema);
-module.exports = Racer;
+module.exports = racerSchema;

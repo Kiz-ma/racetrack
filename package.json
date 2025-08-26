@@ -19,6 +19,7 @@
     "express": "^5.1.0",
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.18.2",
+    "joi": "^18.0.1",
     "socket.io": "^4.8.1"
   },
   "devDependencies": {

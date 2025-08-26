@@ -1,0 +1,10 @@
+{
+  "racers": [
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith"
+    }
+  ],
+  "nextId": 2
+}

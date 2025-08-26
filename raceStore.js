@@ -1,11 +1,10 @@
-// This file is meant to save future races to a JSON file and remove them once they are finished.
-
 const fs = require('fs');
 const path = require('path');
+const raceSchema = require('./model/race'); // Joi schema
 
 const dataFile = path.join(__dirname, '/data/races.json');
 
-// Load races from file (or empty array)
+// Load races from file
 let races = [];
 let nextId = 1;
 
@@ -20,41 +19,51 @@ function saveToFile() {
 }
 
 module.exports = {
+    // Get all races
     getAll() {
         return races;
     },
 
+    // Get next scheduled race
     getNextRace() {
-        return races.find(r => r.status === 'scheduled');
+        return races.find(r => r.raceStatus === 'scheduled');
     },
 
+    // Schedule a new race
     scheduleRace(raceData) {
+        const { error, value } = raceSchema.validate(raceData);
+        if (error) throw new Error(error.details[0].message);
+
         const race = {
             id: nextId++,
-            status: 'scheduled',
-            ...raceData
+            raceStatus: 'scheduled',
+            ...value
         };
+
         races.push(race);
         saveToFile();
         return race;
     },
 
+    // Start a race
     startRace(id) {
         const race = races.find(r => r.id == id);
         if (!race) return null;
-        race.status = 'running';
+        race.raceStatus = 'running';
         saveToFile();
         return race;
     },
 
+    // Finish a race
     finishRace(id) {
         const race = races.find(r => r.id == id);
         if (!race) return null;
-        race.status = 'finished';
+        race.raceStatus = 'finished';
         saveToFile();
         return race;
     },
 
+    // Delete a race
     deleteRace(id) {
         const index = races.findIndex(r => r.id == id);
         if (index === -1) return null;
