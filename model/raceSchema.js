@@ -1,10 +1,12 @@
 const Joi = require('joi');
 
+// participant schema requires a racer to have an assigned car number
 const participantSchema = Joi.object({
     racer: Joi.string().required(), // reference racer by ID or name
     carNumber: Joi.number().integer().min(1).max(8).required()
 });
 
+//
 const raceSchema = Joi.object({
     name: Joi.string().trim().required(),
     startTime: Joi.date().required(),

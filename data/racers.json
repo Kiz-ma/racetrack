@@ -4,7 +4,12 @@
       "id": 1,
       "firstName": "John",
       "lastName": "Smith"
+    },
+    {
+      "id": 2,
+      "firstName": "Test",
+      "lastName": "4"
     }
   ],
-  "nextId": 2
+  "nextId": 3
 }

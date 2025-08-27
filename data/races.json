@@ -1,0 +1,37 @@
+{
+  "races": [
+    {
+      "id": 1,
+      "raceStatus": "safe",
+      "name": "TestRace",
+      "startTime": "2025-08-27T09:11:00.000Z",
+      "participants": [
+        {
+          "racer": "1",
+          "carNumber": 3
+        },
+        {
+          "racer": "2",
+          "carNumber": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "raceStatus": "safe",
+      "name": "TestRce2",
+      "startTime": "2025-08-27T09:13:00.000Z",
+      "participants": [
+        {
+          "racer": "1",
+          "carNumber": 4
+        },
+        {
+          "racer": "2",
+          "carNumber": 1
+        }
+      ]
+    }
+  ],
+  "nextId": 3
+}

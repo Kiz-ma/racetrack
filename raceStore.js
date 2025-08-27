@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const raceSchema = require('./model/race'); // Joi schema
+const raceSchema = require('./model/raceSchema'); // Joi schema
 
 const dataFile = path.join(__dirname, '/data/races.json');
 

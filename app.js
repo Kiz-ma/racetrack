@@ -1,8 +1,8 @@
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const app = express();
-const raceRoutes = require('./routes/races');
-const racerRoutes = require('./routes/racers');
+const raceRoutes = require('./controller/races');
+const racerRoutes = require('./controller/racers');
 const raceStore = require('./raceStore');
 
 // Serve static files from public directory
@@ -15,7 +15,7 @@ app.set('view engine', 'ejs');
 app.use(expressLayouts);
 app.set('layout', 'layouts/main');
 
-// Import API routes
+// Import API controller
 app.post('/api/races', (req, res) => {
     try {
         const newRace = raceStore.scheduleRace(req.body);
