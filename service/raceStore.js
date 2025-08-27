@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const raceSchema = require('./model/raceSchema'); // Joi schema
+const raceSchema = require('../model/raceSchema'); // Joi schema
 
 const dataFile = path.join(__dirname, '/data/races.json');
 
@@ -9,7 +9,7 @@ let races = [];
 let nextId = 1;
 
 if (fs.existsSync(dataFile)) {
-    const fileData = JSON.parse(fs.readFileSync(dataFile));
+    const fileData = JSON.parse(fs.readFileSync(dataFile, 'utf-8'));
     races = fileData.races || [];
     nextId = fileData.nextId || 1;
 }
@@ -26,7 +26,15 @@ module.exports = {
 
     // Get next scheduled race
     getNextRace() {
-        return races.find(r => r.raceStatus === 'scheduled');
+        // Filter out only races that are not finished
+        const upcoming = races.filter(r => r.raceStatus !== 'finished');
+        if (upcoming.length === 0) return null;
+
+        // Sort by startTime (earliest first)
+        upcoming.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+
+        // Return the earliest one
+        return upcoming[0];
     },
 
     // Schedule a new race

@@ -29,7 +29,7 @@ const raceSchema = Joi.object({
             return participants;
         })
         .required(),
-    raceStatus: Joi.string().valid('safe','hazard','danger','finished').default('safe')
+    raceStatus: Joi.string().valid('scheduled', 'safe','hazard','danger','finished').default('safe')
 });
 
 module.exports = raceSchema;

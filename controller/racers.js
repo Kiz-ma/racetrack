@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const racerStore = require('../racerStore');
+const racerStore = require('../service/racerStore');
 
 // GET all racers
 router.get('/', (req, res) => {

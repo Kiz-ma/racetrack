@@ -3,7 +3,7 @@ const expressLayouts = require('express-ejs-layouts');
 const app = express();
 const raceRoutes = require('./controller/races');
 const racerRoutes = require('./controller/racers');
-const raceStore = require('./raceStore');
+const raceStore = require('./service/raceStore');
 
 // Serve static files from public directory
 app.use(express.static('public'));
