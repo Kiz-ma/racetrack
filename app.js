@@ -26,6 +26,7 @@ app.post('/api/races', (req, res) => {
 });
 
 app.use('/api/racers', racerRoutes);
+app.use('/api/races', raceRoutes);
 
 // Default landing page
 app.get('/', (req, res) => {
