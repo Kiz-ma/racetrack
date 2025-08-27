@@ -44,4 +44,10 @@ app.get('/race-flags', (req, res) => {
     res.render('public/race-flags', { title: 'Race Flags' });
 });
 
+//Socket only testing route
+
+app.get('/socket', (req, res) => {
+    res.render('socket-testing', { title: 'Socket.IO' });
+})
+
 module.exports = app;
