@@ -15,8 +15,9 @@ class raceControlService {
 
   //async read the raceStore service file, without blocking the other files from running.
   async startRace(raceId, userId) {
-    const race = this.raceStore.startRace(raceId);
+    
     //check if race exists
+    const race = this.raceStore.startRace(raceId);
     if (!race) throw new Error(`Race not found`);
 
     this.raceFlag.set(raceId, `safe`);
