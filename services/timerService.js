@@ -1,5 +1,5 @@
 class timerService {
-  constructor(socketSerivce) {
+  constructor(socketService) {
     this.timers = new Map();
     this.socketService = socketService;
 
@@ -37,7 +37,7 @@ class timerService {
     const timer = this.timers.get(raceId);
 
     if (timer) {
-      clearInterval(timers);
+      clearInterval(timer);
       this.timers.delete(raceId);
     }
   }
@@ -77,7 +77,7 @@ class timerService {
     if (milleseconds <= 0) return `00:00`;
 
     const totalSeconds = Math.floor(milleseconds / 1000);
-    const minutes = Math.floor(totalSecond / 60);
+    const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
 
     return `${minutes.toString().padStart(2, "0")}:${seconds
@@ -90,7 +90,7 @@ class timerService {
     this.socketService.broadcast(`timer-update`, {
       raceId: raceId,
       remainingTime: remainingTime,
-      formattedTime: this.formatTime(remaingTime),
+      formattedTime: this.formatTime(remainingTime),
     });
   }
 
