@@ -1,0 +1,75 @@
+body {
+    background: rgba(41, 28, 66, 0.87);
+    background: linear-gradient(338deg,rgba(41, 28, 66, 1) 0%, rgba(21, 21, 30, 1) 100%) fixed;
+    font-family: Titillium Web, sans-serif;
+}
+
+h1 {
+    color: white;
+    font-family: Titillium Web, sans-serif;
+}
+
+.styled-table {
+    border-collapse: separate;
+    border-spacing: 0.5em;
+    margin: 25px auto;
+    font-size: 0.9em;
+    color: white;
+    min-width: 400px;
+    width: 90%;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+
+.styled-table thead tr {
+    background-color: #8100EF;
+    color: rgba(0, 0, 0, 0.5);
+    text-align: left;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 12px 15px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:last-of-type {
+    border-bottom: 2px solid #8100EF;
+}
+
+.upcoming-race-div,
+.create-race-div {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    width: 50%;
+    padding: 1rem;
+}
+
+.upcoming-race-div h1,
+.create-race-div h1 {
+    text-align: center;
+}
+
+.front-desk-container {
+    display: flex;
+    padding: 2rem;
+    gap: 1rem;
+    justify-content: space-evenly;
+}
+
+.site-footer {
+    width: 100%;
+    position: fixed;
+    text-align: center;
+    background-color: #222;
+    color: white;
+    margin-top: 2rem;
+    bottom: 0;
+    left: 0;
+}
