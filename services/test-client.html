@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket Test</title>
+</head>
+<body>
+    <h1>Socket.IO Test</h1>
+    <div id="messages"></div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        socket.on('message', (data) => {
+            document.getElementById('messages').innerHTML += '<p>' + data + '</p>';
+        });
+    </script>
+</body>
+</html>

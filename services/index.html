@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.IO Integration Test</title>
+</head>
+<body>
+    <h1>Socket.IO Integration Test</h1>
+    <div id="status">Connecting...</div>
+    <div id="messages"></div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        socket.on('connect', () => {
+            document.getElementById('status').textContent = 'Connected!';
+        });
+        
+        socket.on('message', (data) => {
+            document.getElementById('messages').innerHTML += '<p>' + data + '</p>';
+        });
+        
+        socket.on('disconnect', () => {
+            document.getElementById('status').textContent = 'Disconnected';
+        });
+    </script>
+</body>
+</html>

@@ -6,7 +6,7 @@ class socketSerices {
 
   //SocketIO connection established
   setupEventHandlers() {
-    this.io("connection", (socket) => {
+    this.io.on("connection", (socket) => {
       console.log("A user connected");
       socket.emit("message", "Welcome to the Racetrack!");
 
@@ -20,7 +20,7 @@ class socketSerices {
     this.io.to(socketId);
   }
   sendToSocket(socketId, event, data) {
-    this.io.emit(socketId).emit(event, data);
+    this.io.to(socketId).emit(event, data);
   }
 }
 

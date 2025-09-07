@@ -111,3 +111,5 @@ class timerService {
     this.timers.clear();
   }
 }
+
+module.exports = timerService;
