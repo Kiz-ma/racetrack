@@ -1,7 +1,21 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
 body {
-    background: rgba(41, 28, 66, 0.87);
-    background: linear-gradient(338deg,rgba(41, 28, 66, 1) 0%, rgba(21, 21, 30, 1) 100%) fixed;
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
     font-family: Titillium Web, sans-serif;
+    background: linear-gradient(338deg,rgba(41, 28, 66, 1) 0%, rgba(21, 21, 30, 1) 100%) fixed;
 }
 
 h1 {
@@ -47,8 +61,14 @@ h1 {
 .create-race-div {
     background-color: rgba(0, 0, 0, 0.15);
     border-radius: 10px;
-    width: 50%;
+    width: 40%;
     padding: 1rem;
+    flex-shrink: 0;
+}
+
+.create-race-div {
+    display: flex;
+    flex-direction: column;
 }
 
 .upcoming-race-div h1,
@@ -61,15 +81,66 @@ h1 {
     padding: 2rem;
     gap: 1rem;
     justify-content: space-evenly;
+    flex-grow: 1;
 }
 
+main {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1rem;
+    justify-content: space-evenly;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.create-race-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+
+    border-collapse: separate;
+    border-spacing: 0.5em;
+    margin: 25px auto;
+    font-size: 0.9em;
+    color: white;
+    width: 100%;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+
+.create-race-object {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    min-width: 15rem;
+    margin: 1rem;
+    padding: 0 2rem;
+}
+
+input[type=text]{
+    width: 100%;
+    height: 3rem;
+    margin: 1rem auto;
+
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+    color: white;
+    font-size: 2rem;
+}
+
+input[type=text]:focus{
+    outline: none;
+}
+
+.site-header,
 .site-footer {
     width: 100%;
-    position: fixed;
-    text-align: center;
     background-color: #222;
     color: white;
-    margin-top: 2rem;
-    bottom: 0;
-    left: 0;
+    text-align: center;
+    padding: 0.5rem 1rem;  /* instead of gaps, explicit padding */
 }
