@@ -21,8 +21,9 @@
             </tr>
         </table>
     </div>
+
     <div class="create-race-div">
-        <h1>Create race</h1>
+        <h1 style="padding-bottom: 20px">Create race</h1>
         <div class="create-race-container">
             <div class="create-race-object">
                 <h1 style="text-align: left">Title:</h1>
@@ -31,6 +32,38 @@
                 <label>
                     <input type="text">
                 </label>
+            </div>
+        </div>
+
+        <div class="create-race-container">
+            <div class="create-race-object">
+                <h1 style="text-align: left">Date & Time:</h1>
+            </div>
+            <div class="create-race-object" style="width: 100%; justify-content: center">
+                <label>
+                    <input type="datetime-local" id="startTime" name="startTime" required />
+                </label>
+            </div>
+        </div>
+
+        <div class="create-race-container">
+            <div class="create-race-object">
+                <h1 style="text-align: left">Status:</h1>
+            </div>
+            <div class="create-race-object" style="width: 100%">
+                <label>
+                    <select name="racers" id="racers">
+                        <option value="">-- Choose a racer --</option>
+                        <option value="">Racer1</option>
+                        <option value="">Racer2</option>
+                        <option value="">Racer3</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+        <div class="create-race-container">
+            <div class="create-race-object glass-card" style="width: 100%; margin: 0; padding: 0;">
+                <button>Submit Race</button>
             </div>
         </div>
     </div>
