@@ -17,7 +17,7 @@ class socketSerices {
   }
 
   broadcastToAll(event, data) {
-    this.io.to(socketId);
+    this.io.emit(socketId);
   }
   sendToSocket(socketId, event, data) {
     this.io.to(socketId).emit(event, data);
