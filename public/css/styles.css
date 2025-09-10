@@ -56,29 +56,29 @@ h1 {
     border-bottom: 2px solid #8100EF;
 }
 
-.front-desk-container,
+.div-container,
 main {
     display: flex;
     flex-direction: column;
-    padding: 2rem;
+    padding: 1rem;
     gap: 1rem;
     justify-content: space-evenly;
     flex-grow: 1;
     width: 100%;
 }
 
-.front-desk-container {
+.div-container {
     flex-direction: row;
-    justify-content: space-evenly;
+    justify-content: stretch;
 }
 
-.upcoming-race-div,
+.dark-div-container,
 .create-race-div {
     background-color: rgba(0, 0, 0, 0.15);
     border-radius: 10px;
-    width: 40%;
     padding: 1rem;
     flex-shrink: 0;
+    flex-grow: 1;
 }
 
 .create-race-div {
