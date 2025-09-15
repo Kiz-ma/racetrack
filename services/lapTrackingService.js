@@ -8,9 +8,9 @@ class lapTrackingService {
   initializeRaceLapData(raceId, participants) {
     const lapData = {};
 
-    participants.forEach((participants) => {
-      lapData[participants.carNumber] = {
-        raceId: participants.racer,
+    participants.forEach((participant) => {
+      lapData[participant.carNumber] = {
+        racerId: participants.NAME,
         carNumber: participants.carNumber,
         currentLap: 0,
         lapTimes: [],
@@ -42,6 +42,10 @@ class lapTrackingService {
 
       if (carData.fastestLap === null || lapTime < carData.fastestLap) {
         carData.fastestLap = lapTime;
+      }
+
+      if (this.fileStorage) {
+        await this.fileStorage.saveLapData(raceId, lapData);
       }
     }
 
@@ -113,9 +117,9 @@ class lapTrackingService {
       }
     });
 
-    leaderBoard.sort((a, b) => a.fastestLap - b.fastestLap);
+    leaderboard.sort((a, b) => a.fastestLap - b.fastestLap);
 
-    leaderBoard.forEach((entry, index) => {
+    leaderboard.forEach((entry, index) => {
       entry.position = index + 1;
     });
 
@@ -140,7 +144,7 @@ class lapTrackingService {
     let fastestOverall = null;
     let fastestCar = null;
 
-    Object.values(lapData).forEach((lapData) => {
+    Object.values(lapData).forEach((carData) => {
       if (carData.fastestLap !== null) {
         if (fastestOverall == null || carData.fastestLap < fastestOverall) {
           fastestOverall = carData.fastestLap;
@@ -156,12 +160,12 @@ class lapTrackingService {
 
   getCurrentLap(raceId, carNumber) {
     // Get current lap number for driver
-    const carData = this.getDriverLapData.get(raceId, carNumber);
+    const carData = this.getDriverLapData(raceId, carNumber);
     return carData ? carData.currentLap || null : 0;
   }
 
   broadcastLapRecorded(raceId, lapData) {
-    this.socketService.boradcast(`lap-recorded`, {
+    this.socketService.broadcast(`lap-recorded`, {
       raceId: raceId,
       ...lapData,
       timestamp: Date.now(),
@@ -169,7 +173,7 @@ class lapTrackingService {
   }
 
   broadcastLeaderboardUpdate(raceId, leaderboard) {
-    this.socketService.boradcast(`leaderboard-update`, {
+    this.socketService.broadcast(`leaderboard-update`, {
       raceId: raceId,
       leaderboard: leaderboard,
       timestamp: Date.now(),

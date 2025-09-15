@@ -1,4 +1,4 @@
-class socketSerices {
+class socketServices {
   constructor(io) {
     this.io = io;
     this.setupEventHandlers();
@@ -16,12 +16,14 @@ class socketSerices {
     });
   }
 
-  broadcastToAll(event, data) {
-    this.io.emit(socketId);
+  // Broadcast to ALL connected clients
+  broadcast(event, data) {
+    this.io.emit(event, data);
   }
+  // Send to specific socket
   sendToSocket(socketId, event, data) {
     this.io.to(socketId).emit(event, data);
   }
 }
 
-module.exports = socketSerices;
+module.exports = socketServices;

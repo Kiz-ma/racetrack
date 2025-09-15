@@ -161,7 +161,7 @@ removeParticipant(raceId, participantName) {
   const race = this.getRaceById(raceId);
   if (!race) throw new Error (`Race NOT found!`);
 
-  if (race.raceStatu != `scheduled`){
+  if (race.raceStatus != `scheduled`){
     throw new Error(`Cannot modify during race!`)
   }
 

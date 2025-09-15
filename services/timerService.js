@@ -2,27 +2,42 @@ class timerService {
   constructor(socketService) {
     this.timers = new Map();
     this.socketService = socketService;
-
   }
 
   startRaceTimer(raceId) {
-    let timeLeft = 60;
+
+  const duration = process.env.NODE_ENV === "development" ? 60 : 600;
+    let timeLeft = duration;
 
     const countdown = setInterval(() => {
-      console.log(`Race ${raceId}: ${timeLeft} seconds left`);
-      //noting this for myself, this removes one second every second that passes.
-      timeLeft = timeLeft - 1;
+        timeLeft--;
+        
+        // Broadcast INSIDE the interval
+        this.socketService.broadcast('timer-update', {
+            raceId: raceId,
+            timeRemaining: timeLeft
+        });
+        
+        console.log(`Race ${raceId}: ${timeLeft} seconds left`);
 
-      if (timeLeft <= 0) {
-        console.log(`Race ${raceId} finished!`);
-        clearInterval(countdown);
-        this.timers.delete(raceId); //removed from storage
-      }
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            this.timers.delete(raceId);
+            
+            this.socketService.broadcast("timer-expired", {
+                raceId: raceId,
+                message: "Race time has expired"
+            });
+
+            this.socketService.broadcast("flag-changed", {
+                flag: "finish"
+            });
+        }
     }, 1000);
 
-    //timer is stored so it can be stopped later
     this.timers.set(raceId, countdown);
-  }
+}
+
 
   stopRaceTimer(raceId) {
     const timer = this.timers.get(raceId);
@@ -58,7 +73,7 @@ class timerService {
     }
   }
 
-  getRaimingTime(raceId) {
+  getRemaingTime(raceId) {
     const timerData = this.timers.get(raceId);
     if (!timerData) return 0;
 
@@ -68,13 +83,12 @@ class timerService {
   }
 
   isTimerActive(raceId) {
-
     // Returns true or false directly
     return this.timers.has(raceId);
   }
 
-  formatTime(milleseconds) {
-    if (milleseconds <= 0) return `00:00`;
+  formatTime(milliseconds) {
+    if (milliseconds <= 0) return `00:00`;
 
     const totalSeconds = Math.floor(milleseconds / 1000);
     const minutes = Math.floor(totalSeconds / 60);
@@ -86,7 +100,6 @@ class timerService {
   }
 
   broadcastTimerupdate(raceId, remainingTime) {
-
     this.socketService.broadcast(`timer-update`, {
       raceId: raceId,
       remainingTime: remainingTime,
@@ -102,7 +115,7 @@ class timerService {
   }
 
   stopAllTimers() {
-    for (const [raceId, timerData] of this.Timers) {
+    for (const [raceId, timerData] of this.timers) {
       if (timerData.interValdId) {
         clearInterval(timerData.intervalId);
       }

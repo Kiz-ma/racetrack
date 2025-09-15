@@ -1,0 +1,177 @@
+<!-- public/test-full.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Full System Test</title>
+    <style>
+        .test-section { border: 1px solid #ccc; margin: 10px; padding: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+        #log { background: #f0f0f0; padding: 10px; height: 200px; overflow-y: scroll; }
+    </style>
+</head>
+<body>
+    <h1>Racetrack System Test</h1>
+    
+    <div class="test-section">
+        <h2>Test Sequence</h2>
+        <button onclick="runFullTest()">Run Complete Test Flow</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Individual Tests</h2>
+        <button onclick="testAuth()">1. Test Auth</button>
+        <button onclick="testScheduleRace()">2. Schedule Race</button>
+        <button onclick="testEditParticipant()">3. Edit Participant</button>
+        <button onclick="testStartRace()">4. Start Race</button>
+        <button onclick="testRecordLaps()">5. Record Laps</button>
+        <button onclick="testChangeFlags()">6. Test Flags</button>
+        <button onclick="testEndSession()">7. End Session</button>
+        <button onclick="testDeleteRace()">8. Delete Race</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Log:</h2>
+        <div id="log"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let currentRaceId = null;
+        
+        function log(msg, type = '') {
+            const logDiv = document.getElementById('log');
+            logDiv.innerHTML += `<div class="${type}">[${new Date().toLocaleTimeString()}] ${msg}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        // Socket listeners
+        socket.on('connect', () => log('Connected to server', 'success'));
+        socket.on('error', (e) => log(`Error: ${e.message}`, 'error'));
+        socket.on('authenticated', (r) => log(`Auth: ${r.success ? 'Success' : 'Failed'}`, r.success ? 'success' : 'error'));
+        socket.on('race-scheduled', (r) => {
+            currentRaceId = r.id;
+            log(`Race scheduled: ID ${r.id}, ${r.participants.length} participants`, 'success');
+        });
+        socket.on('race-started', (r) => log(`Race started: ${r.raceName}`, 'success'));
+        socket.on('timer-update', (d) => log(`Timer: ${d.formatted || d.timeRemaining + 's'}`));
+        socket.on('timer-expired', (d) => log(`Timer expired for race ${d.raceId}`, 'error'));
+        socket.on('lap-recorded', (d) => log(`Lap recorded: Car ${d.carNumber}, Lap ${d.currentLap}`));
+        socket.on('flag-changed', (d) => log(`Flag changed to: ${d.flag}`, 'success'));
+        socket.on('session-ended', (d) => log(`Session ended. Next race: ${d.nextRace ? d.nextRace.raceName : 'None'}`, 'success'));
+        socket.on('race-deleted', (r) => log(`Race deleted: ${r.raceName}`, 'success'));
+
+        // Test functions
+        function testAuth() {
+            log('Testing authentication...');
+            socket.emit('authenticate', { interface: 'front-desk', key: 'test123' });
+        }
+
+        function testScheduleRace() {
+            log('Scheduling race...');
+            socket.emit('schedule-race', {
+                raceName: `Test Race ${Date.now()}`,
+                participants: [
+                    { name: 'Driver Alpha' },
+                    { name: 'Driver Beta' },
+                    { name: 'Driver Gamma' }
+                ]
+            });
+        }
+
+        function testEditParticipant() {
+            if (!currentRaceId) {
+                log('No race to edit!', 'error');
+                return;
+            }
+            log('Editing participant...');
+            socket.emit('edit-participant', {
+                raceId: currentRaceId,
+                oldName: 'Driver Beta',
+                newName: 'Driver Bravo'
+            });
+        }
+
+        function testStartRace() {
+            if (!currentRaceId) {
+                log('No race to start!', 'error');
+                return;
+            }
+            log('Starting race...');
+            socket.emit('start-race', currentRaceId);
+        }
+
+        function testRecordLaps() {
+            if (!currentRaceId) {
+                log('No active race!', 'error');
+                return;
+            }
+            log('Recording laps...');
+     setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 1 }), 100);
+    setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 2 }), 200);
+    setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 3 }), 300);
+}
+
+        function testChangeFlags() {
+            log('Testing flag changes...');
+            const flags = ['safe', 'hazard', 'danger', 'finish'];
+            flags.forEach((flag, i) => {
+                setTimeout(() => {
+                    log(`Changing to ${flag}`);
+                    socket.emit('change-flag', { flag });
+                }, i * 1000);
+            });
+        }
+
+        function testEndSession() {
+            if (!currentRaceId) {
+                log('No race to end!', 'error');
+                return;
+            }
+            log('Ending session...');
+            socket.emit('end-session', currentRaceId);
+        }
+
+        function testDeleteRace() {
+            if (!currentRaceId) {
+                log('No race to delete!', 'error');
+                return;
+            }
+            log('Deleting race...');
+            socket.emit('delete-race', currentRaceId);
+        }
+
+        async function runFullTest() {
+            log('=== Starting Full Test Sequence ===', 'success');
+            
+            testAuth();
+            await new Promise(r => setTimeout(r, 1000));
+            
+            testScheduleRace();
+            await new Promise(r => setTimeout(r, 1000));
+            
+            testEditParticipant();
+            await new Promise(r => setTimeout(r, 1000));
+            
+            testStartRace();
+            await new Promise(r => setTimeout(r, 2000));
+            
+            testRecordLaps();
+            await new Promise(r => setTimeout(r, 2000));
+            
+            testChangeFlags();
+            await new Promise(r => setTimeout(r, 5000));
+            
+            testEndSession();
+            
+            log('=== Test Sequence Complete ===', 'success');
+        }
+    </script>
+</body>
+</html>
