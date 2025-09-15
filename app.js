@@ -1,3 +1,5 @@
+const path = require("path");
+const fs = require("fs");
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const app = express();
@@ -21,7 +23,10 @@ app.get('/', (req, res) => {
 
 // Employee interfaces
 app.get('/front-desk', (req, res) => {
-    res.render('employee/front-desk', { title: 'Front Desk' });
+    const raw = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
+    const data = JSON.parse(raw);
+
+    res.render('employee/front-desk', { title: 'Front Desk', races: data.races });
 });
 app.get('/race-control', (req, res) => {
     res.render('employee/race-control', { title: 'Race Control' });
