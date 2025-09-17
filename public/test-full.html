@@ -113,7 +113,7 @@
                 return;
             }
             log('Recording laps...');
-     setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 1 }), 100);
+    setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 1 }), 100);
     setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 2 }), 200);
     setTimeout(() => socket.emit('record-lap', { raceId: currentRaceId, carNumber: 3 }), 300);
 }

@@ -33,7 +33,34 @@ const timerService = new TimerService(socketService);
 const fileStorage = new (require('./services/fileStorageService'))();
 const lapTracking = new LapTrackingService(socketService, fileStorage);
 
+function cleanupOrphanedRaces() {
+  const allRaces = raceStore.getAll();
+  let cleanedCount = 0;
 
+  allRaces.forEach((race) => {
+    if (race.raceStatus === "running") {
+      // Check if this race has an active timer
+      if (!timerService.isTimerActive(race.id)) {
+        console.log(`Cleaning up orphaned race ${race.id} - ${race.raceName}`);
+        // Mark it as finished since it has no active timer
+        try {
+          raceStore.finishRace(race.id);
+          cleanedCount++;
+        } catch (err) {
+          // If it can't be finished, force update the status
+          race.raceStatus = "finished";
+          cleanedCount++;
+        }
+      }
+    }
+  });
+
+  if (cleanedCount > 0) {
+    console.log(
+      `Cleaned up ${cleanedCount} orphaned races from previous session`
+    );
+  }
+}
 
 // ----------------- This is now in /services/socketService.js
 // SocketIO events
@@ -86,14 +113,26 @@ io.on("connection", (socket) => {
         });
 
     socket.on(`start-race`, (raceId) => {
-        try {
-          const race = raceStore.startRace(raceId);
 
+        try {
+
+            //gets race without starting it
+          const race = raceStore.getRaceById(raceId);
+          if(!race) throw new Error(`Race not found!`);
+
+          //checks if another race is already running, should fix the bug
+          const runningRaces = raceStore.getAll().filter(r => r.raceStatus == `running`);
+          if (runningRaces.length > 0) {
+            throw new Error(`Another race is already running.`)
+          }
+
+          const startedRace = raceStore.startRace(raceId);
           // Initialize lap tracking with race participants
-          lapTracking.initializeRaceLapData(raceId, race.participants);
-          
+          lapTracking.initializeRaceLapData(raceId, startedRace.participants);
+
           timerService.startRaceTimer(raceId);
-          io.emit(`race-started`, race);
+          io.emit(`race-started`, startedRace);
+
         } catch (error) {
                 socket.emit(`error`, { message: error.message});
             }
@@ -109,16 +148,17 @@ io.on("connection", (socket) => {
         });
         
   
-    socket.on(`record-lap`, (data) => {
-        try {
-            const lapData = lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
-            const leaderboard = lapTracking.generateLeaderboard(data.raceId);
-            io.emit(`lap-recorded`, lapData);
-            io.emit(`leaderboard-update`, leaderboard);
-        } catch (error) {
-            socket.emit(`error`, { message: error.message });
-        }
-    });
+socket.on(`record-lap`, (data) => {
+    try {
+        const lapData = lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
+        const leaderboard = lapTracking.generateLeaderboard(data.raceId);
+        // Don't emit lap-recorded here if recordLap already broadcasts it
+        // io.emit(`lap-recorded`, lapData);  // Comment this out if duplicate
+        io.emit(`leaderboard-update`, leaderboard);
+    } catch (error) {
+        socket.emit(`error`, { message: error.message });
+    }
+});
 
     socket.on(`change-flag`, (data) => {
         try{
@@ -145,8 +185,9 @@ io.on("connection", (socket) => {
     socket.on(`end-session`, (raceId) => {
             try {
 
+                //stop the timer
+                 timerService.stopRaceTimer(raceId);
                 const race = raceStore.finishRace(raceId);
-
                 const nextRace = raceStore.getNextRace();
 
                 timerService.clearRaceTimer(raceId);
@@ -165,4 +206,31 @@ io.on("connection", (socket) => {
 
 server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
+
+    cleanupOrphanedRaces();
+});
+
+process.on('SIGINT', () => {
+    console.log('\nShutting down gracefully...');
+    
+    // Stop all active timers
+    timerService.stopAllTimers();
+    
+    // Mark all running races as finished
+    const runningRaces = raceStore.getAll().filter(r => r.raceStatus === 'running');
+    runningRaces.forEach(race => {
+        console.log(`Ending race ${race.id} due to shutdown`);
+        try {
+            raceStore.finishRace(race.id);
+        } catch (err) {
+            // Force update if normal finish fails
+            race.raceStatus = 'finished';
+        }
+    });
+    
+    process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+    process.exit(0);
 });

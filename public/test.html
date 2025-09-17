@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--SET UP ENVOIREMENT VARIABLES IN TERMINAL-->
+<!--set receptionist_key=test123-->
+<!--set observer_key=test456-->
+<!--set safety_key=test789-->
+<html>
+    <head>
+        <title>Testing da racetrack</title>
+        <style>
+        body { font-family: Arial; padding: 20px; }
+        button { margin: 5px; padding: 10px; }
+        .section { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+        #log { background: #f0f0f0; padding: 10px; height: 300px; overflow-y: scroll; }
+        .error { color: red; }
+        .success { color: green; }
+        </style>
+    </head>
+    <body>
+        <h1>racetrack system test</h1>
+
+        <div class="section">
+            <h2>1. authentication test</h2>
+            <button onclick="authenticate(`front-desk, test123`)">auth as receptionist (Valid)</button>
+            <button onclick="authenticate(`front-desk, wrong`)">auth as receptionist (Invalid)</button>
+        </div>
+
+        <div class="section">
+            <h2>2. race management</h2>
+            <button onclick="scheduleRace()">schedule test race</button>
+            <button onclick="startRace()">start race (ID: 1)</button>
+        </div>
+
+        <div class="section">
+            <h2>3. lap recording</h2>
+            <button onclick="recordLap(1)">record lap - car 1</button>
+            <button onclick="recordLap(2)">record lap - car 2</button>
+        </div>
+
+        <div class="section">
+            <h2>4. flag control</h2>
+            <button onclick="changeFlag('safe')">Safe (Green)</button>
+            <button onclick="changeFlag('hazard')">Hazard (Yellow)</button>
+            <button onclick="changeFlag('danger')">Danger (Red)</button>
+            <button onclick="changeFlag('finish')">Finish (White)</button>
+        </div>
+
+        <div class="section">
+            <h2>Event Log:</h2>
+            <div id="log"></div>
+        </div>
+
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+        const socket = io();
+        const log = document.getElementById('log');
+
+        function addLog(message, type = ``) {
+            const entry = document.createElement(`div`);
+            entry.className = type;
+            entry.textContent = `[${new date().toLocateTimeString()}] ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        socket.on(`connect`, () => {
+            addLog(`Connected to server`, `success`);
+        });
+
+        socket.on(`authenticated`, (result) => {
+            if (result.success) {
+                addLog(`Autehntication failed!`, `error1`);
+            } else {
+                addLog(`Authentication failed!`, `error`);
+            }
+        });
+
+
+        let currentRaceId = null;
+        let runningRaceId = null;
+
+        socket.on(`race-scheduled`, (race) => {
+            addLog(`Race scheduled: ${JSON.stringify(race)}`, `success`);
+            log(`race scheduled: ID ${r.id}, ${r.participants.length} particiapnts`, `success`);
+        });
+
+        socket.on(`race-started`, (r) => {
+            runningRaceId = r.id;
+            log(`race started: ${r.raceName}`, `success`);
+        });
+
+        socket.on(`session-ended`, () => {
+            runningRaceId = null;
+        })
+
+        socket.on(`lap-recorded`, (data) => {
+            addLog(`Lap recorded: Car ${data.carNumber}, Lap ${data.currentLap}`);
+        });
+
+        socket.on(`leaderboard-update`, (data) => {
+            addLog(`Leaderboard updated: ${data.flag}`, `success`);
+        });
+
+        socket.on(`error`, (error) => {
+            addLog(`Error: ${error.message}`, `error`);
+        });
+
+        function authentication(interface, key) {
+            const raceData = {
+                raceName: `Test Race ` + Date.now(),
+                participants: [
+                    { name: `Driver 1`},
+                    { name: `Driver 2`},
+                    { name: `Driver 3`},
+                ]
+            };
+            addLog(`Scheduling race: ${raceData.raceName}`);
+            socket.emit(`schedule-race`, raceData);
+        }
+
+        function startRace() {
+            addLog(`Recording lap for car ${carNumber}`);
+            socket.emit(`record-lap`, {raceId: 1, carNumber});
+        }
+
+        function changeFlag(flag) {
+            addLog(`Changing flag to: ${flag}`);
+            socket.emit(`change-flag`, { flag });
+        }
+
+        function testEndSession() {
+    if (!runningRaceId) {
+        log('No race is running!', 'error');
+        return;
+    }
+    log('Ending session...');
+    socket.emit('end-session', runningRaceId);
+}
+        </script>
+    </body>
+</html>

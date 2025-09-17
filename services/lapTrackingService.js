@@ -10,8 +10,8 @@ class lapTrackingService {
 
     participants.forEach((participant) => {
       lapData[participant.carNumber] = {
-        racerId: participants.NAME,
-        carNumber: participants.carNumber,
+        racerId: participant.name,
+        carNumber: participant.carNumber,
         currentLap: 0,
         lapTimes: [],
         fastestLap: null,
@@ -48,8 +48,6 @@ class lapTrackingService {
         await this.fileStorage.saveLapData(raceId, lapData);
       }
     }
-
-    await this.fileStorage.saveLapData(raceId, lapData);
 
     this.broadcastLapRecorded(raceId, {
       carNumber: carNumber,
