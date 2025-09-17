@@ -1,3 +1,5 @@
+<script src="/js/raceLoader.js"></script>
+
 <h1>Front Desk Dashboard</h1>
 
 <div class="front-desk-container">
@@ -10,15 +12,17 @@
                 <th>Status</th>
                 <th>Options</th>
             </tr>
-            <tr class="race-row">
-                <td>TestRace</td>
-                <td>June 21, 2018</td>
-                <td>Scheduled</td>
-                <td>
-                    <button class="race-edit">Edit</button>
-                    <button class="race-delete">Delete</button>
-                </td>
-            </tr>
+            <% races.forEach(race => { %>
+                <tr class="race-row">
+                    <td><%= race.raceName %></td>
+                    <td><%= new Date(race.startTime).toLocaleString() %></td>
+                    <td><%= race.raceStatus %></td>
+                    <td>
+                        <button class="race-edit" data-id="<%= race.id %>">Edit</button>
+                        <button class="race-delete" data-id="<%= race.id %>">Delete</button>
+                    </td>
+                </tr>
+            <% }) %>
         </table>
     </div>
     <div class="create-race-div">
