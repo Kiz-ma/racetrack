@@ -5,34 +5,63 @@
 }
 
 html, body {
-    height: 100%;
-    width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 body {
     display: flex;
+    justify-content: center;
     flex-direction: column;
     min-height: 100vh;
     font-family: "Titillium Web", sans-serif;
     background: linear-gradient(338deg, rgba(41, 28, 66, 1) 0%, rgba(21, 21, 30, 1) 100%) fixed;
-    color: white;
+    color: #c4c2c2;
 }
 
 h1 {
     color: inherit;
     text-align: center;
 }
+.time-remaining {
+    background-color: rgba(255, 255, 255, 0.02);
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 7.7rem;
+}
+.current-mode {
+    background-color: rgba(255, 255, 255, 0.02);
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 7.7rem;
+}
+.race-buttons{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+}
 
 .styled-table {
     border-collapse: separate;
-    border-spacing: 0.5em;
-    margin: 25px auto;
+    border-spacing: 0.4em;
+    margin: 1px 1px;
     font-size: 0.9em;
-    min-width: 400px;
-    width: 90%;
+    min-width: 0;
+    width: 100%;
     text-align: center;
     background-color: rgba(255, 255, 255, 0.02);
     border-radius: 10px;
+
 }
 
 .styled-table thead tr {
@@ -49,36 +78,59 @@ h1 {
 }
 
 .styled-table tbody tr {
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #c4c2c2;
 }
 
 .styled-table tbody tr:last-of-type {
     border-bottom: 2px solid #8100EF;
 }
 
-.div-container,
+.race-info {
+    text-align: left;
+
+}
+.race-info td {
+    padding: 10px;
+}
+
+
 main {
     display: flex;
     flex-direction: column;
     padding: 1rem;
     gap: 1rem;
-    justify-content: space-evenly;
     flex-grow: 1;
-    width: 100%;
 }
 
 .div-container {
+    display: flex;
     flex-direction: row;
-    justify-content: stretch;
+    justify-content: center;
+    width: 61.8%;
+    margin: 0 auto;
+    gap: 0.1rem;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    min-height: auto;
+
+
+
+
 }
+
+
 
 .dark-div-container,
 .create-race-div {
     background-color: rgba(0, 0, 0, 0.15);
     border-radius: 10px;
-    padding: 1rem;
-    flex-shrink: 0;
-    flex-grow: 1;
+    padding: 0.3rem;
+    flex: 1 1 auto;
+    min-width: 250px;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .create-race-div {
@@ -89,7 +141,7 @@ main {
 .create-race-container {
     display: flex;
     justify-content: flex-start;
-    margin: 5px auto;
+    margin: 1px auto;
     font-size: 0.9em;
     width: 100%;
     background-color: rgba(255, 255, 255, 0.02);
@@ -102,9 +154,10 @@ main {
     justify-content: flex-start;
     background-color: rgba(0, 0, 0, 0.15);
     border-radius: 10px;
-    min-width: 15rem;
-    margin: 1rem;
+    margin: 6px 4px;
     padding: 0 2rem;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 select option:active {
@@ -125,14 +178,19 @@ select {
     margin: 1rem auto;
     background: transparent;
     border: none;
-    color: white;
-    font-size: 2rem;
+    color: #c4c2c2;
+    font-size: 150%;
 }
 
-input[type=datetime-local]{
+.create-race-object input[type=datetime-local]{
     font-size: 150%;
     font-family: 'Titillium Web', sans-serif;
     justify-self: center;
+
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 input[type=text]:focus,
@@ -140,13 +198,14 @@ input[type=datetime-local]:focus {
     outline: none;
 }
 
-.create-race-object button {
+.create-race-object button, .race-info button, .race-row button {
     font-family: 'Titillium Web', sans-serif;
     font-size: 3rem;
-    width: 100%;
-    margin: 0;
-    color: white;
-    transition: all 1s;
+    width: fit-content;
+    margin: auto;
+    padding: 2px;
+    color: #c4c2c2;
+    transition: all 0.2s;
 
     background: transparent;
     border-radius: 16px;
@@ -156,21 +215,102 @@ input[type=datetime-local]:focus {
     border: 6px solid #8100EF;
 }
 
-.create-race-object button:hover {
+.create-race-object button:hover, .race-info button:hover, .race-row button:hover {
     cursor: pointer;
-    background-color: #8100EF;
-    transition: 1s;
+    background-color: #8100EF   ;
+    transition: 0.2s;
+    transform: scale(1.05);
 }
 
-.create-race-object button:active {
-    background-color: #6800c1;
+.create-race-object button:active, .race-info button:active, .race-row button:active {
+    background-color: #6800c1 !important;
+}
+.race-info button {
+    font-size: 1rem;
+    width: auto;
+    padding: 3px;
+    border-radius: 12px;
+}
+
+.race-row button {
+    font-size: 20px;
+    border: none;
+    border-radius: 5px;
+
+}
+.race-delete{
+    border: 5px solid #600c0c !important;
+    border-radius: 20px !important;
+}
+.race-edit{
+    border: 5px solid #0a1580 !important ;
+    border-radius: 20px !important;
+}
+.race-delete:hover{
+    background-color: #600c0c !important;
+    transform: scale(1.05);
+
+}
+.race-edit:hover{
+    background-color: #0a1580 !important;
+    transform: scale(1.05);
+}
+
+.race-buttons button{
+    padding: 7rem;
+    border: 5px solid #000000;
+    border-radius: 12px;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.race-buttons button:hover{
+    transform: scale(1.05);
+}
+
+.button1 {
+    background-color: #3498db;
+}
+.button2 {
+    background-color: #e67e22;
+}
+.button3 {
+    background-color: #2ecc71;
+}
+.button4 {
+    background-color: #9b59b6;
+}
+.button5 {
+    background-color: #e74c3c;
 }
 
 .site-header,
 .site-footer {
     width: 100%;
     background-color: #222;
-    color: white;
+    color: #c4c2c2;
     text-align: center;
     padding: 0.5rem 1rem;
 }
+
+.leader-board th,
+.leader-board td {
+    font-size: 25px;
+    text-align: center;
+    padding: 1rem;
+}
+
+.car-num {
+    font-weight: bold;
+    color: #000000;
+    border-radius: 6px;
+    width: 3rem;
+}
+
+.car-num.num1 { background-color: #3498db; }
+.car-num.num2 { background-color: #e67e22; }
+.car-num.num3 { background-color: #2ecc71; }
+.car-num.num4 { background-color: #9b59b6; }
+.car-num.num5 { background-color: #e74c3c; }
