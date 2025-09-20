@@ -3,7 +3,7 @@
 <h1>Front Desk Dashboard</h1>
 
 <div class="front-desk-container">
-    <div class="upcoming-race-div">
+    <div class="dark-div-container">
         <h1>Upcoming races</h1>
         <table class="upcoming-race-table styled-table">
             <tr>
@@ -12,6 +12,7 @@
                 <th>Status</th>
                 <th>Options</th>
             </tr>
+            <!--VVV THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA VVV-->
             <% races.forEach(race => { %>
                 <tr class="race-row">
                     <td><%= race.raceName %></td>
@@ -23,6 +24,7 @@
                     </td>
                 </tr>
             <% }) %>
+            <!--^^^ THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA ^^^-->
         </table>
     </div>
     <div class="create-race-div">
