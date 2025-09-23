@@ -5,18 +5,15 @@
 }
 
 html, body {
-    height: auto;
-    min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
 }
 
 body {
     display: flex;
-    justify-content: center;
     flex-direction: column;
     min-height: 100vh;
-    font-family: "Titillium Web", sans-serif;
+    font-family: "Titillium Web", "Inter", sans-serif;
     background: linear-gradient(338deg, rgba(41, 28, 66, 1) 0%, rgba(21, 21, 30, 1) 100%) fixed;
     color: #c4c2c2;
 }
@@ -25,6 +22,24 @@ h1 {
     color: inherit;
     text-align: center;
 }
+
+.site-header .main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.site-header .main-nav a:hover {
+    color: #b8b8b8;
+    transform: scale(1.1);
+    border-bottom: 2px solid #8100EF;
+    text-script: 0 0 4px #8100EF;
+}
+
 .time-remaining {
     background-color: rgba(255, 255, 255, 0.02);
     width: 100%;
@@ -43,7 +58,9 @@ h1 {
     border-radius: 10px;
     font-size: 7.7rem;
 }
-.race-buttons{
+
+
+.race-buttons, .race-info-buttons{
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -120,83 +137,97 @@ main {
 }
 
 
-
-.dark-div-container,
-.create-race-div {
-    background-color: rgba(0, 0, 0, 0.15);
-    border-radius: 10px;
-    padding: 0.3rem;
-    flex: 1 1 auto;
-    min-width: 250px;
-
+.dark-div-container, .create-race-div, .box {
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    flex: 1 1 300px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     display: flex;
     flex-direction: column;
+    gap: 0.5rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
 }
 
-.create-race-div {
-    display: flex;
-    flex-direction: column;
-}
-
-.create-race-container {
-    display: flex;
-    justify-content: flex-start;
-    margin: 1px auto;
-    font-size: 0.9em;
-    width: 100%;
-    background-color: rgba(255, 255, 255, 0.02);
-    border-radius: 10px;
-}
-
-.create-race-object {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    background-color: rgba(0, 0, 0, 0.15);
-    border-radius: 10px;
-    margin: 6px 4px;
-    padding: 0 2rem;
-    flex: 1 1 0;
-    min-width: 0;
-}
 
 select option:active {
     color: #8100EF;
 }
 
 select option {
-    border: none;
-    background-color: transparent;
-    color: #000;
-}
-
-input[type=text],
-input[type=datetime-local],
-select {
-    width: 100%;
-    height: 3rem;
-    margin: 1rem auto;
-    background: transparent;
-    border: none;
+    background-color: #1d1b27;
     color: #c4c2c2;
-    font-size: 150%;
 }
 
-.create-race-object input[type=datetime-local]{
-    font-size: 150%;
-    font-family: 'Titillium Web', sans-serif;
-    justify-self: center;
+select, input[type=text], input[type=datetime-local] {
+    background: rgba(255,255,255,0.05);
+    color: #c4c2c2;
+    border-radius: 8px;
+    padding: 0.5rem;
+    flex: 1;
 
-    min-width: 0;
-    max-width: 100%;
-    width: 100%;
-    box-sizing: border-box;
+}
+select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
+    transform: scale(1.05);
+    transition-duration: 0.2s;
+}
+
+
+.dashboard-box {
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    width: 80%;
+    margin: 0 auto 1rem auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+
+.create-race-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.create-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.create-row label {
+    flex: 1 1 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.submit-race {
+    align-self: flex-end;
+    padding: 0.5rem 2rem;
+    border-radius: 10px;
+    border: 2px solid #8100EF;
+    background: rgba(0,0,0,0.15);
+    color: #c4c2c2;
+    cursor: pointer;
+    transition: 0.2s;
+
+}
+
+.submit-race:hover {
+    background: #8100EF;
+    color: #fff;
+    transform: scale(1.05);
 }
 
 input[type=text]:focus,
 input[type=datetime-local]:focus {
     outline: none;
+
 }
+
 
 .create-race-object button, .race-info button, .race-row button {
     font-family: 'Titillium Web', sans-serif;
@@ -214,60 +245,78 @@ input[type=datetime-local]:focus {
     -webkit-backdrop-filter: blur(5px);
     border: 6px solid #8100EF;
 }
-
-.create-race-object button:hover, .race-info button:hover, .race-row button:hover {
-    cursor: pointer;
-    background-color: #8100EF   ;
-    transition: 0.2s;
-    transform: scale(1.05);
+.create-race-submit {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
 }
 
-.create-race-object button:active, .race-info button:active, .race-row button:active {
-    background-color: #6800c1 !important;
-}
+
+
 .race-info button {
     font-size: 1rem;
     width: auto;
     padding: 3px;
     border-radius: 12px;
-}
-
-.race-row button {
-    font-size: 20px;
-    border: none;
-    border-radius: 5px;
 
 }
-.race-delete{
-    border: 5px solid #600c0c !important;
-    border-radius: 20px !important;
-}
-.race-edit{
-    border: 5px solid #0a1580 !important ;
-    border-radius: 20px !important;
-}
-.race-delete:hover{
-    background-color: #600c0c !important;
-    transform: scale(1.05);
 
+
+.race-delete, .race-edit {
+
+    font-family: 'Titillium Web', sans-serif;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background-color: rgba(0,0,0,0.15);
+    color: #fff;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.4s
 }
-.race-edit:hover{
-    background-color: #0a1580 !important;
-    transform: scale(1.05);
+
+
+.race-delete::before, .race-edit::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: -3px; right: -3px; bottom: -3px;
+    border-radius: 20px;
+    z-index: -1;
+    background: linear-gradient(45deg, #ff4c4c, #600c0c);
+    opacity: 0.8;
+    transition: background-color 0.4s
 }
+
+.race-edit::before {
+    background: linear-gradient(45deg, #4c6bff, #0a1580);
+}
+
+.race-delete:hover, .race-edit:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(255,255,255,0.3), 0 0 25px rgba(255,255,255,0.2) inset;
+}
+
+
+.race-delete:hover { background-color: #7a0b0b; }
+.race-edit:hover { background-color: #0c1b9c; }
+
 
 .race-buttons button{
     padding: 7rem;
-    border: 5px solid #000000;
+    border: 5px solid #000;
     border-radius: 12px;
     color: white;
     font-size: 2rem;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 .race-buttons button:hover{
     transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
 }
 
 .button1 {
@@ -293,6 +342,9 @@ input[type=datetime-local]:focus {
     color: #c4c2c2;
     text-align: center;
     padding: 0.5rem 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 100
 }
 
 .leader-board th,
@@ -314,3 +366,391 @@ input[type=datetime-local]:focus {
 .car-num.num3 { background-color: #2ecc71; }
 .car-num.num4 { background-color: #9b59b6; }
 .car-num.num5 { background-color: #e74c3c; }
+
+
+
+.race-control-page .race-state-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.race-control-page .race-state-buttons .state {
+    flex: 1 1 150px;
+    padding: 3rem;
+    font-size: 1.5rem;
+    color: #030000;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.race-control-page .race-state-buttons .state:hover {
+    transform: scale(1.05);
+
+
+}
+
+.race-control-page .button-safe      { background-color: rgba(40,167,69,0.8); color:#000; }
+.race-control-page .button-hazard    { background-color: rgba(240,165,0,0.8); color:#000; }
+.race-control-page .button-danger    { background-color: rgba(192,57,43,0.8); color:#fff; }
+.race-control-page .button-finish    { background-color: rgba(158,155,160,0.8); color:#000;}
+.race-control-page .button-disqualify{ background-color: rgba(0, 0, 0, 0.85); color:#fff; }
+
+.race-info-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.race-info-button {
+    font-family: 'Titillium Web', sans-serif;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 16px;
+    border: 6px solid #8100EF ;
+    background: rgba(0,0,0,0.15);
+    color: #c4c2c2;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.race-info-button:hover {
+    color: #fff;
+    transform: scale(1.05);
+
+}
+
+.race-control-page .race-state-buttons .state {
+    width: 250px;
+    height: 190px;
+    padding: 0;
+    border: 0.5px solid #cbcbcb;
+    color: #ffffff !important;
+}
+
+
+.next-race-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    width: 61.8%;
+    margin: 0 auto;
+}
+
+
+.nr-box {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid #8100EF;
+    border-radius: 12px;
+    padding: 1rem;
+    flex: 1 1 300px;
+    color: #c4c2c2;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+
+.nr-box h2 {
+    color: #8100EF;
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+
+
+.nr-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.4em;
+}
+
+.nr-table th,
+.nr-table td {
+    padding: 10px;
+    background-color: rgba(0,0,0,0.15);
+    border-radius: 8px;
+    text-align: center;
+}
+
+
+.nr-timer-display {
+    font-size: 4rem;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.03);
+    box-shadow: 0 0 10px rgba(129,0,239,0.3);
+}
+
+
+.nr-upcoming, .nr-instructions {
+    flex: 1 1 45%;
+}
+
+
+.nr-timer {
+    flex: 1 1 95%;
+    margin-top: 1rem;
+}
+
+.nr-guidelines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-between;
+}
+
+.nr-guidelines > div {
+    flex: 1 1 45%;
+    min-width: 250px;
+}
+
+.nr-guidelines h3 {
+    color: #a465d8;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid rgb(148, 147, 147);
+}
+
+.front-grid {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 2rem 5%;
+}
+
+
+.hero {
+    position: relative;
+    flex: 1 1 70%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+.hero-img {
+    width: 100%;
+    height: 80vh;
+    object-fit: cover;
+    filter: brightness(70%);
+    transition: transform .5s;
+}
+.hero-img:hover { transform: scale(1.02); }
+.hero-overlay {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    transform: none;
+    text-align: left;
+    color: #fff;
+    text-shadow: 0 0 12px #000;
+}
+.hero-overlay h1 { font-size: 3rem; color: #f7f7f7; }
+
+
+.side-thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 0 0 25%;
+}
+.side-thumbs .thumb {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+    transition: transform .3s, box-shadow .3s;
+}
+.side-thumbs .thumb:hover {
+    transform: scale(1.05);
+    box-shadow: 0 16px 30px rgba(0,0,0,0.65);
+}
+
+.side-thumbs .thumb img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    object-position: center;
+    transition: filter 0.3s;
+}
+.side-thumbs .thumb:hover img {
+    filter: brightness(100%);
+}
+
+
+.thumb-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #f1f0f0;
+    text-align: center;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    transition: background 0.3s;
+}
+.thumb-overlay h3 {
+    font-size: clamp(1rem, 4vw, 2rem);
+    margin: 0.2rem 0;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.thumb-overlay p {
+    font-size: clamp(0.8rem, 3vw, 1.5rem);
+    margin: 0;
+    font-weight: bold;
+}
+.thumb:hover .thumb-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 60%);
+}
+
+.thumb-overlay h3,
+.thumb-overlay p {
+    text-shadow: 0 0 5px #808080, 0 0 10px #808080, 0 0 15px #808080, 0 0 20px #808080;
+}
+
+
+
+.hall-of-fame {
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto 2rem;
+    padding: 2rem;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    color: #e0e0e0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250px;
+}
+
+.hall-of-fame h2 {
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #8100ef;
+    padding-bottom: .8rem;
+    color: #fff;
+}
+
+.hof-columns {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    align-items: flex-start;
+}
+
+.hof-col {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: left;
+}
+
+.hof-col h3 {
+    color: #8100ef;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hof-col ol {
+    list-style: none; /* Remove default list style */
+    padding: 0;
+    margin: 0;
+}
+
+.hof-col li {
+    background-color: rgba(0,0,0,0.1);
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    color: #c4c2c2;
+    transition: background-color 0.3s;
+}
+
+.hof-col li:last-child {
+    margin-bottom: 0;
+}
+
+.hof-col li:hover {
+    background-color: rgba(129, 0, 239, 0.15);
+}
+
+.hof-col li span:first-child {
+    font-weight: bold;
+    color: #8100ef;
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+.hof-col li span:last-child {
+    font-weight: normal;
+    color: #f0f0f0;
+}
+.project-bar {
+    background-color: #000;
+    color: #f7f7f7;
+    text-align: center;
+    padding: 0.6rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    width: 100%;
+    border-top: 1px solid #333;
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
+}
+
+.hof-easter {
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+}
+.hof-easter:visited {
+    color: inherit;
+}
+.hof-easter:hover,
+.hof-easter:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+
+

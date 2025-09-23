@@ -1,72 +1,40 @@
-<h1>Front Desk Dashboard</h1>
-
 <div class="div-container">
-    <div class="dark-div-container">
-        <h1>Upcoming races</h1>
-        <table class="upcoming-race-table styled-table">
+    <!--^^^ THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA ^^^-->
+    <div class="dashboard-box">
+        <h1>Upcoming Races</h1>
+        <table class="styled-table">
+            <tr><td>Title:</td><td>TestRace</td></tr>
+            <tr><td>Date & Time:</td><td>June 21, 2018</td></tr>
+            <tr><td>Status:</td><td>Scheduled</td></tr>
             <tr>
-                <th>Title</th>
-                <th>Date & Time</th>
-                <th>Status</th>
-                <th>Options</th>
-            </tr>
-            <!--VVV THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA VVV-->
-            <tr class="race-row">
-                <td>TestRace</td>
-                <td>June 21, 2018</td>
-                <td>Scheduled</td>
+                <td>Options:</td>
                 <td>
                     <button class="race-edit">Edit</button>
                     <button class="race-delete">Delete</button>
                 </td>
             </tr>
-            <!--^^^ THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA ^^^-->
         </table>
     </div>
 
-    <div class="create-race-div">
-        <h1 style="padding-bottom: 20px">Create race</h1>
-        <div class="create-race-container">
-            <div class="create-race-object">
-                <h1 style="text-align: left">Title:</h1>
-            </div>
-            <div class="create-race-object" style="width: 100%">
-                <label>
-                    <input type="text">
-                </label>
-            </div>
-        </div>
-
-        <div class="create-race-container">
-            <div class="create-race-object">
-                <h1 style="text-align: left">Date & Time:</h1>
-            </div>
-            <div class="create-race-object" style="width: 100%; justify-content: center">
-                <label>
-                    <input type="datetime-local" id="startTime" name="startTime" required />
-                </label>
-            </div>
-        </div>
-
-        <div class="create-race-container">
-            <div class="create-race-object">
-                <h1 style="text-align: left">Status:</h1>
-            </div>
-            <div class="create-race-object" style="width: 100%">
-                <label>
-                    <select name="racers" id="racers">
-                        <option value="">-- Choose a racer --</option>
-                        <option value="">Racer1</option>
-                        <option value="">Racer2</option>
-                        <option value="">Racer3</option>
+    <!--VVV THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA VVV-->
+    <div class="dashboard-box">
+        <h1>Create Race</h1>
+        <div class="create-race-form">
+            <div class="create-row">
+                <label>Title: <input type="text"></label>
+                <label>Date & Time: <input type="datetime-local"></label>
+                <label>Status:
+                    <select>
+                        <option>-- Choose a racer --</option>
+                        <option>Racer1</option>
+                        <option>Racer2</option>
+                        <option>Racer3</option>
+                        <option>Racer4</option>
+                        <option>Racer5</option>
                     </select>
                 </label>
+                <div class="create-race-submit">
+                    <button class="race-info-button">Submit Race</button>
             </div>
-        </div>
-        <div class="create-race-container">
-            <div class="create-race-object glass-card" style="width: 100%; margin: 0; padding: 0;">
-                <button>Submit Race</button>
-            </div>
-        </div>
     </div>
 </div>
