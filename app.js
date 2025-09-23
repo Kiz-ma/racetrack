@@ -22,11 +22,25 @@ app.get('/', (req, res) => {
 
 
 // Employee interfaces
-app.get('/front-desk', (req, res) => {
-    const raw = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
-    const data = JSON.parse(raw);
+app.get('/front-desk', async (req, res) => {
+    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
+    const raceData = JSON.parse(rawRaces);
 
-    res.render('employee/front-desk', { title: 'Front Desk', races: data.races });
+    const page = parseInt(req.query.page) || 1;
+    const limit = 5;
+    const offset = (page - 1) * limit;
+
+    const total = raceData.races.length;
+    const totalPages = Math.ceil(total / limit);
+
+    const paginatedRaces = raceData.races.slice(offset, offset + limit);
+
+    res.render('employee/front-desk', {
+        title: 'Front Desk',
+        races: paginatedRaces,
+        currentPage: page,
+        totalPages
+    });
 });
 app.get('/race-control', (req, res) => {
     res.render('employee/race-control', { title: 'Race Control' });

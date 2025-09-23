@@ -740,7 +740,67 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T14:38:57.462Z"
+    },
+    {
+      "id": 38,
+      "raceName": "Test Race 1758620965350",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-09-23T09:49:25.350Z"
+    },
+    {
+      "id": 39,
+      "raceName": "ManualRaceTest",
+      "participants": [
+        {
+          "name": "Racer3",
+          "carNumber": 1
+        },
+        {
+          "name": "Racer1",
+          "carNumber": 2
+        },
+        {
+          "name": "Racer4",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-09-24T10:32:00.000Z"
+    },
+    {
+      "id": 40,
+      "raceName": "ManualRace2",
+      "participants": [
+        {
+          "name": "Racer2",
+          "carNumber": 1
+        },
+        {
+          "name": "Racer5",
+          "carNumber": 2
+        },
+        {
+          "name": "Racer3",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-09-23T12:15:00.000Z"
     }
   ],
-  "nextId": 38
+  "nextId": 41
 }

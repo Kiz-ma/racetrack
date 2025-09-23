@@ -1,12 +1,13 @@
 <div class="div-container">
-    <!--^^^ THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA ^^^-->
     <div class="dashboard-box">
         <h1>Upcoming Races</h1>
         <table class="styled-table">
-            <th>Title:</th>
-            <th>Date & Time:</th>
-            <th>Status:</th>
-            <th>Options:</th>
+            <tr>
+                <th>Title:</th>
+                <th>Date & Time:</th>
+                <th>Status:</th>
+                <th>Options:</th>
+            </tr>
             <% races.forEach(race => { %>
                 <tr>
                     <td><%= race.raceName %></td>
@@ -19,29 +20,56 @@
                 </tr>
             <% }) %>
         </table>
+
+        <!-- Pagination Controls -->
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+                <a href="?page=<%= currentPage - 1 %>">Previous</a>
+            <% } %>
+
+            <% for (let i = 1; i <= totalPages; i++) { %>
+                <a href="?page=<%= i %>" class="<%= currentPage === i ? 'active' : '' %>">
+                    <%= i %>
+                </a>
+            <% } %>
+
+            <% if (currentPage < totalPages) { %>
+                <a href="?page=<%= currentPage + 1 %>">Next</a>
+            <% } %>
+        </div>
     </div>
 
-    <!--VVV THIS IS AN EXAMPLE RACE ROW TO BUILD WITH RACE DATA VVV-->
     <div class="dashboard-box">
         <h1>Create Race</h1>
         <div class="create-race-form">
             <div class="create-row">
-                <label>Title: <input type="text"></label>
-                <label>Date & Time: <input type="datetime-local"></label>
-                <label>Status:
-                    <select>
-                        <option>-- Choose a racer --</option>
-                        <option>Racer1</option>
-                        <option>Racer2</option>
-                        <option>Racer3</option>
-                        <option>Racer4</option>
-                        <option>Racer5</option>
-                    </select>
+                <label>Title:
+                    <input type="text" id="race-title">
                 </label>
+                <label>Date & Time:
+                    <input type="datetime-local" id="race-datetime">
+                </label>
+                <div id="racer-select-container">
+                    <label>Racers:
+                        <select class="racer-select">
+                            <option value="">-- Choose a racer --</option>
+                            <option>Racer1</option>
+                            <option>Racer2</option>
+                            <option>Racer3</option>
+                            <option>Racer4</option>
+                            <option>Racer5</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="button" id="add-racer">Add Racer</button>
+                <button type="button" id="remove-racer">Remove Racer</button>
+
                 <div class="create-race-submit">
-                    <button class="race-info-button">Submit Race</button>
+                    <button id="submit-race" class="race-info-button">Submit Race</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<script src="/js/createRace.js"></script>

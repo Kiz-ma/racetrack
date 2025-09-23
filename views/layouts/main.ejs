@@ -29,7 +29,10 @@
 <!-- Footer always consistent -->
 <%- include('../partials/footer') %>
 
-<script src="/js/socket.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    window.socket = io();
+</script>
 <% if (typeof pageJs !== 'undefined') { %>
     <script src="/js/<%= pageJs %>.js"></script>
 <% } %>
