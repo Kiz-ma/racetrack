@@ -3,16 +3,21 @@
     <div class="dashboard-box">
         <h1>Upcoming Races</h1>
         <table class="styled-table">
-            <tr><td>Title:</td><td>TestRace</td></tr>
-            <tr><td>Date & Time:</td><td>June 21, 2018</td></tr>
-            <tr><td>Status:</td><td>Scheduled</td></tr>
-            <tr>
-                <td>Options:</td>
-                <td>
-                    <button class="race-edit">Edit</button>
-                    <button class="race-delete">Delete</button>
-                </td>
-            </tr>
+            <th>Title:</th>
+            <th>Date & Time:</th>
+            <th>Status:</th>
+            <th>Options:</th>
+            <% races.forEach(race => { %>
+                <tr>
+                    <td><%= race.raceName %></td>
+                    <td><%= new Date(race.startTime).toLocaleString() %></td>
+                    <td><%= race.raceStatus %></td>
+                    <td>
+                        <button class="race-edit" data-id="<%= race.id %>">Edit</button>
+                        <button class="race-delete" data-id="<%= race.id %>">Delete</button>
+                    </td>
+                </tr>
+            <% }) %>
         </table>
     </div>
 
