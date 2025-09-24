@@ -21,23 +21,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("racer-select-container");
 
     addBtn?.addEventListener("click", () => {
-        const selects = container.querySelectorAll("select");
+        const wrappers = container.querySelectorAll('.racer-wrapper');
 
-        if (selects.length <= 7) {
-            const firstSelect = container.querySelector("select");
-            const newSelect = firstSelect.cloneNode(true);
-            newSelect.selectedIndex = 0;
-            container.appendChild(newSelect);
+        if (wrappers.length <= 7) {
+            const firstWrapper = container.querySelector('.racer-wrapper');
+            const newWrapper = firstWrapper.cloneNode(true);
+            newWrapper.querySelector('select').selectedIndex = 0;
+            container.appendChild(newWrapper);
         }
     });
 
     removeBtn?.addEventListener("click", () => {
-        const selects = container.querySelectorAll("select");
-
-        // Keep at least one select box
-        if (selects.length > 1) {
-            container.removeChild(selects[selects.length - 1]);
-        }
+        const wrappers = container.querySelectorAll('.racer-wrapper');
+        if (wrappers.length > 1) container.removeChild(wrappers[wrappers.length - 1]);
     });
 
     // Submit race

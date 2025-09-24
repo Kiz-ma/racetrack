@@ -800,7 +800,43 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-23T12:15:00.000Z"
+    },
+    {
+      "id": 41,
+      "raceName": "ManualTestNoBug",
+      "participants": [
+        {
+          "name": "Racer1",
+          "carNumber": 1
+        },
+        {
+          "name": "Racer2",
+          "carNumber": 2
+        },
+        {
+          "name": "Racer5",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-09-23T09:24:00.000Z"
+    },
+    {
+      "id": 42,
+      "raceName": "ManualTest4",
+      "participants": [
+        {
+          "name": "Racer3",
+          "carNumber": 1
+        },
+        {
+          "name": "Racer1",
+          "carNumber": 2
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-09-23T20:45:00.000Z"
     }
   ],
-  "nextId": 41
+  "nextId": 43
 }
