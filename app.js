@@ -43,7 +43,13 @@ app.get('/front-desk', async (req, res) => {
     });
 });
 app.get('/race-control', (req, res) => {
-    res.render('employee/race-control', { title: 'Race Control' });
+    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
+    const raceData = JSON.parse(rawRaces);
+
+    res.render('employee/race-control', {
+        title: 'Race Control',
+        races: raceData
+    });
 });
 app.get('/lap-line-tracker', (req, res) => {
     res.render('employee/lap-line-tracker', { title: 'Lap-line Tracker' });
