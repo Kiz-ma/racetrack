@@ -1,45 +1,161 @@
-<div class="div-container top-row">
-    <div class="dark-div-container">
-        <h1>Race Info:</h1>
-        <table class="race-info styled-table">
+<div class="div-container">
+    <div class="dashboard-box upcoming-races" id="race-list">
+        <h1>Upcoming Races</h1>
+        <table class="styled-table">
             <tr>
-                <td>Title: RaceReview</td>
+                <th>Title</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Action</th>
             </tr>
-            <tr>
-                <td>Date: 09/12/2021, 14:30:00</td>
-            </tr>
-            <tr>
-                <td>Status: setup</td>
-            </tr>
-            <tr>
+            <tbody>
+            <% races.forEach(race => { if (race.raceStatus !== "finished"){%>
+                <tr>
+                    <td><%= race.raceName %></td>
+                    <td><%= new Date(race.startTime).toLocaleString() %></td>
+                    <td><%= race.raceStatus %></td>
+                    <td>
+                        <button class="view-race"
+                                data-race='<%- JSON.stringify(race) %>'>
+                            View
+                        </button>
+                    </td>
+                </tr>
+            <% }}) %>
+            </tbody>
         </table>
-        <div class="race-info-buttons">
-            <button class="race-info-button">DRIVERS</button>
-            <button class="race-info-button">PREPARE</button>
+    </div>
+</div>
+
+<!-- Race details panel (initially empty/hidden) -->
+<div id="race-details" style="display:none;">
+    <div class="div-container top-row">
+        <div class="dark-div-container">
+            <h1>Race Info:</h1>
+            <table class="race-info styled-table">
+                <tbody>
+                <tr><td>Title: <span id="info-title"></span></td></tr>
+                <tr><td>Date: <span id="info-date"></span></td></tr>
+                <tr><td>Status: <span id="info-status"></span></td></tr>
+                </tbody>
+            </table>
+            <div class="race-info-buttons">
+                <button class="race-info-button">DRIVERS</button>
+                <button class="race-info-button">PREPARE</button>
+            </div>
+        </div>
+
+        <div class="dark-div-container">
+            <h1>Time remaining:</h1>
+            <h1 class="time-remaining">--:--</h1>
+        </div>
+
+        <div class="dark-div-container">
+            <h1>Current mode:</h1>
+            <h1 class="current-mode">😎</h1>
         </div>
     </div>
 
-    <div class="dark-div-container">
-        <h1>Time remaining:</h1>
-        <h1 class="time-remaining">10:00</h1>
-    </div>
-
-    <div class="dark-div-container">
-        <h1>Current mode:</h1>
-        <h1 class="current-mode">😎</h1>
-    </div>
-</div>
-<div class="div-container bottom-row">
-    <div class="dark-div-container">
-        <h1>Race controls</h1>
-        <div class="race-control-page">
-            <div class="race-state-buttons">
-                <button class="state button-safe">SAFE</button>
-                <button class="state button-hazard">HAZARD</button>
-                <button class="state button-danger">DANGER</button>
-                <button class="state button-finish">FINISH</button>
-                <button class="state button-disqualify">DISQUALIFY</button>
+    <div class="div-container bottom-row">
+        <div class="dark-div-container">
+            <h1>Race controls</h1>
+            <div class="race-control-page">
+                <div class="race-state-buttons">
+                    <button class="state button-safe">SAFE</button>
+                    <button class="state button-hazard">HAZARD</button>
+                    <button class="state button-danger">DANGER</button>
+                    <button class="state button-finish">FINISH</button>
+                    <button class="state button-disqualify">DISQUALIFY</button>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Driver Modal -->
+<div id="driver-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Drivers</h2>
+        <table class="styled-table" id="driver-list">
+            <tr>
+                <th>Name</th>
+                <th>Car Number</th>
+            </tr>
+            <tbody id="driver-list-body">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const raceList = document.getElementById("race-list")
+        const detailPanel = document.getElementById("race-details");
+        const titleEl = document.getElementById("info-title");
+        const dateEl = document.getElementById("info-date");
+        const statusEl = document.getElementById("info-status");
+        const driverModal = document.getElementById("driver-modal");
+        const driverList = document.getElementById("driver-list-body");
+        const closeBtn = driverModal.querySelector(".close");
+
+        let currentRace = null;
+
+        document.querySelectorAll(".view-race").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentRace = JSON.parse(btn.dataset.race);
+
+                // Fill race info
+                titleEl.textContent = currentRace.raceName;
+                dateEl.textContent = currentRace.startTime;
+                statusEl.textContent = currentRace.raceStatus;
+
+                // Show panel
+                raceList.style.display = "none";
+                detailPanel.style.display = "block";
+
+                console.log("Viewing race:", currentRace);
+            });
+        });
+
+        // When the Drivers button is clicked
+        document.querySelector(".race-info-buttons .race-info-button:nth-child(1)")
+            .addEventListener("click", () => {
+                // Example driver data — replace with your actual race data
+                const currentDrivers = currentRace.participants;
+
+                // Clear old list
+                driverList.innerHTML = "";
+
+                // Populate driver list
+                currentDrivers.forEach(driver => {
+                    const table = document.getElementById("driver-list-body");
+                    const row = document.createElement("tr");
+                    const name = document.createElement("td");
+                    const number = document.createElement("td");
+
+                    name.innerHTML = driver.name;
+                    number.innerHTML = driver.carNumber;
+                    row.appendChild(name);
+                    row.appendChild(number);
+                    table.appendChild(row);
+                });
+
+                driverModal.style.display = "flex";
+            });
+
+        // Close modal when X is clicked
+        closeBtn.addEventListener("click", () => {
+            driverModal.style.display = "none";
+        });
+
+        // Close modal when clicking outside content
+        driverModal.addEventListener("click", (e) => {
+            if (e.target === driverModal) {
+                driverModal.style.display = "none";
+            }
+        });
+    });
+</script>

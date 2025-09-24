@@ -48,7 +48,7 @@ app.get('/race-control', (req, res) => {
 
     res.render('employee/race-control', {
         title: 'Race Control',
-        races: raceData
+        races: raceData.races
     });
 });
 app.get('/lap-line-tracker', (req, res) => {
