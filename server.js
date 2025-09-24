@@ -182,26 +182,42 @@ socket.on(`record-lap`, (data) => {
       }
     });
 
-    socket.on(`end-session`, (raceId) => {
-            try {
+socket.on(`end-session`, (raceId) => {
+    try {
 
-                //stop the timer
-                 timerService.stopRaceTimer(raceId);
-                const race = raceStore.finishRace(raceId);
-                const nextRace = raceStore.getNextRace();
-
-                timerService.clearRaceTimer(raceId);
-
-                io.emit(`session-ended`, {
-                    endedRace: race,
-                    nextRace: nextRace,
-                    proceedToPaddock: !!nextRace
-                });
-            } catch (error) {
-                socket.emit(`error`, { message: error.message });
-              }
-            });
+        timerService.stopRaceTimer(raceId);
         
+
+        const race = raceStore.finishRace(raceId);
+        
+        // Update driver statistics using the driver store file
+        if (race && race.participants) {
+            const driverStore = require('./services/driverStore');
+            race.participants.forEach(participant => {
+                const lapData = lapTracking.getDriverLapData(raceId, participant.carNumber);
+                driverStore.updateDriverStats(participant.name, {
+                    raceId: raceId,
+                    fastestLap: lapData ? lapData.fastestLap : null
+                });
+            });
+        }
+        
+        // Get next race
+        const nextRace = raceStore.getNextRace();
+        
+        // Clear timer data
+        timerService.clearRaceTimer(raceId);
+        
+        // Emit session ended
+        io.emit(`session-ended`, {
+            endedRace: race,
+            nextRace: nextRace,
+            proceedToPaddock: !!nextRace
+        });
+    } catch (error) {
+        socket.emit(`error`, { message: error.message });
+    }
+});
     });
 
 server.listen(port, () => {
