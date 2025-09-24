@@ -1,5 +1,5 @@
 <div class="div-container">
-    <div class="dashboard-box">
+    <div class="dashboard-box upcoming-races">
         <h1>Upcoming Races</h1>
         <table class="styled-table">
             <tr>
@@ -22,6 +22,7 @@
         </table>
 
         <!-- Pagination Controls -->
+
         <div class="pagination">
             <% if (currentPage > 1) { %>
                 <a href="?page=<%= currentPage - 1 %>">Previous</a>
@@ -49,23 +50,25 @@
                 <label>Date & Time:
                     <input type="datetime-local" id="race-datetime">
                 </label>
-                <div id="racer-select-container">
-                    Racers:
-                    <div class="racer-wrapper">
-                        <label>
-                            <select class="racer-select">
-                                <option value="">-- Choose a racer --</option>
-                                <option>Racer1</option>
-                                <option>Racer2</option>
-                                <option>Racer3</option>
-                                <option>Racer4</option>
-                                <option>Racer5</option>
-                            </select>
-                        </label>
+            </div>
+                <div class="racer-select-container">
+                    <label>Racers:</label>
+                    <div id="racer-select-container">
+                        <select class="racer-select">
+                            <option value="">-- Choose a racer --</option>
+                            <option>Racer1</option>
+                            <option>Racer2</option>
+                            <option>Racer3</option>
+                            <option>Racer4</option>
+                            <option>Racer5</option>
+                        </select>
                     </div>
                 </div>
-                <button type="button" id="add-racer">Add Racer</button>
-                <button type="button" id="remove-racer">Remove Racer</button>
+                <div class ="create-race-form-buttons">
+                    <button type="button" id="add-racer" class="frontdesk-button">Add Racer</button>
+                    <button type="button" id="remove-racer" class="frontdesk-button">Remove Racer</button>
+                </div>
+
 
                 <div class="create-race-submit">
                     <button id="submit-race" class="race-info-button">Submit Race</button>
@@ -73,6 +76,5 @@
             </div>
         </div>
     </div>
-</div>
 
 <script src="/js/createRace.js"></script>
