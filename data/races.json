@@ -1,23 +1,6 @@
 {
   "races": [
     {
-      "id": 1,
-      "raceName": "Test Race",
-      "participants": [
-        {
-          "name": "Driver 1",
-          "carNumber": 1
-        },
-        {
-          "name": "Driver 2",
-          "carNumber": 2
-        }
-      ],
-      "raceStatus": "finished",
-      "startTime": "2025-09-10T12:04:05.471Z",
-      "finishedAt": "2025-09-17T11:26:11.527Z"
-    },
-    {
       "id": 3,
       "raceName": "Test Race",
       "participants": [
