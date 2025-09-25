@@ -61,4 +61,31 @@ document.addEventListener("DOMContentLoaded", () => {
             participants: racers
         });
     });
+
+    // Handle delete button clicks
+    document.querySelectorAll(".race-delete").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const raceId = btn.dataset.id;
+
+            if (confirm("Are you sure you want to delete this race?")) {
+                socket.emit("delete-race", raceId);
+            }
+        });
+    });
+
+    // Handle race deletion broadcast from server
+    socket.on("race-deleted", (deletedRace) => {
+        if (!deletedRace) return;
+
+        // Find the row with the matching race id and remove it
+        const row = document.querySelector(
+            `.race-delete[data-id="${deletedRace.id}"]`
+        )?.closest("tr");
+
+        if (row) {
+            row.remove();
+        }
+
+        alert(`Race "${deletedRace.raceName}" has been deleted.`);
+    });
 });

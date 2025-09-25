@@ -23,8 +23,24 @@ app.get('/', (req, res) => {
 
 // Employee interfaces
 app.get('/front-desk', async (req, res) => {
-    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
-    const raceData = JSON.parse(rawRaces);
+    function safeReadJSON(filePath, fallback) {
+        try {
+            if (!fs.existsSync(filePath)) {
+                return fallback;
+            }
+            const content = fs.readFileSync(filePath, "utf8");
+            if (!content.trim()) {
+                return fallback;
+            }
+            return JSON.parse(content);
+        } catch (err) {
+            console.error(`Error reading ${filePath}:`, err);
+            return fallback;
+        }
+    }
+
+    const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
+    const racerData = safeReadJSON(path.join(__dirname, "/data/racers.json"), []);
 
     const page = parseInt(req.query.page) || 1;
     const limit = 5;
@@ -39,7 +55,8 @@ app.get('/front-desk', async (req, res) => {
         title: 'Front Desk',
         races: paginatedRaces,
         currentPage: page,
-        totalPages
+        totalPages,
+        racers: racerData
     });
 });
 app.get('/race-control', (req, res) => {

@@ -76,6 +76,35 @@
                 </div>
             </div>
         </div>
-    </div>
 
-<script src="/js/createRace.js"></script>
+    <!-- Create Driver box -->
+    <div class="dashboard-box">
+        <h1>Create Driver</h1>
+        <form id="new-driver-form">
+            <div class="create-row">
+                <label>Name:
+                    <input type="text" id="driver-name" name="name" required>
+                </label>
+                <label>Car Number:
+                    <input type="text" id="driver-carNumber" name="carNumber">
+                </label>
+            </div>
+            <div class="create-driver-submit">
+                <button type="submit" class="race-info-button">Add Driver</button>
+            </div>
+        </form>
+
+        <h2>Drivers</h2>
+        <ul id="driver-list">
+            <% if (racers && racers.length > 0) { %>
+                <% racers.forEach(racer => { %>
+                    <li><%= racer.name %> (Car #<%= racer.carNumber || "?" %>)</li>
+                <% }) %>
+            <% } else { %>
+                <li>No racers yet. Add some using the form above</li>
+            <% } %>
+        </ul>
+    </div>
+</div>
+
+<script src="/js/frontDesk.js"></script>

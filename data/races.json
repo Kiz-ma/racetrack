@@ -18,27 +18,6 @@
       "finishedAt": "2025-09-17T11:26:11.527Z"
     },
     {
-      "id": 2,
-      "raceName": "Test Race",
-      "participants": [
-        {
-          "name": "Driver 1",
-          "carNumber": 1
-        },
-        {
-          "name": "Driver 2",
-          "carNumber": 2
-        },
-        {
-          "name": "Driver 3",
-          "carNumber": 3
-        }
-      ],
-      "raceStatus": "finished",
-      "startTime": "2025-09-10T12:14:58.931Z",
-      "finishedAt": "2025-09-17T11:26:11.529Z"
-    },
-    {
       "id": 3,
       "raceName": "Test Race",
       "participants": [
@@ -838,5 +817,5 @@
       "startTime": "2025-09-23T20:45:00.000Z"
     }
   ],
-  "nextId": 43
+  "nextId": 44
 }
