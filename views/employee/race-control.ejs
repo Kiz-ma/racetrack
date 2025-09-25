@@ -109,7 +109,7 @@
 
                 // Fill race info
                 titleEl.textContent = currentRace.raceName;
-                dateEl.textContent = currentRace.startTime;
+                dateEl.textContent = new Date(currentRace.startTime).toLocaleString();
                 statusEl.textContent = currentRace.raceStatus;
 
                 // Show panel
