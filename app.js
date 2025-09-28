@@ -40,7 +40,7 @@ app.get('/front-desk', async (req, res) => {
     }
 
     const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
-    const racerData = safeReadJSON(path.join(__dirname, "/data/racers.json"), []);
+    const driverData = safeReadJSON(path.join(__dirname, "/data/drivers.json"), { drivers: [] });
 
     const page = parseInt(req.query.page) || 1;
     const limit = 5;
@@ -56,7 +56,7 @@ app.get('/front-desk', async (req, res) => {
         races: paginatedRaces,
         currentPage: page,
         totalPages,
-        racers: racerData
+        drivers: driverData.drivers
     });
 });
 app.get('/race-control', (req, res) => {

@@ -85,9 +85,6 @@
                 <label>Name:
                     <input type="text" id="driver-name" name="name" required>
                 </label>
-                <label>Car Number:
-                    <input type="text" id="driver-carNumber" name="carNumber">
-                </label>
             </div>
             <div class="create-driver-submit">
                 <button type="submit" class="race-info-button">Add Driver</button>
@@ -96,12 +93,12 @@
 
         <h2>Drivers</h2>
         <ul id="driver-list">
-            <% if (racers && racers.length > 0) { %>
-                <% racers.forEach(racer => { %>
-                    <li><%= racer.name %> (Car #<%= racer.carNumber || "?" %>)</li>
+            <% if (drivers && drivers.length > 0) { %>
+                <% drivers.forEach(driver => { %>
+                    <li><%= driver.name %></li>
                 <% }) %>
             <% } else { %>
-                <li>No racers yet. Add some using the form above</li>
+                <li>No drivers yet. Add some using the form above</li>
             <% } %>
         </ul>
     </div>

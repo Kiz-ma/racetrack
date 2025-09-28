@@ -1,0 +1,19 @@
+{
+  "drivers": [
+    {
+      "id": 1,
+      "name": "John Gaming",
+      "totalRaces": 0,
+      "bestLapTime": null,
+      "createdAt": "2025-09-28T13:58:43.945Z"
+    },
+    {
+      "id": 2,
+      "name": "PoopMann",
+      "totalRaces": 0,
+      "bestLapTime": null,
+      "createdAt": "2025-09-28T14:20:58.027Z"
+    }
+  ],
+  "nextId": 3
+}

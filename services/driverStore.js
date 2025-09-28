@@ -30,17 +30,16 @@ function saveToFile() {
 module.exports = {
 
   createDriver(name, additionalInfo = {}) {
-    
     const existing = drivers.find(
-      (d) => d.name.toLowerCase() === name.toLowerCase()
+        (d) => d.name.toLowerCase() === name.toLowerCase()
     );
     if (existing) {
-      return existing;
+      return { ...existing, alreadyExists: true };
     }
 
     const driver = {
       id: nextId++,
-      name: name,
+      name,
       totalRaces: 0,
       bestLapTime: null,
       createdAt: new Date().toISOString(),
@@ -50,7 +49,8 @@ module.exports = {
     drivers.push(driver);
     saveToFile();
     return driver;
-  },
+  }
+  ,
 
 
   getAllDrivers() {

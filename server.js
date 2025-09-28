@@ -17,6 +17,7 @@ const socketServices = require('./services/socketServices');
 const TimerService = require("./services/timerService");
 const LapTrackingService = require("./services/lapTrackingService");
 const raceStore = require("./services/raceStore");
+const driverStore = require("./services/driverStore");
 
 const app = require("./app");
 app.use(express.json());
@@ -218,6 +219,23 @@ socket.on(`end-session`, (raceId) => {
         socket.emit(`error`, { message: error.message });
     }
 });
+
+    socket.on("create-driver", (driverData) => {
+        try {
+            const driver = driverStore.createDriver(
+                driverData.name,
+                driverData.additionalInfo || {}
+            );
+
+            if (driver.alreadyExists) {
+                socket.emit("driver-exists", driver);
+            } else {
+                io.emit("driver-created", driver);
+            }
+        } catch (error) {
+            socket.emit("error", { message: error.message });
+        }
+    });
     });
 
 server.listen(port, () => {
