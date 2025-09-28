@@ -107,4 +107,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
         driverForm.reset();
     });
+
+    // RACE EDIT MODAL
+    const editModal = document.getElementById("edit-race-modal");
+    const editCloseBtn = editModal.querySelector(".close");
+
+    const editRaceId = document.getElementById("edit-race-id");
+    const editTitle = document.getElementById("edit-race-title");
+
+    const races = window.races || [];
+
+    // Open modal on Edit click
+    document.querySelectorAll(".race-edit").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const raceId = btn.dataset.id;
+            const race = window.races.find(r => r.id == raceId);
+            if (!race) return;
+
+            editRaceId.value = race.id;
+            editTitle.value = race.raceName;
+
+            editModal.style.display = "flex";
+        });
+    });
+
+    // Close modal
+    editCloseBtn.addEventListener("click", () => editModal.style.display = "none");
+    editModal.addEventListener("click", (e) => { if (e.target === editModal) editModal.style.display = "none"; });
+
+    // Prevent form submission for now
+    document.getElementById("edit-race-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Visual only lol");
+        editModal.style.display = "none";
+    });
+
 });

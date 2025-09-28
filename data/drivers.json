@@ -13,7 +13,21 @@
       "totalRaces": 0,
       "bestLapTime": null,
       "createdAt": "2025-09-28T14:20:58.027Z"
+    },
+    {
+      "id": 3,
+      "name": "Le Gamer",
+      "totalRaces": 0,
+      "bestLapTime": null,
+      "createdAt": "2025-09-28T14:58:00.591Z"
+    },
+    {
+      "id": 4,
+      "name": "Mejiro McQueeeeeen",
+      "totalRaces": 0,
+      "bestLapTime": null,
+      "createdAt": "2025-09-28T14:58:32.971Z"
     }
   ],
-  "nextId": 3
+  "nextId": 5
 }

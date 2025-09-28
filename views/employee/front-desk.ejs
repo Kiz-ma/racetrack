@@ -40,6 +40,7 @@
         </div>
     </div>
 
+<!--RACE CREATION-->
     <div class="dashboard-box">
         <h1>Create Race</h1>
         <div class="create-race-form">
@@ -57,11 +58,13 @@
 
                             <select class="racer-select">
                                 <option value="">-- Choose a racer --</option>
-                                <option>Racer1</option>
-                                <option>Racer2</option>
-                                <option>Racer3</option>
-                                <option>Racer4</option>
-                                <option>Racer5</option>
+                                <% if (drivers && drivers.length > 0) { %>
+                                    <% drivers.forEach(racer => { %>
+                                        <option><%= racer.name %></option>
+                                    <% }) %>
+                                <% } else { %>
+                                    <li>No drivers yet. Add some using the form above</li>
+                                <% } %>
                             </select>
                     </div>
                 </div>
@@ -104,4 +107,49 @@
     </div>
 </div>
 
+<!--RACE EDIT MODAL-->
+<div id="edit-race-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Edit Race</h2>
+        <form id="edit-race-form">
+            <input type="hidden" id="edit-race-id">
+
+            <div class="create-row">
+                <label>Title:
+                    <input type="text" id="edit-race-title" required>
+                </label>
+                <label>Date & Time:
+                    <input type="datetime-local" id="edit-race-datetime" required>
+                </label>
+            </div>
+
+            <label>Racers:</label>
+            <div id="edit-racer-select-container">
+                <% for (let i = 0; i < 8; i++){ %>
+                <select class="racer-select">
+                    <option value="">-- Choose a racer --</option>
+                    <% if (drivers && drivers.length > 0) { %>
+                        <% drivers.forEach(racer => { %>
+                            <option><%= racer.name %></option>
+                        <% }) %>
+                    <% } else { %>
+                        <li>No drivers yet. Add some using the form above</li>
+                    <% } %>
+                </select> <% } %>
+            </div>
+
+            <div class="create-driver-submit">
+                <button type="submit" class="race-info-button">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
 <script src="/js/frontDesk.js"></script>
+<script>
+    // Make the races array available to frontDesk.js
+    window.races = <%- JSON.stringify(races) %>;
+</script>
