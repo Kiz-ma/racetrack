@@ -1,5 +1,6 @@
 <div class="div-container">
-    <%const isRaceRunning = races.some(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
+    <%const isRaceRunning = races.some(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")
+    const runningRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
     <div class="dashboard-box upcoming-races" id="race-list">
         <%if (!isRaceRunning){%>
             <h1>Upcoming Races</h1>
@@ -70,7 +71,28 @@
 
         <div class="dark-div-container">
             <h1>Current mode:</h1>
-            <h1 class="current-mode">😎</h1>
+            <h1 class="current-mode"><%
+                    if (runningRace){
+                switch (runningRace.raceStatus) {
+                    case "scheduled":
+                %>⌚<%
+                        break;
+                    case "finished":
+                %>🏁<%
+                        break;
+                    case "safe":
+                %>🟢<%
+                        break;
+                    case "hazard":
+                %>⚠️<%
+                        break;
+                    case "danger":
+                %>🛑<%
+                        break;
+                    default:
+                %>😎<%
+                }} else {%>⌚<%}
+            %></h1>
         </div>
     </div>
 
@@ -79,13 +101,12 @@
             <h1>Race controls</h1>
             <div class="race-control-page">
                 <div class="race-state-buttons">
-                    <%if (isRaceRunning){%>
-                    <button class="state button-safe">SAFE</button>
-                    <button class="state button-hazard">HAZARD</button>
-                    <button class="state button-danger">DANGER</button>
-                    <button class="state button-finish">FINISH</button>
-                    <button class="state button-disqualify">DISQUALIFY</button>
-                    <%} else {%>
+                    <button class="state button-safe" style="display: <%if (!isRaceRunning){%>none<%} else{%>inline<%}%>">SAFE</button>
+                    <button class="state button-hazard" style="display: <%if (!isRaceRunning){%>none<%} else{%>inline<%}%>">HAZARD</button>
+                    <button class="state button-danger" style="display: <%if (!isRaceRunning){%>none<%} else{%>inline<%}%>">DANGER</button>
+                    <button class="state button-finish" style="display: <%if (!isRaceRunning){%>none<%} else{%>inline<%}%>">FINISH</button>
+                    <button class="state button-disqualify" style="display: <%if (!isRaceRunning){%>none<%} else{%>inline<%}%>">DISQUALIFY</button>
+                    <%if (!isRaceRunning){%>
                         <h1 class="no-button">Race not started.</h1>
                     <%}%>
                 </div>

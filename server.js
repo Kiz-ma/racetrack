@@ -134,7 +134,7 @@ io.on("connection", (socket) => {
 
           timerService.startRaceTimer(raceId);
           io.emit(`race-started`, startedRace);
-          io.emit('set-race-status', { raceId: startedRace.id, status: "safe" });
+          io.emit('race-status-updated', startedRace);
 
         } catch (error) {
                 socket.emit(`error`, { message: error.message});

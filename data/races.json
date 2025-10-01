@@ -19,9 +19,9 @@
       ],
       "raceStatus": "finished",
       "startTime": "2025-09-10T12:16:51.451Z",
-      "scheduledAt": "2025-09-17T11:26:11.530Z",
-      "startedAt": "2025-10-01T16:20:18.739Z",
-      "finishedAt": "2025-10-01T16:21:49.001Z"
+      "scheduledAt": "2025-10-01T16:21:49.001Z",
+      "startedAt": "2025-10-01T18:49:28.783Z",
+      "finishedAt": "2025-10-01T18:50:13.827Z"
     },
     {
       "id": 4,
@@ -42,9 +42,9 @@
       ],
       "raceStatus": "finished",
       "startTime": "2025-09-15T09:42:29.271Z",
-      "startedAt": "2025-10-01T16:36:22.832Z",
-      "scheduledAt": "2025-09-17T11:26:11.530Z",
-      "finishedAt": "2025-10-01T16:36:41.408Z"
+      "startedAt": "2025-10-01T18:50:17.629Z",
+      "scheduledAt": "2025-10-01T16:36:41.408Z",
+      "finishedAt": "2025-10-01T18:50:20.129Z"
     },
     {
       "id": 5,
@@ -63,11 +63,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:02.873Z",
       "startedAt": "2025-10-01T16:23:17.132Z",
-      "scheduledAt": "2025-09-17T11:26:11.531Z",
-      "finishedAt": "2025-10-01T16:36:17.978Z"
+      "scheduledAt": "2025-10-01T16:36:17.978Z"
     },
     {
       "id": 6,
@@ -86,11 +85,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:32.039Z",
-      "scheduledAt": "2025-09-17T11:26:11.532Z",
-      "startedAt": "2025-10-01T16:36:49.959Z",
-      "finishedAt": "2025-10-01T16:46:02.152Z"
+      "scheduledAt": "2025-10-01T16:46:02.152Z",
+      "startedAt": "2025-10-01T16:36:49.959Z"
     },
     {
       "id": 7,
@@ -109,11 +107,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:33.959Z",
-      "scheduledAt": "2025-09-17T11:26:11.533Z",
-      "startedAt": "2025-10-01T16:46:53.108Z",
-      "finishedAt": "2025-10-01T16:47:56.854Z"
+      "scheduledAt": "2025-10-01T16:47:56.854Z",
+      "startedAt": "2025-10-01T16:46:53.108Z"
     },
     {
       "id": 8,
@@ -132,11 +129,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:34.358Z",
-      "scheduledAt": "2025-09-17T11:26:11.533Z",
-      "startedAt": "2025-10-01T16:48:43.429Z",
-      "finishedAt": "2025-10-01T16:58:48.404Z"
+      "scheduledAt": "2025-10-01T16:58:48.404Z",
+      "startedAt": "2025-10-01T16:48:43.429Z"
     },
     {
       "id": 9,
@@ -155,11 +151,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:34.601Z",
-      "scheduledAt": "2025-09-17T11:26:11.534Z",
-      "startedAt": "2025-10-01T16:59:05.606Z",
-      "finishedAt": "2025-10-01T16:59:42.552Z"
+      "scheduledAt": "2025-10-01T16:59:42.552Z",
+      "startedAt": "2025-10-01T16:59:05.606Z"
     },
     {
       "id": 10,
@@ -178,11 +173,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:34.814Z",
-      "scheduledAt": "2025-09-17T11:26:11.534Z",
-      "startedAt": "2025-10-01T17:00:20.556Z",
-      "finishedAt": "2025-10-01T17:01:17.344Z"
+      "scheduledAt": "2025-10-01T17:01:17.344Z",
+      "startedAt": "2025-10-01T17:00:20.556Z"
     },
     {
       "id": 11,
@@ -201,11 +195,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:35.159Z",
-      "scheduledAt": "2025-09-17T11:26:11.535Z",
-      "startedAt": "2025-10-01T17:01:21.003Z",
-      "finishedAt": "2025-10-01T17:02:19.433Z"
+      "scheduledAt": "2025-10-01T17:02:19.433Z",
+      "startedAt": "2025-10-01T17:01:21.003Z"
     },
     {
       "id": 12,
@@ -224,11 +217,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:48:35.494Z",
       "startedAt": "2025-10-01T17:02:23.259Z",
-      "scheduledAt": "2025-09-15T09:48:46.736Z",
-      "finishedAt": "2025-10-01T17:02:30.793Z"
+      "scheduledAt": "2025-10-01T17:02:30.793Z"
     },
     {
       "id": 13,
@@ -247,11 +239,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:55:45.680Z",
       "startedAt": "2025-10-01T17:05:27.675Z",
-      "scheduledAt": "2025-09-17T11:26:11.536Z",
-      "finishedAt": "2025-10-01T17:06:29.422Z"
+      "scheduledAt": "2025-10-01T17:06:29.422Z"
     },
     {
       "id": 14,
@@ -270,11 +261,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T09:55:52.679Z",
       "startedAt": "2025-10-01T17:08:01.670Z",
-      "scheduledAt": "2025-09-15T09:56:01.465Z",
-      "finishedAt": "2025-10-01T17:10:09.883Z"
+      "scheduledAt": "2025-10-01T17:10:09.883Z"
     },
     {
       "id": 15,
@@ -293,11 +283,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T11:42:44.697Z",
       "startedAt": "2025-10-01T17:17:56.341Z",
-      "scheduledAt": "2025-09-17T11:26:11.536Z",
-      "finishedAt": "2025-10-01T17:18:12.598Z"
+      "scheduledAt": "2025-10-01T17:18:12.598Z"
     },
     {
       "id": 16,
@@ -316,11 +305,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-15T11:43:29.416Z",
       "startedAt": "2025-10-01T17:20:13.218Z",
-      "scheduledAt": "2025-09-15T11:43:41.872Z",
-      "finishedAt": "2025-10-01T17:20:51.334Z"
+      "scheduledAt": "2025-10-01T17:20:51.334Z"
     },
     {
       "id": 17,
@@ -339,11 +327,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-17T10:50:34.656Z",
       "startedAt": "2025-10-01T17:29:26.223Z",
-      "scheduledAt": "2025-09-17T11:26:11.537Z",
-      "finishedAt": "2025-10-01T17:34:56.345Z"
+      "scheduledAt": "2025-10-01T17:34:56.345Z"
     },
     {
       "id": 18,
@@ -362,11 +349,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-17T10:50:48.916Z",
       "startedAt": "2025-10-01T17:35:22.985Z",
-      "scheduledAt": "2025-09-17T11:26:11.539Z",
-      "finishedAt": "2025-10-01T17:36:33.396Z"
+      "scheduledAt": "2025-10-01T17:36:33.396Z"
     },
     {
       "id": 19,
@@ -385,11 +371,10 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "finished",
+      "raceStatus": "scheduled",
       "startTime": "2025-09-17T10:53:25.156Z",
       "startedAt": "2025-10-01T17:36:37.857Z",
-      "scheduledAt": "2025-09-17T10:53:36.212Z",
-      "finishedAt": "2025-10-01T17:38:24.098Z"
+      "scheduledAt": "2025-10-01T17:38:24.098Z"
     },
     {
       "id": 20,
@@ -410,8 +395,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T10:53:42.636Z",
-      "startedAt": "2025-09-17T10:53:45.314Z",
-      "scheduledAt": "2025-09-17T11:26:11.540Z"
+      "startedAt": "2025-10-01T17:46:51.285Z",
+      "scheduledAt": "2025-10-01T17:47:30.404Z"
     },
     {
       "id": 21,
@@ -432,8 +417,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T10:53:48.019Z",
-      "startedAt": "2025-09-17T10:53:49.138Z",
-      "scheduledAt": "2025-09-17T10:53:50.539Z"
+      "startedAt": "2025-10-01T17:48:21.153Z",
+      "scheduledAt": "2025-10-01T17:48:36.852Z"
     },
     {
       "id": 22,
@@ -454,8 +439,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:03:49.787Z",
-      "startedAt": "2025-09-17T11:03:51.459Z",
-      "scheduledAt": "2025-09-17T11:26:11.541Z"
+      "startedAt": "2025-10-01T17:48:43.894Z",
+      "scheduledAt": "2025-10-01T17:48:56.595Z"
     },
     {
       "id": 23,
@@ -476,8 +461,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:03:54.019Z",
-      "startedAt": "2025-09-17T11:03:55.419Z",
-      "scheduledAt": "2025-09-17T11:03:57.220Z"
+      "startedAt": "2025-10-01T17:49:03.528Z",
+      "scheduledAt": "2025-10-01T17:50:56.130Z"
     },
     {
       "id": 24,
@@ -498,8 +483,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:09:57.259Z",
-      "startedAt": "2025-10-01T13:42:01.074Z",
-      "scheduledAt": "2025-10-01T14:47:32.780Z"
+      "startedAt": "2025-10-01T17:51:02.681Z",
+      "scheduledAt": "2025-10-01T17:53:36.048Z"
     },
     {
       "id": 25,
@@ -519,7 +504,8 @@
         }
       ],
       "raceStatus": "scheduled",
-      "startTime": "2025-09-17T11:10:08.636Z"
+      "startTime": "2025-09-17T11:10:08.636Z",
+      "scheduledAt": "2025-10-01T17:59:06.942Z"
     },
     {
       "id": 26,
@@ -539,7 +525,8 @@
         }
       ],
       "raceStatus": "scheduled",
-      "startTime": "2025-09-17T11:10:27.209Z"
+      "startTime": "2025-09-17T11:10:27.209Z",
+      "scheduledAt": "2025-10-01T18:15:24.968Z"
     },
     {
       "id": 27,
@@ -559,7 +546,8 @@
         }
       ],
       "raceStatus": "scheduled",
-      "startTime": "2025-09-17T11:15:09.228Z"
+      "startTime": "2025-09-17T11:15:09.228Z",
+      "scheduledAt": "2025-10-01T18:15:45.689Z"
     },
     {
       "id": 28,
@@ -581,7 +569,7 @@
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:15:21.171Z",
       "startedAt": "2025-10-01T16:04:57.704Z",
-      "scheduledAt": "2025-10-01T16:05:40.630Z"
+      "scheduledAt": "2025-10-01T18:14:44.217Z"
     },
     {
       "id": 29,
@@ -603,7 +591,7 @@
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:15:26.372Z",
       "startedAt": "2025-10-01T15:54:11.419Z",
-      "scheduledAt": "2025-10-01T15:57:25.753Z"
+      "scheduledAt": "2025-10-01T18:16:00.517Z"
     },
     {
       "id": 30,
@@ -625,7 +613,7 @@
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:17:05.101Z",
       "startedAt": "2025-10-01T16:06:14.569Z",
-      "scheduledAt": "2025-10-01T16:08:11.250Z"
+      "scheduledAt": "2025-10-01T18:01:03.716Z"
     },
     {
       "id": 31,
@@ -647,29 +635,7 @@
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T11:21:18.660Z",
       "startedAt": "2025-09-17T11:21:19.843Z",
-      "scheduledAt": "2025-09-17T11:26:11.541Z"
-    },
-    {
-      "id": 33,
-      "raceName": "Test Race 1758108381356",
-      "participants": [
-        {
-          "name": "Driver Alpha",
-          "carNumber": 1
-        },
-        {
-          "name": "Driver Beta",
-          "carNumber": 2
-        },
-        {
-          "name": "Driver Gamma",
-          "carNumber": 3
-        }
-      ],
-      "raceStatus": "scheduled",
-      "startTime": "2025-09-17T11:26:21.357Z",
-      "startedAt": "2025-09-17T11:26:22.667Z",
-      "scheduledAt": "2025-09-17T11:26:53.288Z"
+      "scheduledAt": "2025-10-01T18:17:28.258Z"
     },
     {
       "id": 35,
@@ -691,7 +657,7 @@
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T14:38:40.238Z",
       "startedAt": "2025-09-17T14:38:42.256Z",
-      "scheduledAt": "2025-09-17T14:38:51.275Z"
+      "scheduledAt": "2025-10-01T18:16:17.728Z"
     },
     {
       "id": 36,
@@ -712,8 +678,9 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T14:38:53.453Z",
-      "startedAt": "2025-09-17T14:38:55.589Z",
-      "scheduledAt": "2025-09-17T14:39:16.891Z"
+      "startedAt": "2025-10-01T18:30:03.153Z",
+      "scheduledAt": "2025-10-01T18:30:15.550Z",
+      "status": "safe"
     },
     {
       "id": 37,
@@ -734,8 +701,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T14:38:57.462Z",
-      "startedAt": "2025-10-01T16:08:35.044Z",
-      "scheduledAt": "2025-10-01T16:10:05.265Z"
+      "startedAt": "2025-10-01T18:33:20.962Z",
+      "scheduledAt": "2025-10-01T18:33:23.556Z"
     },
     {
       "id": 38,
@@ -756,8 +723,8 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-23T09:49:25.350Z",
-      "startedAt": "2025-10-01T16:13:06.478Z",
-      "scheduledAt": "2025-10-01T16:15:26.475Z"
+      "startedAt": "2025-10-01T18:33:27.482Z",
+      "scheduledAt": "2025-10-01T18:33:49.235Z"
     },
     {
       "id": 39,
@@ -777,7 +744,9 @@
         }
       ],
       "raceStatus": "scheduled",
-      "startTime": "2025-09-24T10:32:00.000Z"
+      "startTime": "2025-09-24T10:32:00.000Z",
+      "startedAt": "2025-10-01T18:48:55.044Z",
+      "scheduledAt": "2025-10-01T18:49:01.811Z"
     },
     {
       "id": 40,

@@ -65,15 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             document.querySelector(".race-info-buttons .race-info-button:nth-child(2)")
                 .addEventListener("click", () => {
+                    console.log("Trying to start race");
                     socket.emit("start-race", currentRace.id);
                     noButtonEl.remove();
-                    const buttonList = ["safe", "hazard", "danger", "finished", "disqualify"];
-                    for (let i = 0; i < buttonList.length; i++) {
-                        const buttonEl = document.createElement("button");
-                        buttonEl.classList.add("state", `button-${buttonList[i]}`)
-                        buttonEl.innerText = buttonList[i];
-                        buttonDiv.appendChild(buttonEl);
-                    }
+                    document.querySelectorAll(".race-state-buttons .state").forEach(btn => {
+                        btn.style.display = "inline";
+                    })
                     setRaceControls();
                 })
 
@@ -126,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     socket.on('race-status-updated', (d) => {
+        currentRace = d;
         switch (d.raceStatus) {
             case "scheduled":
                 modeEl.textContent = "⌚";

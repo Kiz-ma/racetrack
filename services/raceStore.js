@@ -220,11 +220,10 @@ startRace(id) {
     throw new Error(`Race must be scheduled to START!`)
   }
 
-  race.raceStatus = `safe`;
+  race.raceStatus = "safe";
   race.startedAt = new Date().toISOString();
   saveToFile();
   return race;
-
 },
 
 finishRace(id) {
