@@ -42,14 +42,20 @@ app.get('/front-desk', async (req, res) => {
     const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
     const driverData = safeReadJSON(path.join(__dirname, "/data/drivers.json"), { drivers: [] });
 
+    const hiddenStatuses = ["finished", "running", "safe"];
+
+    // filter the races
+    const visibleRaces = raceData.races.filter(race => !hiddenStatuses.includes(race.raceStatus));
+
     const page = parseInt(req.query.page) || 1;
     const limit = 5;
     const offset = (page - 1) * limit;
 
-    const total = raceData.races.length;
+    const total = visibleRaces.length;
     const totalPages = Math.ceil(total / limit);
 
-    const paginatedRaces = raceData.races.slice(offset, offset + limit);
+    // paginate after filtering
+    const paginatedRaces = visibleRaces.slice(offset, offset + limit);
 
     res.render('employee/front-desk', {
         title: 'Front Desk',
