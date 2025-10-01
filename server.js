@@ -39,7 +39,7 @@ function cleanupOrphanedRaces() {
   let cleanedCount = 0;
 
   allRaces.forEach((race) => {
-    if (race.raceStatus === "running") {
+    if (race.raceStatus !== "scheduled" && race.raceStatus !== "finished") {
       // Check if this race has an active timer
       if (!timerService.isTimerActive(race.id)) {
         console.log(`Cleaning up orphaned race ${race.id} - ${race.raceName}`);
@@ -122,7 +122,7 @@ io.on("connection", (socket) => {
           if(!race) throw new Error(`Race not found!`);
 
           //checks if another race is already running, should fix the bug
-          const runningRaces = raceStore.getAll().filter(r => r.raceStatus == `running`);
+          const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished");
           if (runningRaces.length > 0) {
             throw new Error(`Another race is already running.`)
           }
@@ -134,6 +134,7 @@ io.on("connection", (socket) => {
 
           timerService.startRaceTimer(raceId);
           io.emit(`race-started`, startedRace);
+          io.emit('set-race-status', { raceId: startedRace.id, status: "safe" });
 
         } catch (error) {
                 socket.emit(`error`, { message: error.message});
@@ -263,6 +264,7 @@ socket.on(`record-lap`, (data) => {
 
 socket.on(`end-session`, (raceId) => {
     try {
+        console.log("Ending session");
 
         timerService.stopRaceTimer(raceId);
         
@@ -329,7 +331,7 @@ process.on('SIGINT', () => {
     timerService.stopAllTimers();
     
     // Mark all running races as finished
-    const runningRaces = raceStore.getAll().filter(r => r.raceStatus === 'running');
+    const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished");
     runningRaces.forEach(race => {
         console.log(`Ending race ${race.id} due to shutdown`);
         try {

@@ -1,5 +1,5 @@
 <div class="div-container">
-    <%const isRaceRunning = races.some(race => race.raceStatus === "running")%>
+    <%const isRaceRunning = races.some(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
     <div class="dashboard-box upcoming-races" id="race-list">
         <%if (!isRaceRunning){%>
             <h1>Upcoming Races</h1>
@@ -27,7 +27,7 @@
                         </button>
                     </td>
                 </tr>
-            <% }})} else { const runningRace = races.find(race => race.raceStatus === "running")%>
+            <% }})} else { const runningRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
                 <tr>
                     <td><%= runningRace.raceName %></td>
                     <td><%= new Date(runningRace.startTime).toLocaleString() %></td>
@@ -79,11 +79,15 @@
             <h1>Race controls</h1>
             <div class="race-control-page">
                 <div class="race-state-buttons">
+                    <%if (isRaceRunning){%>
                     <button class="state button-safe">SAFE</button>
                     <button class="state button-hazard">HAZARD</button>
                     <button class="state button-danger">DANGER</button>
                     <button class="state button-finish">FINISH</button>
                     <button class="state button-disqualify">DISQUALIFY</button>
+                    <%} else {%>
+                        <h1 class="no-button">Race not started.</h1>
+                    <%}%>
                 </div>
             </div>
         </div>

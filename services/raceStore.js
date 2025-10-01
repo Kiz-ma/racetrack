@@ -203,7 +203,7 @@ deleteRace(id) {
   if (index == -1) throw new Error(`Race NOT found!`);
 
   const race = races[index];
-  if (race.raceStatus == `running`) {
+  if (race.raceStatus !== "scheduled" && race.raceStatus !== "finished") {
     throw new Error(`CANNOT delete a race that is currently running`);
   }
 
@@ -220,7 +220,7 @@ startRace(id) {
     throw new Error(`Race must be scheduled to START!`)
   }
 
-  race.raceStatus = `running`;
+  race.raceStatus = `safe`;
   race.startedAt = new Date().toISOString();
   saveToFile();
   return race;
@@ -232,7 +232,7 @@ finishRace(id) {
   const race = this.getRaceById(id);
   if (!race) return null;
 
-  if (race.raceStatus != `running`) {
+  if (race.raceStatus === "scheduled" || race.raceStatus === "finished") {
     throw new Error(`Race must be RUNNING to finish!`);
   }
 

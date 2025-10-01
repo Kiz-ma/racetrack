@@ -9,7 +9,13 @@
         <link rel="stylesheet" href="/css/<%= pageCss %>.css">
     <% } %>
     <link rel="icon" href="/images/icons/favicon-128.png" type="image/png">
-
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        window.socket = io();
+    </script>
+    <% if (typeof pageJs !== 'undefined') { %>
+        <script src="/js/<%= pageJs %>.js"></script>
+    <% } %>
 </head>
 <body>
 <!-- Header always consistent -->
@@ -28,13 +34,5 @@
 
 <!-- Footer always consistent -->
 <%- include('../partials/footer') %>
-
-<script src="/socket.io/socket.io.js"></script>
-<script>
-    window.socket = io();
-</script>
-<% if (typeof pageJs !== 'undefined') { %>
-    <script src="/js/<%= pageJs %>.js"></script>
-<% } %>
 </body>
 </html>
