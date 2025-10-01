@@ -1,3 +1,10 @@
+/* 
+THIS SHIT
+DOES NOT 
+NEED TO
+EXIST 
+*/
+
 const fs = require("fs").promises; // Use promise version for async
 const path = require("path");
 

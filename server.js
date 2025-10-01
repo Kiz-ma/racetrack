@@ -131,6 +131,7 @@ io.on("connection", (socket) => {
           // Initialize lap tracking with race participants
           lapTracking.initializeRaceLapData(raceId, startedRace.participants);
 
+
           timerService.startRaceTimer(raceId);
           io.emit(`race-started`, startedRace);
 
@@ -138,8 +139,25 @@ io.on("connection", (socket) => {
                 socket.emit(`error`, { message: error.message});
             }
         });
+                socket.on("setting-curret-racestatus", (raceId) => {
+                  try {
+                    const deleted = raceStore.deleteRace(raceId);
+                    io.emit("race-deleted", deleted);
+                  } catch (error) {
+                    socket.emit("error", { message: error.message });
+                  }
+                });
 
-        socket.on("delete-race", (raceId) => {
+    socket.on("create-race", (raceId) => {           
+        try {
+        const create = raceStore.scheduleRace(raceId);
+             io.emit("race-created", race);
+        } catch (error) {
+            socket.emit("error", { message: error.message });
+        }
+    });
+
+    socket.on("delete-race", (raceId) => {
           try {
             const deleted = raceStore.deleteRace(raceId);
             io.emit("race-deleted", deleted);
@@ -148,7 +166,27 @@ io.on("connection", (socket) => {
           }
         });
         
-  
+ socket.on(`set-race-status`, (data) => {
+    try {
+        const { raceId, status } = data;
+        const race = raceStore.getRaceById(raceId);
+
+        if (!race) throw new Error(`Race not found!`);
+
+        if (status == `running` && race.raceStatus != `scheduled`) {
+            throw new Error(`cCan only start scheduled races!`);
+        }
+        if (status == `finished` && race.raceStatus != `running`) {
+            throw new Error(`Can only finish running races`);
+        }
+
+        race.raceStatus = status;
+        raceStore.saveToFile();
+        io.emit(`race-status-updated`, race);
+    } catch (error) {
+        socket.emit(`error`, { message: error.message });
+    }
+ })
 socket.on(`record-lap`, (data) => {
     try {
         const lapData = lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
@@ -168,6 +206,46 @@ socket.on(`record-lap`, (data) => {
             socket.emit(`error`, { message: error.message});
         }
     });
+
+        socket.on(`edit-race`, (data) => {
+          try {
+            const { raceId, updates } = data;
+
+            const race = raceStore.getRaceById(raceId);
+            if (!race) throw new Error(`Race not found!`);
+
+            if (race.raceStatus != `scheduled`) {
+                throw new Error(`Can only edit scheduled races!`)
+            }
+
+            if (updates.raceName) {
+                race.raceName = updates.raceName;
+            }
+
+          if (updates.startTime) {
+            race.startTime = updates.startTime;
+          }
+
+          if (updates.participants) {
+            const names = updates.participants.map(p => p.names);
+            const uniqueNames = new Set(names);
+            if (names.length !== uniqueNames.size) {
+                throw new Error(`Each driver name must be different!`);
+            }
+
+            race.participants = updates.participants.map((p, index) => ({
+                name: p.name,
+                carNumber: index + 1
+            })); 
+          }
+
+          raceStore.saveToFile();
+
+            io.emit(`edit-participant`, race);
+          } catch (error) {
+            socket.emit(`error`, { message: error.message });
+          }
+        });
 
     socket.on(`edit-participant`, (data) => {
       try {

@@ -94,6 +94,10 @@ getRaceById(id) {
   return races.find(r => r.id == parseInt(id));
 },
 
+createRace(raceData) {
+    return this.scheduleRace(raceData);
+},
+
 getNextRace() {
   const upcoming = races.filter(r => r.raceStatus == `scheduled`);
   if (upcoming.length === 0) return null;
@@ -108,6 +112,21 @@ getUpcomingRaces() {
 
 },
 
+updateRace(id, updates) {
+  const race = this.getRaceById(id);
+  if (!race) throw new Error(`Race not found!`);
+
+  if (race.raceStatus !== `scheduled`) {
+    throw new Error(`CANNOT MODIFY RACE AFTER IT HAS STARTEEEEEED!!`);
+  }
+
+  queryObjects.assign(race, updates);
+  saveToFile();
+  return race;
+},
+
+saveToFile,
+ 
 addParticipant(raceId, participantName) {
   const race = this.getRaceById(raceId);
   if (!race) throw new Error(`Race not found`);
