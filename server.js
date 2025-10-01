@@ -104,16 +104,17 @@ io.on("connection", (socket) => {
     });
 
     socket.on(`schedule-race`, (data) => {
+        
         try {
             const race = raceStore.scheduleRace(data);
             io.emit(`race-scheduled`, race);
+
         } catch (error) {
             socket.emit(`error`, {message: error.message});
         }
         });
 
     socket.on(`start-race`, (raceId) => {
-
         try {
 
             //gets race without starting it
@@ -173,7 +174,7 @@ io.on("connection", (socket) => {
         if (!race) throw new Error(`Race not found!`);
 
         if (status == `running` && race.raceStatus != `scheduled`) {
-            throw new Error(`cCan only start scheduled races!`);
+            throw new Error(`Can only start scheduled races!`);
         }
         if (status == `finished` && race.raceStatus != `running`) {
             throw new Error(`Can only finish running races`);
@@ -185,7 +186,8 @@ io.on("connection", (socket) => {
     } catch (error) {
         socket.emit(`error`, { message: error.message });
     }
- })
+ });
+
 socket.on(`record-lap`, (data) => {
     try {
         const lapData = lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
@@ -257,6 +259,36 @@ socket.on(`record-lap`, (data) => {
         io.emit(`edit-participant`, race);
       } catch (error) {
         socket.emit(`error`, { message: error.message });
+      }
+    });
+
+    socketService.io.on("timer-expired", (data) => {
+      try {
+        // Automatically finish the race when timer expires
+        const race = raceStore.finishRace(data.raceId);
+
+        if (race) {
+          console.log(
+            `Race ${data.raceId} auto-finished due to timer expiration`
+          );
+
+          // Update driver stats if you want
+          if (race.participants) {
+            const driverStore = require("./services/driverStore");
+            race.participants.forEach((participant) => {
+              const lapData = lapTracking.getDriverLapData(
+                data.raceId,
+                participant.carNumber
+              );
+              driverStore.updateDriverStats(participant.name, {
+                raceId: data.raceId,
+                fastestLap: lapData ? lapData.fastestLap : null,
+              });
+            });
+          }
+        }
+      } catch (error) {
+        console.error("Error auto-finishing race:", error.message);
       }
     });
 

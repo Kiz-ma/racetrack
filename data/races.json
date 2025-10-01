@@ -784,7 +784,504 @@
       "startTime": "2025-10-01T13:59:24.185Z",
       "startedAt": "2025-10-01T13:59:26.197Z",
       "finishedAt": "2025-10-01T13:59:35.225Z"
+    },
+    {
+      "id": 40,
+      "raceName": "Test Race 1759328350947",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T14:19:10.948Z"
+    },
+    {
+      "id": 41,
+      "raceName": "Test Race 1759328353219",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T14:19:13.219Z"
+    },
+    {
+      "id": 42,
+      "raceName": "Test Race 1759328355796",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T14:19:15.796Z",
+      "startedAt": "2025-10-01T14:19:18.844Z",
+      "finishedAt": "2025-10-01T15:08:38.348Z"
+    },
+    {
+      "id": 43,
+      "raceName": "Test Race 1759331195606",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:06:35.607Z"
+    },
+    {
+      "id": 45,
+      "raceName": "Test Race 1759331219149",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:06:59.149Z"
+    },
+    {
+      "id": 46,
+      "raceName": "Test Race 1759331244020",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Bravo",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:07:24.021Z",
+      "startedAt": "2025-10-01T15:09:42.098Z",
+      "finishedAt": "2025-10-01T15:10:09.659Z"
+    },
+    {
+      "id": 47,
+      "raceName": "Test Race 1759331345870",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:09:42.096Z"
+    },
+    {
+      "id": 49,
+      "raceName": "Test Race 1759331466514",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:11:06.516Z",
+      "startedAt": "2025-10-01T15:11:07.227Z",
+      "finishedAt": "2025-10-01T15:12:03.720Z"
+    },
+    {
+      "id": 51,
+      "raceName": "Test Race 1759331689634",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:14:49.635Z",
+      "startedAt": "2025-10-01T15:14:52.217Z",
+      "finishedAt": "2025-10-01T15:15:50.136Z"
+    },
+    {
+      "id": 52,
+      "raceName": "Test Race 1759331694865",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Bravo",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:14:54.866Z",
+      "startedAt": "2025-10-01T15:16:15.569Z",
+      "finishedAt": "2025-10-01T15:16:15.572Z"
+    },
+    {
+      "id": 53,
+      "raceName": "Test Race 1759331753069",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:16:15.565Z"
+    },
+    {
+      "id": 54,
+      "raceName": "Test Race 1759331777393",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Bravo",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:16:17.393Z",
+      "startedAt": "2025-10-01T15:16:19.419Z",
+      "finishedAt": "2025-10-01T15:16:28.436Z"
+    },
+    {
+      "id": 55,
+      "raceName": "Test Race 1759332101564",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:21:41.564Z"
+    },
+    {
+      "id": 56,
+      "raceName": "Test Race 1759332102226",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:21:42.226Z"
+    },
+    {
+      "id": 57,
+      "raceName": "Test Race 1759332102714",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:21:42.714Z"
+    },
+    {
+      "id": 58,
+      "raceName": "Test Race 1759332103066",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:21:43.066Z"
+    },
+    {
+      "id": 59,
+      "raceName": "Test Race 1759332104050",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:21:44.050Z"
+    },
+    {
+      "id": 60,
+      "raceName": "Test Race 1759332104250",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:21:44.250Z"
+    },
+    {
+      "id": 61,
+      "raceName": "Test Race 1759332104538",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:21:44.538Z",
+      "startedAt": "2025-10-01T15:21:45.250Z",
+      "finishedAt": "2025-10-01T15:21:48.059Z"
+    },
+    {
+      "id": 62,
+      "raceName": "Test Race 1759332119226",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T15:21:59.226Z",
+      "startedAt": "2025-10-01T15:22:01.162Z",
+      "finishedAt": "2025-10-01T15:22:04.714Z"
+    },
+    {
+      "id": 63,
+      "raceName": "Test Race 1759332126754",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "running",
+      "startTime": "2025-10-01T15:22:06.754Z",
+      "startedAt": "2025-10-01T15:22:08.747Z"
+    },
+    {
+      "id": 64,
+      "raceName": "Test Race 1759332131028",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:22:11.028Z"
+    },
+    {
+      "id": 65,
+      "raceName": "Test Race 1759332143787",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:22:23.787Z"
+    },
+    {
+      "id": 66,
+      "raceName": "Test Race 1759332148843",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Beta",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-01T15:22:28.843Z"
     }
   ],
-  "nextId": 40
+  "nextId": 67
 }
