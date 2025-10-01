@@ -740,7 +740,51 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-17T14:38:57.462Z"
+    },
+    {
+      "id": 38,
+      "raceName": "Test Race 1758739398896",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Bravo",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-09-24T18:43:18.897Z",
+      "startedAt": "2025-09-24T18:43:20.910Z",
+      "finishedAt": "2025-09-24T18:43:29.943Z"
+    },
+    {
+      "id": 39,
+      "raceName": "Test Race 1759327164184",
+      "participants": [
+        {
+          "name": "Driver Alpha",
+          "carNumber": 1
+        },
+        {
+          "name": "Driver Bravo",
+          "carNumber": 2
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "finished",
+      "startTime": "2025-10-01T13:59:24.185Z",
+      "startedAt": "2025-10-01T13:59:26.197Z",
+      "finishedAt": "2025-10-01T13:59:35.225Z"
     }
   ],
-  "nextId": 38
+  "nextId": 40
 }

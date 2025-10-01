@@ -1,0 +1,29 @@
+{
+  "drivers": [
+    {
+      "id": 1,
+      "name": "Driver Alpha",
+      "totalRaces": 2,
+      "bestLapTime": null,
+      "createdAt": "2025-09-24T18:43:29.946Z",
+      "lastRaceAt": "2025-10-01T13:59:35.229Z"
+    },
+    {
+      "id": 2,
+      "name": "Driver Bravo",
+      "totalRaces": 2,
+      "bestLapTime": null,
+      "createdAt": "2025-09-24T18:43:29.947Z",
+      "lastRaceAt": "2025-10-01T13:59:35.229Z"
+    },
+    {
+      "id": 3,
+      "name": "Driver Gamma",
+      "totalRaces": 2,
+      "bestLapTime": null,
+      "createdAt": "2025-09-24T18:43:29.948Z",
+      "lastRaceAt": "2025-10-01T13:59:35.230Z"
+    }
+  ],
+  "nextId": 4
+}
