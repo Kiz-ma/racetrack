@@ -472,8 +472,9 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
-      "startTime": "2025-09-17T11:09:57.259Z"
+      "raceStatus": "running",
+      "startTime": "2025-09-17T11:09:57.259Z",
+      "startedAt": "2025-10-01T13:42:01.074Z"
     },
     {
       "id": 25,

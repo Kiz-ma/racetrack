@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const statusEl = document.getElementById("info-status");
     const driverModal = document.getElementById("driver-modal");
     const driverList = document.getElementById("driver-list-body");
+    const timerEl = document.getElementById("time-remaining");
     const closeBtn = driverModal.querySelector(".close");
 
     let currentRace = null;
@@ -60,6 +61,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
             driverModal.style.display = "flex";
         });
+
+    document.querySelector(".race-info-buttons .race-info-button:nth-child(2)")
+        .addEventListener("click", () => {
+            socket.emit("start-race", currentRace.id);
+        })
+
+    document.querySelector(".race-state-buttons .button-safe")
+        .addEventListener("click", () => {
+            console.log("le safe");
+        })
+
+    document.querySelector(".race-state-buttons .button-hazard")
+        .addEventListener("click", () => {
+            console.log("le hazard");
+        })
+
+    document.querySelector(".race-state-buttons .button-danger")
+        .addEventListener("click", () => {
+            console.log("le danger");
+        })
+
+    document.querySelector(".race-state-buttons .button-finish")
+        .addEventListener("click", () => {
+            console.log("le finish");
+        })
+
+    document.querySelector(".race-state-buttons .button-disqualify")
+        .addEventListener("click", () => {
+            console.log("le disqualify");
+        })
+
+    socket.on('timer-update', (d) => {
+        timerEl.innerText = `${String(Math.floor(d.timeRemaining / 60)).padStart(2, '0')}:${String(d.timeRemaining % 60).padStart(2, '0')}`;
+    });
 
     // Close modal when X is clicked
     closeBtn.addEventListener("click", () => {
