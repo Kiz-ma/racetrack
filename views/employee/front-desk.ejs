@@ -24,9 +24,8 @@
         <!-- Pagination Controls -->
 
         <div class="pagination">
-            <% if (currentPage > 1) { %>
-                <a href="?page=<%= currentPage - 1 %>">Previous</a>
-            <% } %>
+            <a href="?page=<%= currentPage - 1 %>"
+               class="<%= currentPage <= 1 ? 'hidden' : '' %>">Previous</a>
 
             <% for (let i = 1; i <= totalPages; i++) { %>
                 <a href="?page=<%= i %>" class="<%= currentPage === i ? 'active' : '' %>">
@@ -34,9 +33,8 @@
                 </a>
             <% } %>
 
-            <% if (currentPage < totalPages) { %>
-                <a href="?page=<%= currentPage + 1 %>">Next</a>
-            <% } %>
+            <a href="?page=<%= currentPage + 1 %>"
+               class="<%= currentPage >= totalPages ? 'hidden' : '' %>">Next</a>
         </div>
     </div>
 
@@ -46,7 +44,7 @@
         <div class="create-race-form">
             <div class="create-row">
                 <label>Title:
-                    <input type="text" id="race-title">
+                    <input type="text" id="race-title" placeholder="Enter a Title for the race">
                 </label>
                 <label>Date & Time:
                     <input type="datetime-local" id="race-datetime">
@@ -88,7 +86,7 @@
         <form id="new-driver-form">
             <div class="create-row">
                 <label>Name:
-                    <input type="text" id="driver-name" name="name" required>
+                    <input type="text" id="driver-name" name="name" placeholder="Pick a racer name" required>
                 </label>
             </div>
             <div class="create-driver-submit">
@@ -119,7 +117,7 @@
 
             <div class="create-row">
                 <label>Title:
-                    <input type="text" id="edit-race-title" required>
+                    <input type="text" id="edit-race-title" placeholder="Enter race name" required>
                 </label>
                 <label>Date & Time:
                     <input type="datetime-local" id="edit-race-datetime" required>

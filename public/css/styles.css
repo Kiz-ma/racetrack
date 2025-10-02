@@ -100,6 +100,7 @@ h4{
     border-radius: 10px;
 
 
+
 }
 
 .styled-table thead tr {
@@ -114,6 +115,9 @@ h4{
     border-radius: 10px;
     background-color: rgba(0, 0, 0, 0.15);
     font-size: 1.1rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 200px
 
 }
 :root {
@@ -195,9 +199,10 @@ select, input[type=text], input[type=datetime-local] {
     padding: 0.5rem;
     flex: 1;
 
+
 }
 select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
-    transform: scale(1.05);
+    transform: scale(1.01);
     transition-duration: 0.2s;
 }
 
@@ -209,6 +214,9 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
     width: 80%;
     margin: 0 auto 1rem auto;
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
 
 
 }
@@ -229,7 +237,7 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
 }
 .frontdesk-button:hover {
     color: #fff;
-    transform: scale(1.05);
+    transform: scale(1.02);
 }
 
 .pagination {
@@ -237,6 +245,13 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
     justify-content: center;
     gap: 0.5rem;
     margin: 1.5rem 0;
+    flex-wrap: wrap;
+
+
+}
+
+.pagination .hidden {
+    visibility: hidden;
 }
 
 .pagination a {
@@ -251,6 +266,8 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
     transition: all 0.2s;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+    margin-top: auto;
+    max-width: 80%;
 }
 
 .pagination a:hover {
@@ -290,12 +307,21 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
 
 .racer-select {
     width: 100%;
+
 }
 
+
 .upcoming-races .styled-table {
-    min-height: 500px;
-    font-size: clamp(22px, 2.5vw, 32px);
+    min-height: 650px !important;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    flex: 1;
+    margin-bottom: auto;
+
 }
+
+
 
 
 .create-race-form {
@@ -332,7 +358,7 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
 .submit-race:hover {
     background: #8100EF;
     color: #fff;
-    transform: scale(1.05);
+    transform: scale(1.02);
 }
 
 input[type=text]:focus,
@@ -409,7 +435,7 @@ input[type=datetime-local]:focus {
 }
 
 .race-delete:hover, .race-edit:hover {
-    transform: scale(1.08);
+    transform: scale(1.05);
     box-shadow: 0 0 15px rgba(255,255,255,0.3), 0 0 25px rgba(255,255,255,0.2) inset;
 }
 
@@ -430,7 +456,7 @@ input[type=datetime-local]:focus {
 }
 
 .race-buttons button:hover{
-    transform: scale(1.05);
+    transform: scale(1.03);
     box-shadow: 0 6px 20px rgba(0,0,0,0.4);
 }
 
@@ -745,60 +771,47 @@ input[type=datetime-local]:focus {
 
 
 .hall-of-fame {
-    width: 100%;
-    max-width: 1200px;
-    margin: 2rem auto 2rem;
-    padding: 2rem;
-    background: rgba(0,0,0,0.3);
-    backdrop-filter: blur(6px);
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    color: #e0e0e0;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 250px;
+    background: linear-gradient(135deg, rgba(41, 28, 66, 0.9), rgba(21, 21, 30, 0.9));
+    border: 2px solid #8100EF;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin: 2rem auto;
+
+    box-shadow: 0 15px 40px rgba(129, 0, 239, 0.3);
+    backdrop-filter: blur(10px);
 }
 
 .hall-of-fame h2 {
-    text-transform: uppercase;
-    font-size: 2.2rem;
-    letter-spacing: 3px;
     text-align: center;
-    margin-bottom: 1.5rem;
-    border-bottom: 3px solid #8100ef;
-    padding-bottom: .8rem;
-    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(45deg, #8100EF, #a465d8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .hof-columns {
-    display: flex;
-    justify-content: center;
-    gap: 4rem;
-    flex-wrap: wrap;
-    flex-grow: 1;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
 }
 
 .hof-col {
-    background-color: rgba(0,0,0,0.2);
-    border-radius: 10px;
-    padding: 1.5rem 2rem;
-    flex: 1;
-    min-width: 280px;
-    max-width: 400px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    text-align: left;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(129, 0, 239, 0.3);
 }
 
 .hof-col h3 {
-    color: #8100ef;
-    margin-bottom: 1.2rem;
-    font-size: 1.5rem;
     text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #a465d8;
+    border-bottom: 2px solid #8100EF;
+    padding-bottom: 0.5rem;
 }
 
 .hof-col ol {
@@ -808,24 +821,47 @@ input[type=datetime-local]:focus {
 }
 
 .hof-col li {
-    background-color: rgba(0,0,0,0.1);
-    padding: 0.8rem 1rem;
-    margin-bottom: 0.5rem;
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #8100EF;
+    transition: all 0.3s ease;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 1.1rem;
-    color: #c4c2c2;
-    transition: background-color 0.3s;
-}
-
-.hof-col li:last-child {
-    margin-bottom: 0;
 }
 
 .hof-col li:hover {
-    background-color: rgba(129, 0, 239, 0.15);
+    transform: translateX(8px);
+    background: rgba(129, 0, 239, 0.1);
+    box-shadow: 0 5px 15px rgba(129, 0, 239, 0.2);
+}
+
+.hof-col li:first-child {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+    border-left-color: gold;
+}
+
+.hof-col li:nth-child(2) {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.1), rgba(192, 192, 192, 0.05));
+    border-left-color: silver;
+}
+
+.hof-col li:nth-child(3) {
+    background: linear-gradient(135deg, rgba(205, 127, 50, 0.1), rgba(205, 127, 50, 0.05));
+    border-left-color: #cd7f32;
+}
+
+.hof-easter {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hof-easter:hover {
+    color: #8100EF;
+    text-shadow: 0 0 10px rgba(129, 0, 239, 0.5);
 }
 
 .hof-col li span:first-child {
@@ -883,7 +919,6 @@ input[type=datetime-local]:focus {
     background: linear-gradient(145deg, #2a2738, #1d1a28);
     padding: 2rem;
     border-radius: 16px;
-    width: 480px;
     max-width: 90vw;
     max-height: 80vh;
     overflow-y: auto;
@@ -954,8 +989,42 @@ input[type=datetime-local]:focus {
     border: 1px solid rgba(255,255,255,0.1);
 }
 
+.car-number-input {
+    background: rgba(255,255,255,0.05);
+    color: #c4c2c2;
+    border-radius: 8px;
+    padding: 0.5rem;
+    width: 80px;
+    text-align: center;
+}
+.car-number-input:hover {
+    transform: scale(1.05);
+    transition-duration: 0.2s;
+}
+
+.racer-wrapper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
 
 
+#driver-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+#driver-list li {
+    background: rgba(255,255,255,0.05);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #8100EF;
+    transition: all 0.2s ease;
+}
 
 
 
