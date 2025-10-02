@@ -30,19 +30,20 @@ const io = socketIO(server);
 const port = 3000;
 
 const socketService = new socketServices(io);
-//
+//timer service was not working, bandaid solution to get the timer to stop after ending session.
 const timerService = new TimerService(socketService, (raceId) => {
+
   try {
     console.log(`Auto-finishing race ${raceId} due to timer expiration`);
 
-    // Check FIRST, before trying to finish
+
     const race = raceStore.getRaceById(raceId);
     if (!race || race.raceStatus !== "running") {
       console.log(`Race ${raceId} already finished, skipping auto-finish`);
       return;
     }
 
-    // NOW finish it
+
     const finishedRace = raceStore.finishRace(raceId);
 
     if (finishedRace && finishedRace.participants) {
