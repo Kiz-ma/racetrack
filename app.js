@@ -86,7 +86,13 @@ app.get('/lap-line-tracker', (req, res) => {
 
 // Public displays
 app.get('/leader-board', (req, res) => {
-    res.render('public/leader-board', { title: 'Leader Board' });
+    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
+    const raceData = JSON.parse(rawRaces);
+
+    res.render('public/leader-board', {
+        title: 'Leaderboard',
+        races: raceData.races
+    });
 });
 app.get('/next-race', (req, res) => {
     res.render('public/next-race', { title: 'Next Race' });

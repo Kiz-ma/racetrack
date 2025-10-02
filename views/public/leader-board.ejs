@@ -1,5 +1,13 @@
 <div class="div-container">
     <div class="dark-div-container">
+        <%const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
+        <%if (!currentRace) {%><div id="race-info-div" class="div-container"><h1 id="no-races-msg">No active races. 😔</h1></div><%}%>
+        <div id="race-info-div" class="div-container"
+        <% if (currentRace) { %>
+             style="display: inline;"
+        <% } else { %>
+             style="display: inline;"
+                <% } %>>
         <h1>Leaderboard</h1>
 
         <table class="leader-board styled-table">
@@ -45,4 +53,5 @@
             </tbody>
         </table>
     </div>
+</div>
 </div>
