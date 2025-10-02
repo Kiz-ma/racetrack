@@ -59,8 +59,10 @@
             currentRaceId = r.id;
             log(`Race scheduled: ID ${r.id}, ${r.participants.length} participants`, 'success');
         });
-        socket.on('race-started', (r) => log(`Race started: ${r.raceName}`, 'success'));
-        socket.on('timer-update', (d) => log(`Timer: ${d.formatted || d.timeRemaining + 's'}`));
+socket.on('race-started', (r) => {
+    runningRaceId = r.id;  // Track which race is actually running
+    log(`Race started: ${r.raceName}`, 'success');
+});        socket.on('timer-update', (d) => log(`Timer: ${d.formatted || d.timeRemaining + 's'}`));
         socket.on('timer-expired', (d) => log(`Timer expired for race ${d.raceId}`, 'error'));
         socket.on('lap-recorded', (d) => log(`Lap recorded: Car ${d.carNumber}, Lap ${d.currentLap}`));
         socket.on('flag-changed', (d) => log(`Flag changed to: ${d.flag}`, 'success'));
@@ -129,14 +131,14 @@
             });
         }
 
-        function testEndSession() {
-            if (!currentRaceId) {
-                log('No race to end!', 'error');
-                return;
-            }
-            log('Ending session...');
-            socket.emit('end-session', currentRaceId);
-        }
+function testEndSession() {
+    if (!runningRaceId) {  // Use runningRaceId instead
+        log('No race to end!', 'error');
+        return;
+    }
+    log('Ending session...');
+    socket.emit('end-session', runningRaceId);  // Pass the running race
+}
 
         function testDeleteRace() {
             if (!currentRaceId) {

@@ -1,7 +1,8 @@
 class lapTrackingService {
-  constructor(socketService, dataService) {
+  constructor(socketService, dataService, fileStorage) {
     this.socketService = socketService;
     this.dataService = dataService;
+    this.fileStorage = fileStorage;
     this.raceLapData = new Map();
   }
 
@@ -70,7 +71,6 @@ class lapTrackingService {
   }
 
   updateFastestLap(raceId, carNumber, lapTime) {
-
     const lapData = this.raceLapData.get(raceId);
     if (!lapData || !lapData[carNumber]) {
       throw new Error("Car not found in race");
@@ -177,7 +177,6 @@ class lapTrackingService {
       timestamp: Date.now(),
     });
   }
-
 
   async clearRaceLapData(raceId) {
     this.raceLapData.delete(raceId);

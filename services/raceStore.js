@@ -120,7 +120,7 @@ updateRace(id, updates) {
     throw new Error(`CANNOT MODIFY RACE AFTER IT HAS STARTEEEEEED!!`);
   }
 
-  queryObjects.assign(race, updates);
+  Object.assign(race, updates);
   saveToFile();
   return race;
 },

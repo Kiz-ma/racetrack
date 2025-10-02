@@ -19,6 +19,7 @@ const LapTrackingService = require("./services/lapTrackingService");
 const raceStore = require("./services/raceStore");
 
 const app = require("./app");
+const driverStore = require("./services/driverStore");
 app.use(express.json());
 app.use(express.static(`public`));
 
@@ -29,9 +30,40 @@ const io = socketIO(server);
 const port = 3000;
 
 const socketService = new socketServices(io);
-const timerService = new TimerService(socketService);
+//
+const timerService = new TimerService(socketService, (raceId) => {
+  try {
+    console.log(`Auto-finishing race ${raceId} due to timer expiration`);
+
+    // Check FIRST, before trying to finish
+    const race = raceStore.getRaceById(raceId);
+    if (!race || race.raceStatus !== "running") {
+      console.log(`Race ${raceId} already finished, skipping auto-finish`);
+      return;
+    }
+
+    // NOW finish it
+    const finishedRace = raceStore.finishRace(raceId);
+
+    if (finishedRace && finishedRace.participants) {
+      const driverStore = require(`./services/driverStore`);
+      finishedRace.participants.forEach((participant) => {
+        const lapData = lapTracking.getDriverLapData(
+          raceId,
+          participant.carNumber
+        );
+        driverStore.updateDriverStats(participant.name, {
+          raceId: raceId,
+          fastestLap: lapData ? lapData.fastestLap : null,
+        });
+      });
+    }
+  } catch (error) {
+    console.error(`Error auto finishing race:`, error.message);
+  }
+});
 const fileStorage = new (require('./services/fileStorageService'))();
-const lapTracking = new LapTrackingService(socketService, fileStorage);
+const lapTracking = new LapTrackingService(socketService, null, fileStorage);
 
 function cleanupOrphanedRaces() {
   const allRaces = raceStore.getAll();
@@ -54,6 +86,13 @@ function cleanupOrphanedRaces() {
       }
     }
   });
+
+  const runningRace = raceStore.getAll().filter(r => r.raceStatus === `running`);
+    runningRace.forEach((race) => {
+    lapTracking.initializeRaceLapData(race.id, race.participants);
+      console.log(`Reinitialized lap tracking for race ${race.id}`);
+    });
+
 
   if (cleanedCount > 0) {
     console.log(
@@ -121,6 +160,11 @@ io.on("connection", (socket) => {
           const race = raceStore.getRaceById(raceId);
           if(!race) throw new Error(`Race not found!`);
 
+        //checks if another timer is running.
+        if (timerService.isTimerActive(raceId)) {
+            throw new Error('Race timer is already running!');
+        }
+
           //checks if another race is already running, should fix the bug
           const runningRaces = raceStore.getAll().filter(r => r.raceStatus == `running`);
           if (runningRaces.length > 0) {
@@ -130,6 +174,12 @@ io.on("connection", (socket) => {
           const startedRace = raceStore.startRace(raceId);
           // Initialize lap tracking with race participants
           lapTracking.initializeRaceLapData(raceId, startedRace.participants);
+          
+          // runningRaces.forEach((race) => {
+          //   // reinitialize lap tracking for races
+          //   lapTracking.initializeRaceLapData(race.id, race.participants);
+          //   console.log(`Reinitialized lap tracking for race ${race.id}`);
+          // });
 
 
           timerService.startRaceTimer(raceId);
@@ -151,7 +201,7 @@ io.on("connection", (socket) => {
     socket.on("create-race", (raceId) => {           
         try {
         const create = raceStore.scheduleRace(raceId);
-             io.emit("race-created", race);
+             io.emit("race-created", create);
         } catch (error) {
             socket.emit("error", { message: error.message });
         }
@@ -190,10 +240,13 @@ io.on("connection", (socket) => {
 
 socket.on(`record-lap`, (data) => {
     try {
+
+      const race = raceStore.getRaceById(data.raceId);
+      if (race && race.raceStatus !== `running`) {
+        throw new Error(`Race is not active!`);
+      }
         const lapData = lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
         const leaderboard = lapTracking.generateLeaderboard(data.raceId);
-        // Don't emit lap-recorded here if recordLap already broadcasts it
-        // io.emit(`lap-recorded`, lapData);  // Comment this out if duplicate
         io.emit(`leaderboard-update`, leaderboard);
     } catch (error) {
         socket.emit(`error`, { message: error.message });
@@ -262,7 +315,9 @@ socket.on(`record-lap`, (data) => {
       }
     });
 
-    socketService.io.on("timer-expired", (data) => {
+    //Expired timer doesnt fucking work lmfao
+
+/*   socketService.io.on("timer-expired", (data) => {
       try {
         // Automatically finish the race when timer expires
         const race = raceStore.finishRace(data.raceId);
@@ -291,39 +346,46 @@ socket.on(`record-lap`, (data) => {
         console.error("Error auto-finishing race:", error.message);
       }
     });
+*/
 
 socket.on(`end-session`, (raceId) => {
     try {
+       console.log(`Attempting to stop timer for race ${raceId}`);
+      timerService.stopRaceTimer(raceId);
+      console.log(`Timer stopped for race ${raceId}`);
 
-        timerService.stopRaceTimer(raceId);
-        
+      const race = raceStore.finishRace(raceId);
 
-        const race = raceStore.finishRace(raceId);
-        
-        // Update driver statistics using the driver store file
-        if (race && race.participants) {
-            const driverStore = require('./services/driverStore');
-            race.participants.forEach(participant => {
-                const lapData = lapTracking.getDriverLapData(raceId, participant.carNumber);
-                driverStore.updateDriverStats(participant.name, {
-                    raceId: raceId,
-                    fastestLap: lapData ? lapData.fastestLap : null
-                });
-            });
-        }
-        
-        // Get next race
-        const nextRace = raceStore.getNextRace();
-        
-        // Clear timer data
-        timerService.clearRaceTimer(raceId);
-        
-        // Emit session ended
-        io.emit(`session-ended`, {
-            endedRace: race,
-            nextRace: nextRace,
-            proceedToPaddock: !!nextRace
+      // Update driver statistics using the driver store file
+      if (race && race.participants) {
+        const driverStore = require("./services/driverStore");
+        race.participants.forEach((participant) => {
+          const lapData = lapTracking.getDriverLapData(
+            raceId,
+            participant.carNumber
+          );
+          driverStore.updateDriverStats(participant.name, {
+            raceId: raceId,
+            fastestLap: lapData ? lapData.fastestLap : null,
+          });
         });
+      }
+
+      //Clear lap tracking data for ended race
+      lapTracking.raceLapData.delete(raceId);
+
+      // Get next race
+      const nextRace = raceStore.getNextRace();
+
+      // Clear timer data
+      timerService.clearRaceTimer(raceId);
+
+      // Emit session ended
+      io.emit(`session-ended`, {
+        endedRace: race,
+        nextRace: nextRace,
+        proceedToPaddock: !!nextRace,
+      });
     } catch (error) {
         socket.emit(`error`, { message: error.message });
     }

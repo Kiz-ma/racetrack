@@ -1,50 +1,53 @@
 class timerService {
-  constructor(socketService) {
+  constructor(socketService, onTimerExpired) {
     this.timers = new Map();
     this.socketService = socketService;
+    this.onTimerExpired = onTimerExpired;
   }
 
   startRaceTimer(raceId) {
-
-  const duration = process.env.NODE_ENV === "development" ? 60 : 600;
+    const duration = process.env.NODE_ENV === "development" ? 60 : 600;
     let timeLeft = duration;
 
     const countdown = setInterval(() => {
-        timeLeft--;
-        
-        // Broadcast INSIDE the interval
-        this.socketService.broadcast('timer-update', {
-            raceId: raceId,
-            timeRemaining: timeLeft
+      timeLeft--;
+
+      // Broadcast INSIDE the interval
+      this.socketService.broadcast("timer-update", {
+        raceId: raceId,
+        timeRemaining: timeLeft,
+      });
+
+      console.log(`Race ${raceId}: ${timeLeft} seconds left`);
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        this.timers.delete(raceId);
+
+        this.socketService.broadcast("timer-expired", {
+          raceId: raceId,
+          message: "Race time has expired",
         });
-        
-        console.log(`Race ${raceId}: ${timeLeft} seconds left`);
 
-        if (timeLeft <= 0) {
-            clearInterval(countdown);
-            this.timers.delete(raceId);
-            
-            this.socketService.broadcast("timer-expired", {
-                raceId: raceId,
-                message: "Race time has expired"
-            });
+        this.socketService.broadcast("flag-changed", {
+          flag: "finish",
+        });
 
-            this.socketService.broadcast("flag-changed", {
-                flag: "finish"
-            });
+        if (this.onTimerExpired) {
+          this.onTimerExpired(raceId);
         }
+      }
     }, 1000);
 
     this.timers.set(raceId, countdown);
-}
-
+  }
 
   stopRaceTimer(raceId) {
     const timer = this.timers.get(raceId);
     if (timer) {
-      clearInterval(timer);
-      //timer is deleted from storage
-      this.timers.delete(raceId);
+      clearInterval(timer); //stops the countdown
+      this.timers.delete(raceId); //removes from tracking
+      console.log(`Stopped timer for race ${raceId}`);
     }
   }
 
