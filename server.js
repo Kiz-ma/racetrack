@@ -104,6 +104,16 @@ io.on("connection", (socket) => {
     socket.join(interface);
     });
 
+    // Send currently running race if any
+    const runningRace = raceStore.getAll().find(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished");
+    if (runningRace) {
+        socket.emit("race-started", runningRace);
+
+        // Also emit current leaderboard if laps exist
+        const leaderboard = lapTracking.generateLeaderboard(runningRace.id);
+        socket.emit("leaderboard-update", leaderboard);
+    }
+
     socket.on(`schedule-race`, (data) => {
         try {
             const race = raceStore.scheduleRace(data);
@@ -113,40 +123,44 @@ io.on("connection", (socket) => {
         }
         });
 
-    socket.on(`start-race`, (raceId) => {
-
+    socket.on('start-race', (raceId) => {
         try {
+            // Get the race
+            const race = raceStore.getRaceById(raceId);
+            if (!race) throw new Error('Race not found!');
 
-            //gets race without starting it
-          const race = raceStore.getRaceById(raceId);
-          if(!race) throw new Error(`Race not found!`);
+            // Check if another race is running
+            const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== 'scheduled' && r.raceStatus !== 'finished');
+            if (runningRaces.length > 0) throw new Error('Another race is already running.');
 
-          //checks if another race is already running, should fix the bug
-          const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished");
-          if (runningRaces.length > 0) {
-            throw new Error(`Another race is already running.`)
-          }
+            // Start the race
+            const startedRace = raceStore.startRace(raceId);
 
-          const startedRace = raceStore.startRace(raceId);
-          // Initialize lap tracking with race participants
-          lapTracking.initializeRaceLapData(raceId, startedRace.participants);
+            // Initialize lap tracking for all participants
+            lapTracking.initializeRaceLapData(raceId, startedRace.participants);
 
-          // Set raceStartTime for each car
-          startedRace.participants.forEach(participant => {
-              const carData = lapTracking.getDriverLapData(raceId, participant.carNumber);
-              if (carData) {
-                  carData.raceStartTime = Date.now(); // or use startedRace.startedAt if you want exact race start timestamp
-              }
-          });
+            // Set raceStartTime for each participant
+            startedRace.participants.forEach(p => {
+                const carData = lapTracking.getDriverLapData(raceId, p.carNumber);
+                if (carData) carData.raceStartTime = Date.now();
+            });
 
+            // Emit race-started first so frontend can display table
+            io.emit('race-started', startedRace);
 
-          timerService.startRaceTimer(raceId);
-          io.emit(`race-started`, startedRace);
-          io.emit('race-status-updated', startedRace);
+            // Emit initial leaderboard including all drivers
+            const leaderboard = lapTracking.generateLeaderboard(raceId);
+            io.emit('leaderboard-update', leaderboard);
+
+            // Start the race timer
+            timerService.startRaceTimer(raceId);
+
+            // Emit updated race status
+            io.emit('race-status-updated', startedRace);
 
         } catch (error) {
-                socket.emit(`error`, { message: error.message});
-            }
+            socket.emit('error', { message: error.message });
+        }
         });
                 socket.on("setting-curret-racestatus", (raceId) => {
                   try {
@@ -175,38 +189,43 @@ io.on("connection", (socket) => {
           }
         });
         
- socket.on(`set-race-status`, (data) => {
-    try {
-        const { raceId, status } = data;
-        const race = raceStore.getRaceById(raceId);
+    socket.on(`set-race-status`, (data) => {
+        try {
+            const { raceId, status } = data;
+            const race = raceStore.getRaceById(raceId);
 
-        if (!race) throw new Error(`Race not found!`);
+            if (!race) throw new Error(`Race not found!`);
 
-        if (status == `running` && race.raceStatus != `scheduled`) {
-            throw new Error(`cCan only start scheduled races!`);
+            if (status == `running` && race.raceStatus != `scheduled`) {
+                throw new Error(`cCan only start scheduled races!`);
+            }
+            if (status == `finished` && race.raceStatus != `running`) {
+                throw new Error(`Can only finish running races`);
+            }
+
+            race.raceStatus = status;
+            raceStore.saveToFile();
+            io.emit(`race-status-updated`, race);
+        } catch (error) {
+            socket.emit(`error`, { message: error.message });
         }
-        if (status == `finished` && race.raceStatus != `running`) {
-            throw new Error(`Can only finish running races`);
-        }
+    })
 
-        race.raceStatus = status;
-        raceStore.saveToFile();
-        io.emit(`race-status-updated`, race);
-    } catch (error) {
-        socket.emit(`error`, { message: error.message });
-    }
- })
-socket.on(`record-lap`, (data) => {
-    try {
-        const lapData = lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
-        const leaderboard = lapTracking.generateLeaderboard(data.raceId);
-        // Don't emit lap-recorded here if recordLap already broadcasts it
-        // io.emit(`lap-recorded`, lapData);  // Comment this out if duplicate
-        io.emit(`leaderboard-update`, leaderboard);
-    } catch (error) {
-        socket.emit(`error`, { message: error.message });
-    }
-});
+    socket.on('record-lap', async (data) => {
+        try {
+            // Await the lap recording since it's async
+            const lapData = await lapTracking.recordLap(data.raceId, data.carNumber, Date.now());
+
+            // Generate safe leaderboard
+            const leaderboard = lapTracking.generateLeaderboard(data.raceId);
+
+            // Emit to all clients
+            io.emit('leaderboard-update', leaderboard);
+        } catch (error) {
+            console.error("Error in record-lap:", error);
+            socket.emit('error', { message: error.message });
+        }
+    });
 
     socket.on(`change-flag`, (data) => {
         try{

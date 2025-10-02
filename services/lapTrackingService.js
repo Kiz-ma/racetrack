@@ -5,17 +5,17 @@ class lapTrackingService {
     this.raceLapData = new Map();
   }
 
-  initializeRaceLapData(raceId, participants, startTime) {
-    const lapData = { _startTime: startTime };
+  initializeRaceLapData(raceId, participants) {
+    const lapData = {};
 
-    participants.forEach((p) => {
-      lapData[p.carNumber] = {
-        racerId: p.name,
-        carNumber: p.carNumber,
+    participants.forEach((participant) => {
+      lapData[participant.carNumber] = {
+        name: participant.name,
+        carNumber: participant.carNumber,
         currentLap: 0,
         lapTimes: [],
         fastestLap: null,
-        lastCrossTime: null,
+        lastCrossTime: null
       };
     });
 
@@ -25,23 +25,17 @@ class lapTrackingService {
 
   async recordLap(raceId, carNumber, timestamp) {
     const lapData = this.raceLapData.get(raceId);
-    if (!lapData || !lapData[carNumber]) {
-      throw new Error("Car not found in the race!");
-    }
+    if (!lapData || !lapData[carNumber]) throw new Error("Car not found");
 
     const carData = lapData[carNumber];
 
-    if (carData.lastCrossTime === null) {
-      // First lap: calculate time from race start
-      const raceStart = carData.raceStartTime || timestamp; // raceStartTime should be set when race begins
-      const firstLapTime = timestamp - raceStart;
+    let lapTime = null;
 
+    if (carData.lastCrossTime === null) {
       carData.lastCrossTime = timestamp;
       carData.currentLap = 1;
-      carData.lapTimes.push(firstLapTime);
-      carData.fastestLap = firstLapTime;
     } else {
-      const lapTime = timestamp - carData.lastCrossTime;
+      lapTime = timestamp - carData.lastCrossTime;
       carData.lapTimes.push(lapTime);
       carData.currentLap++;
       carData.lastCrossTime = timestamp;
@@ -51,12 +45,17 @@ class lapTrackingService {
       }
     }
 
+    if (this.fileStorage) await this.fileStorage.saveLapData(raceId, lapData);
+
     this.broadcastLapRecorded(raceId, {
-      carNumber: carNumber,
+      carNumber: carData.carNumber,
       currentLap: carData.currentLap,
-      lapTime: carData.lapTimes[carData.lapTimes.length - 1] || null,
+      lapTime: lapTime,
       fastestLap: carData.fastestLap,
     });
+
+    const leaderboard = this.generateLeaderboard(raceId);
+    this.broadcastLeaderboardUpdate(raceId, leaderboard);
 
     return carData;
   }
@@ -100,30 +99,16 @@ class lapTrackingService {
 
   // Leaderboard generation
   generateLeaderboard(raceId) {
-    const lapData = this.raceLapData.get(raceId);
-    if (!lapData) return [];
+    const raceData = this.raceLapData.get(raceId);
+    if (!raceData) return [];
 
-    const leaderboard = [];
-
-    Object.values(lapData).forEach((carData) => {
-      if (carData.fastestLap !== null) {
-        leaderboard.push({
-          carNumber: carData.carNumber,
-          raceId: carData.racerId,
-          fastestLap: carData.fastestLap,
-          currentLap: carData.currentLap,
-          position: 0,
-        });
-      }
-    });
-
-    leaderboard.sort((a, b) => a.fastestLap - b.fastestLap);
-
-    leaderboard.forEach((entry, index) => {
-      entry.position = index + 1;
-    });
-
-    return leaderboard;
+    return Object.values(raceData).map(driver => ({
+      name: driver.name,
+      carNumber: driver.carNumber,
+      currentLap: driver.currentLap || 0,
+      lastLap: driver.lapTimes.length > 0 ? driver.lapTimes[driver.lapTimes.length - 1] : null,
+      bestLap: driver.fastestLap || null
+    }));
   }
 
   getCurrentStandings(raceId) {
@@ -173,11 +158,7 @@ class lapTrackingService {
   }
 
   broadcastLeaderboardUpdate(raceId, leaderboard) {
-    this.socketService.broadcast(`leaderboard-update`, {
-      raceId: raceId,
-      leaderboard: leaderboard,
-      timestamp: Date.now(),
-    });
+    this.socketService.broadcast(`leaderboard-update`, leaderboard); // emit array directly
   }
 
 

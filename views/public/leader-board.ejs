@@ -1,57 +1,31 @@
 <div class="div-container">
     <div class="dark-div-container">
-        <%const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
-        <%if (!currentRace) {%><div id="race-info-div" class="div-container"><h1 id="no-races-msg">No active races. 😔</h1></div><%}%>
-        <div id="race-info-div" class="div-container"
-        <% if (currentRace) { %>
-             style="display: inline;"
-        <% } else { %>
-             style="display: inline;"
-                <% } %>>
-        <h1>Leaderboard</h1>
+        <% const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished") %>
+        <div id="race-info-div" class="div-container" style="display: <%= currentRace ? 'none' : 'inline' %>">
+            <h1 id="no-races-msg">No active races. 😔</h1>
+        </div>
 
-        <table class="leader-board styled-table">
-            <thead>
-            <tr>
-                <th>#</th>
-                <th>Driver:</th>
-                <th>Last lap:</th>
-                <th>Best lap:</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td class="car-num num1">#3</td>
-                <td>Alice</td>
-                <td>1:12.345</td>
-                <td>1:11.000</td>
-            </tr>
-            <tr>
-                <td class="car-num num2">#4</td>
-                <td>Bober</td>
-                <td>1:14.210</td>
-                <td>1:12.900</td>
-            </tr>
-            <tr>
-                <td class="car-num num3">#1</td>
-                <td>Gabe</td>
-                <td>1:15.876</td>
-                <td>1:13.333</td>
-            </tr>
-            <tr>
-                <td class="car-num num4">#5</td>
-                <td>George</td>
-                <td>1:16.500</td>
-                <td>1:14.111</td>
-            </tr>
-            <tr>
-                <td class="car-num num5">#2</td>
-                <td>Floyd</td>
-                <td>1:17.222</td>
-                <td>1:15.000</td>
-            </tr>
-            </tbody>
-        </table>
+        <div id="race-info-table" class="div-container"
+        <% if (currentRace) { %> style="display: inline;" <% } else { %> style="display: none;" <% } %>>
+            <h1>Leaderboard</h1>
+
+            <table class="leader-board styled-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Driver</th>
+                    <th>Lap</th>
+                    <th>Last lap</th>
+                    <th>Best lap</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Rows will be filled dynamically by JS -->
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
-</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/leaderBoard.js"></script>
