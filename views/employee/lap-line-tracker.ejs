@@ -1,16 +1,29 @@
 <h1>Lap-line Tracker</h1>
-<div class="div-container">
+<%const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
+<%if (!currentRace) {%><h1>No active races. 😔</h1><%}%>
+<div class="div-container"
+<% if (currentRace) { %>
+     style="display: inline;"
+<% } else { %>
+     style="display: inline;"
+        <% } %>>
     <div class="dark-div-container">
         <h1>Race Info:</h1>
         <table class="race-info styled-table">
             <tr>
-                <td>Title: RaceReview</td>
+                <td>Title: 
+                    <span id="race-title">Race Title</span>
+                </td>
             </tr>
             <tr>
-                <td>Date: 09/12/2021, 14:30:00</td>
+                <td>Date:
+                    <span id="race-date">09/12/2021, 14:30:00</span>
+                </td>
             </tr>
             <tr>
-                <td>Status: setup</td>
+                <td>Status:
+                    <span id="race-status">setup</span>
+                </td>
             </tr>
             <tr>
                 <td>
@@ -23,7 +36,7 @@
     <div class ="dark-div-container">
         <h1>Time remaining:</h1>
 
-        <h1 class="time-remaining">10:00</h1>
+        <h1 class="time-remaining" id="race-timer">--:--</h1>
 
     </div>
     <div class="dark-div-container">
@@ -31,7 +44,12 @@
         <h1 class="current-mode">😎</h1>
     </div>
 </div>
-<div class="div-container">
+<div class="div-container"
+<% if (currentRace) { %>
+     style="display: inline;"
+<% } else { %>
+     style="display: inline;"
+        <% } %>>
     <div class="dark-div-container">
         <h1>Race Buttons</h1>
         <div class="race-buttons">
@@ -43,3 +61,24 @@
         </div>
     </div>
 </div>
+
+<!-- Driver Modal -->
+<div id="driver-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Drivers</h2>
+        <table class="styled-table" id="driver-list">
+            <tr>
+                <th>Name:</th>
+                <th>Car Number:</th>
+            </tr>
+            <tbody id="driver-list-body">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    window.currentRace = <%- JSON.stringify(currentRace || null) %>;
+</script>
+<script src="/js/lapLineTracker.js"></script>

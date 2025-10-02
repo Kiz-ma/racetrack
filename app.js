@@ -75,7 +75,13 @@ app.get('/race-control', (req, res) => {
     });
 });
 app.get('/lap-line-tracker', (req, res) => {
-    res.render('employee/lap-line-tracker', { title: 'Lap-line Tracker' });
+    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
+    const raceData = JSON.parse(rawRaces);
+
+    res.render('employee/lap-line-tracker', {
+        title: 'Lap-line Tracker',
+        races: raceData.races
+    });
 });
 
 // Public displays

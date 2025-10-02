@@ -660,29 +660,6 @@
       "scheduledAt": "2025-10-01T18:16:17.728Z"
     },
     {
-      "id": 36,
-      "raceName": "Test Race 1758119933453",
-      "participants": [
-        {
-          "name": "Driver Alpha",
-          "carNumber": 1
-        },
-        {
-          "name": "Driver Beta",
-          "carNumber": 2
-        },
-        {
-          "name": "Driver Gamma",
-          "carNumber": 3
-        }
-      ],
-      "raceStatus": "scheduled",
-      "startTime": "2025-09-17T14:38:53.453Z",
-      "startedAt": "2025-10-01T18:30:03.153Z",
-      "scheduledAt": "2025-10-01T18:30:15.550Z",
-      "status": "safe"
-    },
-    {
       "id": 37,
       "raceName": "Test Race 1758119937461",
       "participants": [
@@ -803,7 +780,59 @@
       ],
       "raceStatus": "scheduled",
       "startTime": "2025-09-23T20:45:00.000Z"
+    },
+    {
+      "id": 44,
+      "raceName": "Jeff gaming",
+      "participants": [
+        {
+          "name": "Driver 2",
+          "carNumber": 54
+        },
+        {
+          "name": "Mejiro McQueeeeeen",
+          "carNumber": 43
+        },
+        {
+          "name": "PoopMann",
+          "carNumber": 67
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-02T16:01"
+    },
+    {
+      "id": 45,
+      "raceName": "Jeff gaminf",
+      "participants": [
+        {
+          "name": "Le Gamer",
+          "carNumber": 54
+        },
+        {
+          "name": "Driver Gamma",
+          "carNumber": 57
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-02T16:01"
+    },
+    {
+      "id": 46,
+      "raceName": "Jeff gaming 2",
+      "participants": [
+        {
+          "name": "Le Gamer",
+          "carNumber": 54
+        },
+        {
+          "name": "PoopMann",
+          "carNumber": 34
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-02T16:01"
     }
   ],
-  "nextId": 44
+  "nextId": 47
 }

@@ -149,10 +149,10 @@ io.on("connection", (socket) => {
                   }
                 });
 
-    socket.on("create-race", (raceId) => {           
+    socket.on("create-race", (raceData) => {
         try {
-        const create = raceStore.scheduleRace(raceId);
-             io.emit("race-created", race);
+            const race = raceStore.scheduleRace(raceData);
+            io.emit("race-created", race);
         } catch (error) {
             socket.emit("error", { message: error.message });
         }

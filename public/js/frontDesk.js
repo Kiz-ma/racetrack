@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentRaceId = null;
 
     // SOCKET LISTENERS
-    socket.on("race-scheduled", (race) => {
+    socket.on("race-created", (race) => {
         currentRaceId = race.id;
         alert(`Race "${race.raceName}" scheduled with ${race.participants.length} participants!`);
     });
@@ -60,23 +60,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const submitBtn = document.getElementById("submit-race");
     submitBtn?.addEventListener("click", () => {
-        const title = document.getElementById("race-title").value.trim();
-        const datetime = document.getElementById("race-datetime").value;
-        const racers = Array.from(container.querySelectorAll(".racer-select"))
-            .map(sel => sel.value)
-            .filter(v => v)
-            .map(name => ({ name }));
+        const raceName = document.getElementById("race-title").value;
+        const startTime = document.getElementById("race-datetime").value;
 
-        if (!title || !datetime || racers.length === 0) {
-            alert("Please fill out all fields and select at least one racer.");
-            return;
-        }
-
-        socket.emit("schedule-race", {
-            raceName: title,
-            startTime: new Date(datetime).toISOString(),
-            participants: racers
+        // Collect participants from the form
+        const participants = [];
+        document.querySelectorAll("#racer-select-container .racer-wrapper").forEach((wrapper, index) => {
+            const name = wrapper.querySelector(".racer-select").value;
+            const carNumber = wrapper.querySelector("input[type='number']").value;
+            if (name && carNumber) {
+                participants.push({ name, carNumber: parseInt(carNumber) });
+            }
         });
+
+        const raceData = {
+            raceName,
+            startTime,
+            participants
+        };
+
+        // Send to server via socket
+        socket.emit("create-race", raceData);
     });
 
     // RACE DELETE

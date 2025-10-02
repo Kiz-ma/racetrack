@@ -83,7 +83,14 @@
       "bestLapTime": null,
       "createdAt": "2025-10-01T17:36:08.787Z",
       "lastRaceAt": "2025-10-01T18:50:20.129Z"
+    },
+    {
+      "id": 12,
+      "name": "Driver Testigne",
+      "totalRaces": 0,
+      "bestLapTime": null,
+      "createdAt": "2025-10-02T13:56:04.226Z"
     }
   ],
-  "nextId": 12
+  "nextId": 13
 }

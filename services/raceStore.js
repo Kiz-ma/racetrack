@@ -63,26 +63,32 @@ module.exports = {
 //========================\\ LE CRUD //=======================\\
   
 scheduleRace(raceData) {
-    validateRaceData(raceData);
-  
+  validateRaceData(raceData);
 
-const participants = (raceData.participants || []).map((p, index) => ({
-  name: p.name,
-  carNumber: index + 1
-}));
+  // Take participants from raceData directly, keeping carNumber
+  const participants = (raceData.participants || []).map(p => ({
+    name: p.name,
+    carNumber: p.carNumber
+  }));
 
-const race = {
-  id: nextId++,
-  raceName: raceData.raceName,
-  participants: participants,
-  raceStatus: `scheduled`,
-  startTime: raceData.startTime || new Date().toISOString()
-};
+  // Ensure car numbers are unique
+  const carNumbers = participants.map(p => p.carNumber);
+  const uniqueCarNumbers = new Set(carNumbers);
+  if (carNumbers.length !== uniqueCarNumbers.size) {
+    throw new Error(`Each car number MUST be unique`);
+  }
 
-races.push(race);
-saveToFile();
-return race;
+  const race = {
+    id: nextId++,
+    raceName: raceData.raceName,
+    participants,
+    raceStatus: "scheduled",
+    startTime: raceData.startTime || new Date().toISOString()
+  };
 
+  races.push(race);
+  saveToFile();
+  return race;
 },
 
 //gets non-finished races

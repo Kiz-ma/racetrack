@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // const raceStore = require("../../services/raceStore.js");
 
     // Elements
     const timerEl = document.getElementById("time-remaining");
