@@ -131,6 +131,14 @@ io.on("connection", (socket) => {
           // Initialize lap tracking with race participants
           lapTracking.initializeRaceLapData(raceId, startedRace.participants);
 
+          // Set raceStartTime for each car
+          startedRace.participants.forEach(participant => {
+              const carData = lapTracking.getDriverLapData(raceId, participant.carNumber);
+              if (carData) {
+                  carData.raceStartTime = Date.now(); // or use startedRace.startedAt if you want exact race start timestamp
+              }
+          });
+
 
           timerService.startRaceTimer(raceId);
           io.emit(`race-started`, startedRace);
@@ -288,12 +296,15 @@ socket.on(`end-session`, (raceId) => {
         
         // Clear timer data
         timerService.clearRaceTimer(raceId);
-        
+
+        const updatedRaces = raceStore.getAll();
+
         // Emit session ended
         io.emit(`session-ended`, {
             endedRace: race,
             nextRace: nextRace,
-            proceedToPaddock: !!nextRace
+            proceedToPaddock: !!nextRace,
+            raceList: updatedRaces
         });
     } catch (error) {
         socket.emit(`error`, { message: error.message });
@@ -336,6 +347,14 @@ process.on('SIGINT', () => {
         console.log(`Ending race ${race.id} due to shutdown`);
         try {
             raceStore.finishRace(race.id);
+            const updatedRaces = raceStore.getAll();
+            // Emit session ended
+            io.emit(`session-ended`, {
+                endedRace: race,
+                nextRace: nextRace,
+                proceedToPaddock: !!nextRace,
+                raceList: updatedRaces
+            });
         } catch (err) {
             // Force update if normal finish fails
             race.raceStatus = 'finished';

@@ -5,13 +5,13 @@ class lapTrackingService {
     this.raceLapData = new Map();
   }
 
-  initializeRaceLapData(raceId, participants) {
-    const lapData = {};
+  initializeRaceLapData(raceId, participants, startTime) {
+    const lapData = { _startTime: startTime };
 
-    participants.forEach((participant) => {
-      lapData[participant.carNumber] = {
-        racerId: participant.name,
-        carNumber: participant.carNumber,
+    participants.forEach((p) => {
+      lapData[p.carNumber] = {
+        racerId: p.name,
+        carNumber: p.carNumber,
         currentLap: 0,
         lapTimes: [],
         fastestLap: null,
@@ -32,8 +32,14 @@ class lapTrackingService {
     const carData = lapData[carNumber];
 
     if (carData.lastCrossTime === null) {
+      // First lap: calculate time from race start
+      const raceStart = carData.raceStartTime || timestamp; // raceStartTime should be set when race begins
+      const firstLapTime = timestamp - raceStart;
+
       carData.lastCrossTime = timestamp;
       carData.currentLap = 1;
+      carData.lapTimes.push(firstLapTime);
+      carData.fastestLap = firstLapTime;
     } else {
       const lapTime = timestamp - carData.lastCrossTime;
       carData.lapTimes.push(lapTime);
@@ -42,10 +48,6 @@ class lapTrackingService {
 
       if (carData.fastestLap === null || lapTime < carData.fastestLap) {
         carData.fastestLap = lapTime;
-      }
-
-      if (this.fileStorage) {
-        await this.fileStorage.saveLapData(raceId, lapData);
       }
     }
 

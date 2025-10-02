@@ -1,11 +1,11 @@
 <h1>Lap-line Tracker</h1>
 <%const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
-<%if (!currentRace) {%><h1>No active races. 😔</h1><%}%>
-<div class="div-container"
+<%if (!currentRace) {%><h1 id="no-races-msg">No active races. 😔</h1><%}%>
+<div id="race-info-div" class="div-container"
 <% if (currentRace) { %>
      style="display: inline;"
 <% } else { %>
-     style="display: inline;"
+     style="display: none;"
         <% } %>>
     <div class="dark-div-container">
         <h1>Race Info:</h1>
@@ -44,20 +44,15 @@
         <h1 class="current-mode">😎</h1>
     </div>
 </div>
-<div class="div-container"
+<div id="race-buttons-div" class="div-container"
 <% if (currentRace) { %>
      style="display: inline;"
 <% } else { %>
-     style="display: inline;"
+     style="display: none;"
         <% } %>>
     <div class="dark-div-container">
         <h1>Race Buttons</h1>
         <div class="race-buttons">
-            <button class="button1">#1 </button>
-            <button class="button2">#2</button>
-            <button class="button3">#3</button>
-            <button class="button4">#4</button>
-            <button class="button5">#5</button>
         </div>
     </div>
 </div>

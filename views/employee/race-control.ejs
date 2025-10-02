@@ -71,28 +71,7 @@
 
         <div class="dark-div-container">
             <h1>Current mode:</h1>
-            <h1 class="current-mode"><%
-                    if (runningRace){
-                switch (runningRace.raceStatus) {
-                    case "scheduled":
-                %>⌚<%
-                        break;
-                    case "finished":
-                %>🏁<%
-                        break;
-                    case "safe":
-                %>🟢<%
-                        break;
-                    case "hazard":
-                %>⚠️<%
-                        break;
-                    case "danger":
-                %>🛑<%
-                        break;
-                    default:
-                %>😎<%
-                }} else {%>⌚<%}
-            %></h1>
+            <h1 class="current-mode">😎</h1>
         </div>
     </div>
 
