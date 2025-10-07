@@ -148,6 +148,29 @@ document.addEventListener("DOMContentLoaded", () => {
         raceButtonsDiv.style.display = "none";
     })
 
+    socket.on('race-status-updated', (d) => {
+        currentRace = d;
+        switch (d.raceStatus) {
+            case "scheduled":
+                modeEl.textContent = "⌚";
+                break;
+            case "finished":
+                modeEl.textContent = "🏁";
+                break;
+            case "safe":
+                modeEl.textContent = "🟢";
+                break;
+            case "hazard":
+                modeEl.textContent = "⚠️";
+                break;
+            case "danger":
+                modeEl.textContent = "🛑";
+                break;
+            default:
+                modeEl.textContent = "😎";
+        }
+    })
+
     socket.on("lap-recorded", (lap) => {
         let lapTime;
         if (lap.lapTime === null) {

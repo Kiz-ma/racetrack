@@ -235,45 +235,40 @@ io.on("connection", (socket) => {
         }
     });
 
-        socket.on(`edit-race`, (data) => {
-          try {
+    socket.on("edit-race", (data) => {
+        try {
             const { raceId, updates } = data;
-
             const race = raceStore.getRaceById(raceId);
-            if (!race) throw new Error(`Race not found!`);
+            if (!race) throw new Error("Race not found!");
 
-            if (race.raceStatus != `scheduled`) {
-                throw new Error(`Can only edit scheduled races!`)
+            if (race.raceStatus !== "scheduled") {
+                throw new Error("Can only edit scheduled races!");
             }
 
-            if (updates.raceName) {
-                race.raceName = updates.raceName;
+            if (updates.raceName) race.raceName = updates.raceName;
+            if (updates.startTime) race.startTime = updates.startTime;
+
+            if (updates.participants) {
+                const names = updates.participants.map(p => p.name);
+                const uniqueNames = new Set(names);
+                if (names.length !== uniqueNames.size) {
+                    throw new Error("Each driver name must be different!");
+                }
+
+                race.participants = updates.participants.map((p, index) => ({
+                    name: p.name,
+                    carNumber: index + 1
+                }));
             }
 
-          if (updates.startTime) {
-            race.startTime = updates.startTime;
-          }
+            raceStore.saveToFile();
 
-          if (updates.participants) {
-            const names = updates.participants.map(p => p.names);
-            const uniqueNames = new Set(names);
-            if (names.length !== uniqueNames.size) {
-                throw new Error(`Each driver name must be different!`);
-            }
-
-            race.participants = updates.participants.map((p, index) => ({
-                name: p.name,
-                carNumber: index + 1
-            })); 
-          }
-
-          raceStore.saveToFile();
-
-            io.emit(`edit-participant`, race);
-          } catch (error) {
-            socket.emit(`error`, { message: error.message });
-          }
-        });
+            // Broadcast the updated race
+            io.emit("race-updated", race);
+        } catch (error) {
+            socket.emit("error", { message: error.message });
+        }
+    });
 
     socket.on(`edit-participant`, (data) => {
       try {
