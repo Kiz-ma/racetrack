@@ -257,7 +257,7 @@ io.on("connection", (socket) => {
 
                 race.participants = updates.participants.map((p, index) => ({
                     name: p.name,
-                    carNumber: index + 1
+                    carNumber: p.carNumber
                 }));
             }
 

@@ -240,29 +240,27 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Collect racer selections
-        const participantSelects = document.querySelectorAll("#edit-racer-select-container .racer-select");
         const participants = [];
         const selectedNames = new Set();
-        let hasDuplicate = false;
 
-        participantSelects.forEach((select) => {
-            const name = select.value.trim();
-            // Ignore empty selects
-            if (!name) return;
+        document.querySelectorAll("#edit-racer-select-container .racer-wrapper").forEach(wrapper => {
+            const name = wrapper.querySelector(".racer-select").value.trim();
+            const carNumber = wrapper.querySelector(".car-number-input").value.trim();
+
+            if (!name) return; // skip empty slots
 
             if (selectedNames.has(name)) {
                 alert(`Duplicate racer "${name}" detected. Each racer must be unique.`);
-                hasDuplicate = true;
-            } else {
-                selectedNames.add(name);
-                participants.push({ name });
+                return;
             }
+
+            selectedNames.add(name);
+            participants.push({
+                name,
+                carNumber: carNumber ? parseInt(carNumber) : null
+            });
         });
 
-        if (hasDuplicate) return; // stop early on duplicates
-
-        // Validate participant list
         if (participants.length === 0) {
             alert("You must select at least one racer!");
             return;
@@ -273,20 +271,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Prepare updates
-        const updates = {};
-        if (newName) updates.raceName = newName;
+        const updates = { raceName: newName, participants };
         if (newTime) updates.startTime = newTime;
-        updates.participants = participants;
 
-        // Send to server only if all checks pass
-        socket.emit("edit-race", {
-            raceId,
-            updates
-        });
-
-        // Close modal only after successful emit
-        editModal.style.display = "none";
+        socket.emit("edit-race", { raceId, updates });
     });
 
 

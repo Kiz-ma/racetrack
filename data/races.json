@@ -410,10 +410,14 @@
         {
           "name": "Le Gamer",
           "carNumber": 4
+        },
+        {
+          "name": "Mejiro McQueeeeeen",
+          "carNumber": 5
         }
       ],
       "raceStatus": "scheduled",
-      "startTime": "2025-10-07T15:00",
+      "startTime": "2025-10-07T03:00",
       "startedAt": "2025-10-02T18:20:28.936Z",
       "scheduledAt": "2025-10-02T18:20:31.178Z"
     },
@@ -866,7 +870,23 @@
       "startTime": "2025-10-02T16:01",
       "startedAt": "2025-10-02T21:04:19.713Z",
       "scheduledAt": "2025-10-02T21:04:31.248Z"
+    },
+    {
+      "id": 47,
+      "raceName": "Lol",
+      "participants": [
+        {
+          "name": "Mejiro McQueeeeeen",
+          "carNumber": 7
+        },
+        {
+          "name": "Driver Bravo",
+          "carNumber": 3
+        }
+      ],
+      "raceStatus": "scheduled",
+      "startTime": "2025-10-07T01:00"
     }
   ],
-  "nextId": 47
+  "nextId": 48
 }
