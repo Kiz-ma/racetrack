@@ -125,7 +125,24 @@
             </div>
 
             <label>Racers:</label>
-            <div id="edit-racer-select-container"></div>
+            <div id="edit-racer-select-container">
+                <% for (let i = 0; i < 8; i++) { %>
+                    <div class="racer-wrapper">
+                        <select class="racer-select">
+                            <option value="">-- Choose a racer --</option>
+                            <% if (drivers && drivers.length > 0) { %>
+                                <% drivers.forEach(racer => { %>
+                                    <option><%= racer.name %></option>
+                                <% }) %>
+                            <% } else { %>
+                                <option disabled>No drivers yet. Add some using the form above</option>
+                            <% } %>
+                        </select>
+                        <input type="number" class="car-number-input" min="1" max="99" placeholder="Car #">
+                    </div>
+                <% } %>
+            </div>
+
 
             <div class="create-driver-submit">
                 <button type="submit" class="race-info-button">Save</button>

@@ -157,6 +157,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const allDrivers = window.drivers || [];
 
             race.participants.forEach(p => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "racer-wrapper";
+
                 const select = document.createElement("select");
                 select.className = "racer-select";
 
@@ -173,14 +176,25 @@ document.addEventListener("DOMContentLoaded", () => {
                     select.appendChild(opt);
                 });
 
-                container.appendChild(select);
+                const carInput = document.createElement("input");
+                carInput.type = "number";
+                carInput.className = "car-number-input";
+                carInput.min = "1";
+                carInput.max = "99";
+                carInput.value = p.carNumber || "";
+
+                wrapper.appendChild(select);
+                wrapper.appendChild(carInput);
+                container.appendChild(wrapper);
             });
 
             // If fewer than 8 participants, add blanks for the rest
             for (let i = race.participants.length; i < 8; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "racer-wrapper";
+
                 const select = document.createElement("select");
                 select.className = "racer-select";
-
                 const placeholder = document.createElement("option");
                 placeholder.value = "";
                 placeholder.textContent = "-- Choose a racer --";
@@ -193,7 +207,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     select.appendChild(opt);
                 });
 
-                container.appendChild(select);
+                const carInput = document.createElement("input");
+                carInput.type = "number";
+                carInput.className = "car-number-input";
+                carInput.min = "1";
+                carInput.max = "99";
+                carInput.placeholder = "Car #";
+
+                wrapper.appendChild(select);
+                wrapper.appendChild(carInput);
+                container.appendChild(wrapper);
             }
 
             editModal.style.display = "flex";
