@@ -1,1 +1,11 @@
-<h1>race-countdown</h1>
+<!-- Race Timer -->
+<div class="nr-box nr-timer">
+    <h2>Race Timer</h2>
+    <div class="nr-timer-display" id="race-timer">00:00</div>
+</div>
+<script>
+    const timerEl = document.querySelector('#race-timer');
+    socket.on('timer-update', (d) => {
+        timerEl.innerText = `${String(Math.floor(d.timeRemaining / 60)).padStart(2, '0')}:${String(d.timeRemaining % 60).padStart(2, '0')}`;
+    });
+</script>
