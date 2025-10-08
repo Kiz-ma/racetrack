@@ -94,8 +94,23 @@ app.get('/leader-board', (req, res) => {
         races: raceData.races
     });
 });
-app.get('/next-race', (req, res) => {
-    res.render('public/next-race', { title: 'Next Race' });
+app.get("/next-race", async (req, res) => {
+    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
+    const raceData = JSON.parse(rawRaces);
+
+    // Filter scheduled races only
+    const scheduledRaces = raceData.races.filter(r => r.raceStatus === "scheduled");
+
+    // Sort them by startTime (earliest first)
+    scheduledRaces.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+
+    // Pick the first one (earliest upcoming)
+    const nextRace = scheduledRaces[0] || null;
+
+    res.render("public/next-race", {
+        nextRace,
+        races: raceData.races
+    });
 });
 app.get('/race-countdown', (req, res) => {
     res.render('public/race-countdown', { title: 'Race Countdown' });

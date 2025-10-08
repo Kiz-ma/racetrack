@@ -222,11 +222,12 @@ startRace(id) {
   const race = this.getRaceById(id);
   if (!race) return null;
 
-  if (race.raceStatus != `scheduled`) {
-    throw new Error(`Race must be scheduled to START!`)
+  // Allow only READY races to start
+  if (race.raceStatus !== "ready") {
+    throw new Error(`Only READY races can be started!`);
   }
 
-  race.raceStatus = "safe";
+  race.raceStatus = "safe"; // starts as safe
   race.startedAt = new Date().toISOString();
   saveToFile();
   return race;

@@ -1,49 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Next Race</title>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
 <h1>Next Race</h1>
 
 <div class="next-race-container">
 
-    <!-- upcoming race info -->
+    <!-- Upcoming Race Info -->
     <div class="nr-box nr-upcoming">
         <h2>Upcoming Race</h2>
         <table class="nr-table">
             <thead>
             <tr>
-                <th>Car</th>
-                <th>Driver</th>
-                <th>Lap Times</th>
+                <th>Title</th>
+                <th>Date & Time</th>
+                <th>Status</th>
             </tr>
             </thead>
-            <tbody>
-            <tr>
-                <td>1</td>
-                <td>Racer A</td>
-                <td>--</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Racer B</td>
-                <td>--</td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Racer C</td>
-                <td>--</td>
-            </tr>
-            <tr>
-                <td>4</td>
-                <td>Racer D</td>
-                <td>--</td>
-            </tr>
-            <tr>
-                <td>5</td>
-                <td>Racer E</td>
-                <td>--</td>
-            </tr>
+            <tbody id="race-info-body">
+            <% if (nextRace) { %>
+                <tr>
+                    <td><%= nextRace.raceName %></td>
+                    <td><%= new Date(nextRace.startTime).toLocaleString() %></td>
+                    <td><%= nextRace.status || "scheduled" %></td>
+                </tr>
+            <% } else { %>
+                <tr><td colspan="3">No upcoming race</td></tr>
+            <% } %>
             </tbody>
         </table>
+
+        <h2>Drivers:</h2>
+        <ul id="driver-list">
+            <% if (nextRace && nextRace.participants.length) { %>
+                <% nextRace.participants.forEach(p => { %>
+                    <li><%= p.name %>: Car #<%= p.carNumber %></li>
+                <% }) %>
+            <% } else { %>
+                <li>No drivers assigned yet</li>
+            <% } %>
+        </ul>
+
+        <p id="paddock-message" style="display:none; font-weight:bold; color:red; margin-top:10px;">
+            Race ended. Please proceed to the paddock.
+        </p>
     </div>
 
-    <!-- race instructions -->
+    <!-- Race Instructions -->
     <div class="nr-box nr-instructions">
         <h2>Track & Site Guide</h2>
 
@@ -70,11 +77,17 @@
         </div>
     </div>
 
-
-    <!-- race timer -->
+    <!-- Race Timer -->
     <div class="nr-box nr-timer">
         <h2>Race Timer</h2>
-        <div class="nr-timer-display">00:00</div>
+        <div class="nr-timer-display" id="race-timer">00:00</div>
     </div>
-
 </div>
+
+<script>
+    // Make next race data available globally for nextRace.js
+    window.nextRace = <%- JSON.stringify(nextRace || null) %>;
+</script>
+<script src="/js/nextRace.js"></script>
+</body>
+</html>

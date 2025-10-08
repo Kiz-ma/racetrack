@@ -39,7 +39,7 @@ function cleanupOrphanedRaces() {
   let cleanedCount = 0;
 
   allRaces.forEach((race) => {
-    if (race.raceStatus !== "scheduled" && race.raceStatus !== "finished") {
+    if (race.raceStatus !== "scheduled" && race.raceStatus !== "finished" && race.raceStatus !== "ready") {
       // Check if this race has an active timer
       if (!timerService.isTimerActive(race.id)) {
         console.log(`Cleaning up orphaned race ${race.id} - ${race.raceName}`);
@@ -105,7 +105,7 @@ io.on("connection", (socket) => {
     });
 
     // Send currently running race if any
-    const runningRace = raceStore.getAll().find(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished");
+    const runningRace = raceStore.getAll().find(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished" && r.raceStatus !== "ready");
     if (runningRace) {
         socket.emit("race-started", runningRace);
 
@@ -125,51 +125,34 @@ io.on("connection", (socket) => {
 
     socket.on('start-race', (raceId) => {
         try {
-            // Get the race
             const race = raceStore.getRaceById(raceId);
             if (!race) throw new Error('Race not found!');
 
-            // Check if another race is running
-            const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== 'scheduled' && r.raceStatus !== 'finished');
+            const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== 'scheduled' && r.raceStatus !== 'finished' && r.raceStatus !== "ready");
             if (runningRaces.length > 0) throw new Error('Another race is already running.');
 
-            // Start the race
-            const startedRace = raceStore.startRace(raceId);
+            const startedRace = raceStore.startRace(raceId); // now works
 
-            // Initialize lap tracking for all participants
             lapTracking.initializeRaceLapData(raceId, startedRace.participants);
 
-            // Set raceStartTime for each participant
             startedRace.participants.forEach(p => {
                 const carData = lapTracking.getDriverLapData(raceId, p.carNumber);
                 if (carData) carData.raceStartTime = Date.now();
             });
 
-            // Emit race-started first so frontend can display table
             io.emit('race-started', startedRace);
 
-            // Emit initial leaderboard including all drivers
             const leaderboard = lapTracking.generateLeaderboard(raceId);
             io.emit('leaderboard-update', leaderboard);
 
-            // Start the race timer
             timerService.startRaceTimer(raceId);
-
-            // Emit updated race status
             io.emit('race-status-updated', startedRace);
 
         } catch (error) {
+            console.error(error);
             socket.emit('error', { message: error.message });
         }
-        });
-                socket.on("setting-curret-racestatus", (raceId) => {
-                  try {
-                    const deleted = raceStore.deleteRace(raceId);
-                    io.emit("race-deleted", deleted);
-                  } catch (error) {
-                    socket.emit("error", { message: error.message });
-                  }
-                });
+    });
 
     socket.on("create-race", (raceData) => {
         try {
@@ -188,7 +171,7 @@ io.on("connection", (socket) => {
             socket.emit("error", { message: error.message });
           }
         });
-        
+
     socket.on(`set-race-status`, (data) => {
         try {
             const { raceId, status } = data;
@@ -196,20 +179,44 @@ io.on("connection", (socket) => {
 
             if (!race) throw new Error(`Race not found!`);
 
-            if (status == `running` && race.raceStatus != `scheduled`) {
-                throw new Error(`cCan only start scheduled races!`);
-            }
-            if (status == `finished` && race.raceStatus != `running`) {
-                throw new Error(`Can only finish running races`);
+            // Only one race can be ready
+            if (status === "ready") {
+                const alreadyReady = raceStore.getAll().find(r => r.raceStatus === "ready");
+                if (alreadyReady && alreadyReady.id !== raceId) {
+                    throw new Error(`Another race (${alreadyReady.raceName}) is already READY.`);
+                }
             }
 
-            race.raceStatus = status;
+            // Update race status
+            if (status === "running") {
+                if (race.raceStatus !== "ready") throw new Error("Can only start a READY race!");
+                race.raceStatus = "safe";
+            } else {
+                race.raceStatus = status;
+            }
+
             raceStore.saveToFile();
-            io.emit(`race-status-updated`, race);
+
+            // Emit updated race to all clients
+            io.emit("race-status-updated", race);
+
+            // --- NEW: emit the next upcoming race ---
+            // Get the chronologically next scheduled race
+            let nextRace = raceStore.getNextRace();
+
+            // If the race we just updated is the current "nextRace" AND it's READY/started,
+            // we want to skip it and go to the following scheduled race
+            if (nextRace && nextRace.id === race.id && ["ready", "safe", "hazard", "danger"].includes(race.raceStatus)) {
+                const upcoming = raceStore.getUpcomingRaces().filter(r => r.id !== race.id);
+                nextRace = upcoming.length ? upcoming[0] : null;
+            }
+
+            io.emit("next-race", nextRace);
+
         } catch (error) {
-            socket.emit(`error`, { message: error.message });
+            socket.emit("error", { message: error.message });
         }
-    })
+    });
 
     socket.on('record-lap', async (data) => {
         try {
@@ -235,12 +242,19 @@ io.on("connection", (socket) => {
         }
     });
 
+    socket.on("check-ready-status", (data, callback) => {
+        const allRaces = raceStore.getAll();
+        const readyExists = allRaces.some(r => r.raceStatus === "ready");
+        callback({ readyExists });
+    });
+
     socket.on("edit-race", (data) => {
         try {
             const { raceId, updates } = data;
             const race = raceStore.getRaceById(raceId);
             if (!race) throw new Error("Race not found!");
 
+            console.log(race.raceStatus);
             if (race.raceStatus !== "scheduled") {
                 throw new Error("Can only edit scheduled races!");
             }
@@ -356,7 +370,7 @@ process.on('SIGINT', () => {
     timerService.stopAllTimers();
     
     // Mark all running races as finished
-    const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished");
+    const runningRaces = raceStore.getAll().filter(r => r.raceStatus !== "scheduled" && r.raceStatus !== "finished" && r.raceStatus !== "ready");
     runningRaces.forEach(race => {
         console.log(`Ending race ${race.id} due to shutdown`);
         try {

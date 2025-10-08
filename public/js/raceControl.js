@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Elements
     const timerEl = document.getElementById("time-remaining");
-    const raceList = document.getElementById("race-list")
+    const raceList = document.getElementById("race-list");
     const detailPanel = document.getElementById("race-details");
     const titleEl = document.getElementById("info-title");
     const dateEl = document.getElementById("info-date");
@@ -11,176 +11,154 @@ document.addEventListener("DOMContentLoaded", () => {
     const driverList = document.getElementById("driver-list-body");
     const closeBtn = driverModal.querySelector(".close");
     const modeEl = document.querySelector(".current-mode");
-    const noButtonEl = document.querySelector(".race-state-buttons .no-button");
 
     let currentRace = null;
 
-    document.querySelectorAll(".view-race").forEach(btn => {
-        btn.addEventListener("click", () => {
-            currentRace = JSON.parse(btn.dataset.race);
+    // --- Load a race into the panel ---
+    function loadRace(race) {
+        currentRace = race;
 
-            // Fill race info
-            titleEl.textContent = currentRace.raceName;
-            dateEl.textContent = new Date(currentRace.startTime).toLocaleString();
-            statusEl.textContent = currentRace.raceStatus;
+        titleEl.textContent = race.raceName;
+        dateEl.textContent = new Date(race.startTime).toLocaleString();
+        statusEl.textContent = race.raceStatus;
 
-            // Show panel
-            raceList.style.display = "none";
-            detailPanel.style.display = "block";
+        // Show panel
+        raceList.style.display = "none";
+        detailPanel.style.display = "block";
 
-            if (currentRace){
-                switch (currentRace.raceStatus) {
-                    case "scheduled":
-                        modeEl.innerText = "⌚";
-                        break;
+        // Set mode icon
+        switch (race.raceStatus) {
+            case "scheduled": modeEl.textContent = "⌚"; break;
+            case "ready": modeEl.textContent = "⏱️"; break;
+            case "finished": modeEl.textContent = "🏁"; break;
+            case "safe": modeEl.textContent = "🟢"; break;
+            case "hazard": modeEl.textContent = "⚠️"; break;
+            case "danger": modeEl.textContent = "🛑"; break;
+            default: modeEl.textContent = "😎";
+        }
 
-                    case "finished":
-                        modeEl.innerText = "🏁";
-                        break;
+        setRaceControls();
+    }
 
-                    case "safe":
-                        modeEl.innerText = "🟢";
-                        break;
-
-                    case "hazard":
-                        modeEl.innerText = "⚠️";
-                        break;
-
-                    case "danger":
-                        modeEl.innerText = "🛑";
-                        break;
-
-                    default:
-                        modeEl.innerText = "ts broken bruz 😭";
-                        break;
-                }
-            }
-
-            console.log("Viewing race:", currentRace);
-        });
-    });
-
-    // When the Drivers button is clicked
+    // --- Populate drivers modal ---
     document.querySelector(".race-info-buttons .race-info-button:nth-child(1)")
         .addEventListener("click", () => {
-            // Example driver data — replace with your actual race data
-            const currentDrivers = currentRace.participants;
+            if (!currentRace) return;
 
-            // Clear old list
             driverList.innerHTML = "";
 
-            // Populate driver list
-            currentDrivers.forEach(driver => {
-                const table = document.getElementById("driver-list-body");
+            currentRace.participants.forEach(driver => {
                 const row = document.createElement("tr");
-                const name = document.createElement("td");
-                const number = document.createElement("td");
-
-                name.innerHTML = driver.name;
-                number.innerHTML = driver.carNumber;
-                row.appendChild(name);
-                row.appendChild(number);
-                table.appendChild(row);
+                row.innerHTML = `<td>${driver.name}</td><td>${driver.carNumber}</td>`;
+                driverList.appendChild(row);
             });
 
             driverModal.style.display = "flex";
         });
 
-    function setRaceControls(){
-        const buttonDiv = document.querySelector(".race-state-buttons")
+    // --- Close driver modal ---
+    closeBtn.addEventListener("click", () => { driverModal.style.display = "none"; });
+    driverModal.addEventListener("click", (e) => { if (e.target === driverModal) driverModal.style.display = "none"; });
 
-        try {
-            document.querySelector(".race-info-buttons .race-info-button:nth-child(2)")
-                .addEventListener("click", () => {
-                    console.log("Trying to start race");
-                    socket.emit("start-race", currentRace.id);
-                })
+    // --- Create buttons based on race status ---
+    function setRaceControls() {
+        const buttonDiv = document.querySelector(".race-state-buttons");
+        if (!buttonDiv || !currentRace) return;
 
-            document.querySelector(".race-state-buttons .button-safe")
-                .addEventListener("click", () => {
-                    if (currentRace.raceStatus !== "scheduled" && currentRace.raceStatus !== "finished") {
-                        socket.emit("set-race-status", {raceId: currentRace.id, status: "safe"})
-                        console.log("le safe");
-                    }
-                })
+        buttonDiv.innerHTML = ""; // clear previous buttons
 
-            document.querySelector(".race-state-buttons .button-hazard")
-                .addEventListener("click", () => {
-                    if (currentRace.raceStatus !== "scheduled" && currentRace.raceStatus !== "finished") {
-                        socket.emit("set-race-status", {raceId: currentRace.id, status: "hazard"})
-                        console.log("le hazard");
-                    }
-                })
+        const makeBtn = (text, classes = []) => {
+            const btn = document.createElement("button");
+            btn.textContent = text;
+            btn.classList.add("state", ...classes);
+            return btn;
+        };
 
-            document.querySelector(".race-state-buttons .button-danger")
-                .addEventListener("click", () => {
-                    if (currentRace.raceStatus !== "scheduled" && currentRace.raceStatus !== "finished") {
-                        socket.emit("set-race-status", {raceId: currentRace.id, status: "danger"})
-                        console.log("le danger");
-                    }
-                })
-
-            document.querySelector(".race-state-buttons .button-finish")
-                .addEventListener("click", () => {
-                    if (currentRace.raceStatus !== "scheduled" && currentRace.raceStatus !== "finished") {
-                        socket.emit("set-race-status", { raceId: currentRace.id, status: "finished"})
-                        socket.emit(`end-session`, currentRace.id);
-                        console.log("le finish");
-                    }
-                })
-
-            document.querySelector(".race-state-buttons .button-disqualify")
-                .addEventListener("click", () => {
-                    console.log("le disqualify");
-                })
+        // --- SCHEDULED ---
+        if (currentRace.raceStatus === "scheduled") {
+            const prepareBtn = makeBtn("Prepare", ["button-prepare"]);
+            prepareBtn.addEventListener("click", () => {
+                if (confirm("Set this race to READY? This marks it as safe to start.")) {
+                    socket.emit("set-race-status", { raceId: currentRace.id, status: "ready" });
+                }
+            });
+            buttonDiv.appendChild(prepareBtn);
         }
-        catch (error) {console.log(error)}
+
+        // --- READY ---
+        else if (currentRace.raceStatus === "ready") {
+            const startBtn = makeBtn("Start Race", ["button-start"]);
+            startBtn.addEventListener("click", () => {
+                if (confirm(`Start ${currentRace.raceName}?`)) {
+                    socket.emit("start-race", currentRace.id);
+                    console.log("Starting race: " + currentRace.id);
+                }
+            });
+
+            const cancelBtn = makeBtn("Cancel Ready", ["button-cancel"]);
+            cancelBtn.addEventListener("click", () => {
+                if (confirm("Unset READY and revert this race to SCHEDULED?")) {
+                    socket.emit("set-race-status", { raceId: currentRace.id, status: "scheduled" });
+                    alert(`${currentRace.raceName} is no longer ready.`);
+                }
+            });
+
+            buttonDiv.appendChild(startBtn);
+            buttonDiv.appendChild(cancelBtn);
+        }
+
+        // --- ACTIVE STATES ---
+        else if (["safe", "hazard", "danger"].includes(currentRace.raceStatus)) {
+            const safeBtn = makeBtn("Safe", ["button-safe"]);
+            const hazardBtn = makeBtn("Hazard", ["button-hazard"]);
+            const dangerBtn = makeBtn("Danger", ["button-danger"]);
+            const finishBtn = makeBtn("Finish", ["button-finish"]);
+
+            safeBtn.addEventListener("click", () => { socket.emit("set-race-status", { raceId: currentRace.id, status: "safe" }); });
+            hazardBtn.addEventListener("click", () => { socket.emit("set-race-status", { raceId: currentRace.id, status: "hazard" }); });
+            dangerBtn.addEventListener("click", () => { socket.emit("set-race-status", { raceId: currentRace.id, status: "danger" }); });
+            finishBtn.addEventListener("click", () => {
+                if (confirm("Finish this race?")) {
+                    socket.emit("set-race-status", { raceId: currentRace.id, status: "finished" });
+                    socket.emit("end-session", currentRace.id);
+                }
+            });
+
+            [safeBtn, hazardBtn, dangerBtn, finishBtn].forEach(btn => buttonDiv.appendChild(btn));
+        }
+
+        // --- FINISHED ---
+        else if (currentRace.raceStatus === "finished") {
+            const finishedMsg = document.createElement("div");
+            finishedMsg.textContent = "Race finished.";
+            finishedMsg.classList.add("race-finished-label");
+            buttonDiv.appendChild(finishedMsg);
+        }
     }
 
-    setRaceControls();
+    // --- Bind race list buttons ---
+    document.querySelectorAll(".view-race").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const race = JSON.parse(btn.dataset.race);
+            loadRace(race);
+        });
+    });
+
+    // --- Socket updates ---
+    socket.on('race-status-updated', (updatedRace) => {
+        if (currentRace && updatedRace.id === currentRace.id) {
+            currentRace = updatedRace;
+            loadRace(currentRace); // rebuild buttons dynamically
+        }
+    });
+
+    socket.on('race-started', (d) => { if (currentRace && currentRace.id === d.id) loadRace(d); });
 
     socket.on('timer-update', (d) => {
-        console.log("lol");
         timerEl.innerText = `${String(Math.floor(d.timeRemaining / 60)).padStart(2, '0')}:${String(d.timeRemaining % 60).padStart(2, '0')}`;
     });
 
-    socket.on('race-started', (d) => {
-        noButtonEl.style.display = "none";
-        document.querySelectorAll(".race-state-buttons .state").forEach(btn => {
-            btn.style.display = "inline";
-        })
-        setRaceControls();
-    })
-
-    socket.on('race-status-updated', (d) => {
-        currentRace = d;
-        switch (d.raceStatus) {
-            case "scheduled":
-                modeEl.textContent = "⌚";
-                break;
-            case "finished":
-                modeEl.textContent = "🏁";
-                break;
-            case "safe":
-                modeEl.textContent = "🟢";
-                break;
-            case "hazard":
-                modeEl.textContent = "⚠️";
-                break;
-            case "danger":
-                modeEl.textContent = "🛑";
-                break;
-            default:
-                modeEl.textContent = "😎";
-        }
-    })
-
     socket.on('session-ended', (d) => {
-        noButtonEl.style.display = "inline";
-        document.querySelectorAll(".race-state-buttons .state").forEach(btn => {
-            btn.style.display = "none";
-        })
-
         raceList.style.display = "block";
         detailPanel.style.display = "none";
         timerEl.innerText = "--:--";
@@ -202,57 +180,22 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
+        socket.on("next-race-updated", (race) => {
+            const nextRaceEl = document.getElementById("next-race"); // your element
+            if (!race) {
+                nextRaceEl.textContent = "No upcoming races";
+                return;
+            }
+
+            nextRaceEl.textContent = `${race.raceName} — ${new Date(race.startTime).toLocaleString()}`;
+        });
+
         // Rebind view buttons
         tbody.querySelectorAll(".view-race").forEach(btn => {
             btn.addEventListener("click", () => {
-                currentRace = JSON.parse(btn.dataset.race);
-                titleEl.textContent = currentRace.raceName;
-                dateEl.textContent = new Date(currentRace.startTime).toLocaleString();
-                statusEl.textContent = currentRace.raceStatus;
-
-                raceList.style.display = "none";
-                detailPanel.style.display = "block";
-
-                if (currentRace){
-                    switch (currentRace.raceStatus) {
-                        case "scheduled":
-                            modeEl.innerText = "⌚";
-                            break;
-
-                        case "finished":
-                            modeEl.innerText = "🏁";
-                            break;
-
-                        case "safe":
-                            modeEl.innerText = "🟢";
-                            break;
-
-                        case "hazard":
-                            modeEl.innerText = "⚠️";
-                            break;
-
-                        case "danger":
-                            modeEl.innerText = "🛑";
-                            break;
-
-                        default:
-                            modeEl.innerText = "ts broken bruz 😭";
-                            break;
-                    }
-                }
+                const race = JSON.parse(btn.dataset.race);
+                loadRace(race);
             });
         });
-    });
-
-    // Close modal when X is clicked
-    closeBtn.addEventListener("click", () => {
-        driverModal.style.display = "none";
-    });
-
-    // Close modal when clicking outside content
-    driverModal.addEventListener("click", (e) => {
-        if (e.target === driverModal) {
-            driverModal.style.display = "none";
-        }
     });
 });

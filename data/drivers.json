@@ -33,28 +33,28 @@
     {
       "id": 5,
       "name": "Driver Alpha",
-      "totalRaces": 39,
+      "totalRaces": 41,
       "bestLapTime": 75,
       "createdAt": "2025-10-01T16:15:26.476Z",
-      "lastRaceAt": "2025-10-02T21:44:56.665Z",
+      "lastRaceAt": "2025-10-08T12:33:53.640Z",
       "bestLapRace": 22
     },
     {
       "id": 6,
       "name": "Driver Beta",
-      "totalRaces": 32,
+      "totalRaces": 34,
       "bestLapTime": 1055,
       "createdAt": "2025-10-01T16:15:26.477Z",
-      "lastRaceAt": "2025-10-02T21:42:45.272Z",
+      "lastRaceAt": "2025-10-08T12:33:53.640Z",
       "bestLapRace": 22
     },
     {
       "id": 7,
       "name": "Driver Gamma",
-      "totalRaces": 40,
+      "totalRaces": 42,
       "bestLapTime": 139,
       "createdAt": "2025-10-01T16:15:26.477Z",
-      "lastRaceAt": "2025-10-02T21:44:56.665Z",
+      "lastRaceAt": "2025-10-08T12:33:53.640Z",
       "bestLapRace": 18
     },
     {
@@ -109,27 +109,27 @@
     {
       "id": 14,
       "name": "Racer2",
-      "totalRaces": 1,
+      "totalRaces": 2,
       "bestLapTime": null,
       "createdAt": "2025-10-02T17:59:37.562Z",
-      "lastRaceAt": "2025-10-02T17:59:37.563Z"
+      "lastRaceAt": "2025-10-08T12:32:24.220Z"
     },
     {
       "id": 15,
       "name": "Racer5",
-      "totalRaces": 1,
+      "totalRaces": 2,
       "bestLapTime": null,
       "createdAt": "2025-10-02T17:59:37.563Z",
-      "lastRaceAt": "2025-10-02T17:59:37.563Z"
+      "lastRaceAt": "2025-10-08T12:32:24.220Z"
     },
     {
       "id": 16,
       "name": "Racer3",
-      "totalRaces": 2,
+      "totalRaces": 3,
       "bestLapTime": 65,
       "createdAt": "2025-10-02T20:46:00.361Z",
       "bestLapRace": 39,
-      "lastRaceAt": "2025-10-02T20:54:17.174Z"
+      "lastRaceAt": "2025-10-08T12:32:24.220Z"
     },
     {
       "id": 17,
