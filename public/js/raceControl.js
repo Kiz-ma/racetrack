@@ -1,4 +1,17 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const socket = io();
+
+    // authenticate as race-control
+    socket.emit("authenticate", { interface: "race-control", key: "<your_safety_key>" });
+
+    socket.on("authenticated", (data) => {
+        if (!data.success) alert("Race Control authentication failed!");
+        else console.log("Authenticated as Race Control");
+    });
+
+    socket.on("error", (err) => {
+        console.error("Server error:", err.message);
+    });
 
     // Elements
     const timerEl = document.getElementById("time-remaining");

@@ -123,6 +123,10 @@ io.on("connection", (socket) => {
         }
         });
 
+    socket.on("error", (err) => {
+        console.error("Server error:", err.message);
+    });
+
     socket.on('start-race', (raceId) => {
         try {
             const race = raceStore.getRaceById(raceId);
@@ -176,7 +180,6 @@ io.on("connection", (socket) => {
         try {
             const { raceId, status } = data;
             const race = raceStore.getRaceById(raceId);
-
             if (!race) throw new Error(`Race not found!`);
 
             // Only one race can be ready
@@ -195,17 +198,14 @@ io.on("connection", (socket) => {
                 race.raceStatus = status;
             }
 
+            // Persist change
             raceStore.saveToFile();
 
             // Emit updated race to all clients
             io.emit("race-status-updated", race);
 
-            // --- NEW: emit the next upcoming race ---
-            // Get the chronologically next scheduled race
+            // Emit next race
             let nextRace = raceStore.getNextRace();
-
-            // If the race we just updated is the current "nextRace" AND it's READY/started,
-            // we want to skip it and go to the following scheduled race
             if (nextRace && nextRace.id === race.id && ["ready", "safe", "hazard", "danger"].includes(race.raceStatus)) {
                 const upcoming = raceStore.getUpcomingRaces().filter(r => r.id !== race.id);
                 nextRace = upcoming.length ? upcoming[0] : null;
@@ -254,7 +254,6 @@ io.on("connection", (socket) => {
             const race = raceStore.getRaceById(raceId);
             if (!race) throw new Error("Race not found!");
 
-            console.log(race.raceStatus);
             if (race.raceStatus !== "scheduled") {
                 throw new Error("Can only edit scheduled races!");
             }
@@ -269,15 +268,15 @@ io.on("connection", (socket) => {
                     throw new Error("Each driver name must be different!");
                 }
 
-                race.participants = updates.participants.map((p, index) => ({
+                race.participants = updates.participants.map((p) => ({
                     name: p.name,
                     carNumber: p.carNumber
                 }));
             }
 
+            // Persist change
             raceStore.saveToFile();
 
-            // Broadcast the updated race
             io.emit("race-updated", race);
         } catch (error) {
             socket.emit("error", { message: error.message });

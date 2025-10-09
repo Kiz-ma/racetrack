@@ -15,32 +15,45 @@
                 <th>Action</th>
             </tr>
             <tbody>
-            <% if (!isRaceRunning){%>
-            <% races.forEach(race => { if (race.raceStatus !== "finished"){%>
+            <% if (!isRaceRunning) {
+                const upcomingRaces = races.filter(r => r.raceStatus === "scheduled");
+            %>
+            <% if (upcomingRaces.length === 0) { %>
                 <tr>
-                    <td><%= race.raceName %></td>
-                    <td><%= new Date(race.startTime).toLocaleString() %></td>
-                    <td><%= race.raceStatus %></td>
-                    <td>
-                        <button class="view-race"
-                                data-race='<%- JSON.stringify(race) %>'>
-                            View
-                        </button>
+                    <td colspan="4" style="text-align:center; font-style:italic;">
+                        No upcoming races.
                     </td>
                 </tr>
-            <% }})} else { const runningRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
-                <tr>
-                    <td><%= runningRace.raceName %></td>
-                    <td><%= new Date(runningRace.startTime).toLocaleString() %></td>
-                    <td><%= runningRace.raceStatus %></td>
-                    <td>
-                        <button class="view-race"
-                                data-race='<%- JSON.stringify(runningRace) %>'>
-                            View
-                        </button>
-                    </td>
-                </tr>
-            <%}%>
+            <% } else { %>
+                <% upcomingRaces.forEach(race => { %>
+                    <tr>
+                        <td><%= race.raceName %></td>
+                        <td><%= new Date(race.startTime).toLocaleString() %></td>
+                        <td><%= race.raceStatus %></td>
+                        <td>
+                            <button class="view-race"
+                                    data-race='<%- JSON.stringify(race) %>'>
+                                View
+                            </button>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } %>
+            <% } else {
+                const runningRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished");
+            %>
+            <tr>
+                <td><%= runningRace.raceName %></td>
+                <td><%= new Date(runningRace.startTime).toLocaleString() %></td>
+                <td><%= runningRace.raceStatus %></td>
+                <td>
+                    <button class="view-race"
+                            data-race='<%- JSON.stringify(runningRace) %>'>
+                        View
+                    </button>
+                </td>
+            </tr>
+            <% } %>
             </tbody>
         </table>
     </div>
@@ -109,7 +122,5 @@
         </table>
     </div>
 </div>
-
-
 
 <script src="/js/raceControl.js"></script>

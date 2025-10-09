@@ -22,57 +22,43 @@ app.set("layout", "layouts/main");
 // Include auth routes
 app.use(authRouter);
 
-// Serve static files from public directory
+// Serve static + JSON parsing
 app.use(express.static('public'));
-// Parse incoming JSON requests
 app.use(express.json());
 
-// Set templating engine to use EJS
-app.set('view engine', 'ejs');
-app.use(expressLayouts);
+// Helper to safely read JSON files (handles missing or empty)
+function safeReadJSON(filePath, fallback = { races: [] }) {
+    try {
+        if (!fs.existsSync(filePath)) return fallback;
+        const content = fs.readFileSync(filePath, "utf8");
+        if (!content.trim()) return fallback;
+        return JSON.parse(content);
+    } catch (err) {
+        console.error(`Error reading ${filePath}:`, err);
+        return fallback;
+    }
+}
 
-app.set('layout', 'layouts/main');
-
-// Default landing page
+// Default landing
 app.get('/', (req, res) => {
     res.render('index', { title: 'Home Page' });
 });
 
-
 // Employee interfaces
 app.get('/front-desk', requireAuth("front-desk"), async (req, res) => {
-    function safeReadJSON(filePath, fallback) {
-        try {
-            if (!fs.existsSync(filePath)) {
-                return fallback;
-            }
-            const content = fs.readFileSync(filePath, "utf8");
-            if (!content.trim()) {
-                return fallback;
-            }
-            return JSON.parse(content);
-        } catch (err) {
-            console.error(`Error reading ${filePath}:`, err);
-            return fallback;
-        }
-    }
-
     const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
     const driverData = safeReadJSON(path.join(__dirname, "/data/drivers.json"), { drivers: [] });
 
-    const hiddenStatuses = ["finished", "running", "safe"];
+    const hiddenStatuses = ["finished", "running", "safe", "danger", "hazard", "ready"];
 
-    // filter the races
-    const visibleRaces = raceData.races.filter(race => !hiddenStatuses.includes(race.raceStatus));
+    const visibleRaces = raceData.races.filter(r => !hiddenStatuses.includes(r.raceStatus));
 
     const page = parseInt(req.query.page) || 1;
     const limit = 5;
     const offset = (page - 1) * limit;
-
     const total = visibleRaces.length;
     const totalPages = Math.ceil(total / limit);
 
-    // paginate after filtering
     const paginatedRaces = visibleRaces.slice(offset, offset + limit);
 
     res.render('employee/front-desk', {
@@ -83,19 +69,17 @@ app.get('/front-desk', requireAuth("front-desk"), async (req, res) => {
         drivers: driverData.drivers
     });
 });
-app.get('/race-control', requireAuth("race-control"), (req, res) => {
-    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
-    const raceData = JSON.parse(rawRaces);
 
+app.get('/race-control', requireAuth("race-control"), (req, res) => {
+    const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
     res.render('employee/race-control', {
         title: 'Race Control',
         races: raceData.races
     });
 });
-app.get('/lap-line-tracker', requireAuth("lap-line-tracker"), (req, res) => {
-    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
-    const raceData = JSON.parse(rawRaces);
 
+app.get('/lap-line-tracker', requireAuth("lap-line-tracker"), (req, res) => {
+    const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
     res.render('employee/lap-line-tracker', {
         title: 'Lap-line Tracker',
         races: raceData.races
@@ -104,25 +88,20 @@ app.get('/lap-line-tracker', requireAuth("lap-line-tracker"), (req, res) => {
 
 // Public displays
 app.get('/leader-board', (req, res) => {
-    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
-    const raceData = JSON.parse(rawRaces);
-
+    const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
     res.render('public/leader-board', {
         title: 'Leaderboard',
         races: raceData.races
     });
 });
+
 app.get("/next-race", async (req, res) => {
-    const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
-    const raceData = JSON.parse(rawRaces);
+    const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
 
-    // Filter scheduled races only
-    const scheduledRaces = raceData.races.filter(r => r.raceStatus === "scheduled");
+    const scheduledRaces = raceData.races
+        .filter(r => r.raceStatus === "scheduled")
+        .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
 
-    // Sort them by startTime (earliest first)
-    scheduledRaces.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
-
-    // Pick the first one (earliest upcoming)
     const nextRace = scheduledRaces[0] || null;
 
     res.render("public/next-race", {
@@ -131,13 +110,14 @@ app.get("/next-race", async (req, res) => {
         races: raceData.races
     });
 });
+
 app.get('/race-countdown', (req, res) => {
     res.render('public/race-countdown', { title: 'Race Countdown' });
 });
 
 app.get('/race-flags', (req, res) => {
     const ACTIVE_STATUSES = ["ready", "safe", "hazard", "danger"];
-    const races = require('./services/raceStore').getAll(); // returns all non-finished races
+    const races = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] }).races;
     const currentRace = races.find(r => ACTIVE_STATUSES.includes(r.raceStatus)) || null;
 
     res.render('public/race-flags', {

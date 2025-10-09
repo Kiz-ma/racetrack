@@ -554,11 +554,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:10:27.209Z",
       "scheduledAt": "2025-10-02T20:18:22.763Z",
-      "startedAt": "2025-10-02T20:18:07.578Z",
-      "finishedAt": "2025-10-08T12:38:53.285Z"
+      "startedAt": "2025-10-09T23:26:54.341Z",
+      "finishedAt": "2025-10-09T23:27:06.143Z"
     },
     {
       "id": 27,
@@ -577,11 +577,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:15:09.228Z",
       "scheduledAt": "2025-10-02T20:20:52.561Z",
-      "startedAt": "2025-10-02T20:19:42.512Z",
-      "finishedAt": "2025-10-08T12:40:30.691Z"
+      "startedAt": "2025-10-09T23:28:17.328Z",
+      "finishedAt": "2025-10-09T23:28:22.209Z"
     },
     {
       "id": 28,
@@ -600,11 +600,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:15:21.171Z",
-      "startedAt": "2025-10-02T20:22:38.694Z",
+      "startedAt": "2025-10-09T23:29:36.722Z",
       "scheduledAt": "2025-10-02T20:22:54.945Z",
-      "finishedAt": "2025-10-08T12:43:32.563Z"
+      "finishedAt": "2025-10-09T23:29:43.238Z"
     },
     {
       "id": 29,
@@ -623,11 +623,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:15:26.372Z",
-      "startedAt": "2025-10-02T20:25:28.231Z",
+      "startedAt": "2025-10-09T23:34:13.260Z",
       "scheduledAt": "2025-10-02T20:25:43.254Z",
-      "finishedAt": "2025-10-08T12:44:58.322Z"
+      "finishedAt": "2025-10-09T23:34:19.858Z"
     },
     {
       "id": 30,
@@ -646,10 +646,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:17:05.101Z",
-      "startedAt": "2025-10-08T12:45:07.473Z",
-      "scheduledAt": "2025-10-02T20:26:45.334Z"
+      "startedAt": "2025-10-09T23:35:49.248Z",
+      "scheduledAt": "2025-10-02T20:26:45.334Z",
+      "finishedAt": "2025-10-09T23:35:55.965Z"
     },
     {
       "id": 31,
@@ -668,10 +669,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:21:18.660Z",
-      "startedAt": "2025-10-08T12:46:27.855Z",
-      "scheduledAt": "2025-10-02T20:25:50.894Z"
+      "startedAt": "2025-10-09T23:38:32.393Z",
+      "scheduledAt": "2025-10-02T20:25:50.894Z",
+      "finishedAt": "2025-10-09T23:38:36.613Z"
     },
     {
       "id": 35,
@@ -690,11 +692,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T14:38:40.238Z",
-      "startedAt": "2025-10-02T20:26:55.376Z",
+      "startedAt": "2025-10-09T23:38:55.424Z",
       "scheduledAt": "2025-10-02T20:27:22.302Z",
-      "finishedAt": "2025-10-08T13:48:12.838Z"
+      "finishedAt": "2025-10-09T23:38:57.822Z"
     },
     {
       "id": 37,
@@ -713,11 +715,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T14:38:57.462Z",
-      "startedAt": "2025-10-02T20:27:45.662Z",
+      "startedAt": "2025-10-09T23:40:26.106Z",
       "scheduledAt": "2025-10-02T20:34:53.513Z",
-      "finishedAt": "2025-10-08T14:03:40.045Z"
+      "finishedAt": "2025-10-09T23:40:29.466Z"
     },
     {
       "id": 38,
@@ -780,11 +782,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-23T12:15:00.000Z",
-      "startedAt": "2025-10-02T20:47:36.632Z",
+      "startedAt": "2025-10-09T23:46:40.654Z",
       "scheduledAt": "2025-10-02T20:50:19.124Z",
-      "finishedAt": "2025-10-08T12:32:24.219Z"
+      "finishedAt": "2025-10-09T23:46:45.992Z"
     },
     {
       "id": 41,

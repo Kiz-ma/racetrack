@@ -34,28 +34,28 @@
     {
       "id": 5,
       "name": "Driver Alpha",
-      "totalRaces": 59,
+      "totalRaces": 67,
       "bestLapTime": 75,
       "createdAt": "2025-10-01T16:15:26.476Z",
-      "lastRaceAt": "2025-10-09T19:41:44.634Z",
+      "lastRaceAt": "2025-10-09T23:40:29.467Z",
       "bestLapRace": 22
     },
     {
       "id": 6,
       "name": "Driver Beta",
-      "totalRaces": 49,
+      "totalRaces": 54,
       "bestLapTime": 129,
       "createdAt": "2025-10-01T16:15:26.477Z",
-      "lastRaceAt": "2025-10-09T19:41:44.635Z",
+      "lastRaceAt": "2025-10-09T23:40:29.468Z",
       "bestLapRace": 24
     },
     {
       "id": 7,
       "name": "Driver Gamma",
-      "totalRaces": 61,
+      "totalRaces": 69,
       "bestLapTime": 139,
       "createdAt": "2025-10-01T16:15:26.477Z",
-      "lastRaceAt": "2025-10-09T19:41:44.635Z",
+      "lastRaceAt": "2025-10-09T23:40:29.468Z",
       "bestLapRace": 18
     },
     {
@@ -85,10 +85,10 @@
     {
       "id": 11,
       "name": "Driver Bravo",
-      "totalRaces": 10,
+      "totalRaces": 13,
       "bestLapTime": 145,
       "createdAt": "2025-10-01T17:36:08.787Z",
-      "lastRaceAt": "2025-10-09T18:56:54.629Z",
+      "lastRaceAt": "2025-10-09T23:38:57.824Z",
       "bestLapRace": 18
     },
     {
@@ -110,27 +110,27 @@
     {
       "id": 14,
       "name": "Racer2",
-      "totalRaces": 2,
+      "totalRaces": 3,
       "bestLapTime": null,
       "createdAt": "2025-10-02T17:59:37.562Z",
-      "lastRaceAt": "2025-10-08T12:32:24.220Z"
+      "lastRaceAt": "2025-10-09T23:46:45.993Z"
     },
     {
       "id": 15,
       "name": "Racer5",
-      "totalRaces": 2,
+      "totalRaces": 3,
       "bestLapTime": null,
       "createdAt": "2025-10-02T17:59:37.563Z",
-      "lastRaceAt": "2025-10-08T12:32:24.220Z"
+      "lastRaceAt": "2025-10-09T23:46:45.994Z"
     },
     {
       "id": 16,
       "name": "Racer3",
-      "totalRaces": 3,
+      "totalRaces": 4,
       "bestLapTime": 65,
       "createdAt": "2025-10-02T20:46:00.361Z",
       "bestLapRace": 39,
-      "lastRaceAt": "2025-10-08T12:32:24.220Z"
+      "lastRaceAt": "2025-10-09T23:46:45.994Z"
     },
     {
       "id": 17,
