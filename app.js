@@ -108,6 +108,7 @@ app.get("/next-race", async (req, res) => {
     const nextRace = scheduledRaces[0] || null;
 
     res.render("public/next-race", {
+        title: "Next Race",
         nextRace,
         races: raceData.races
     });
@@ -115,8 +116,17 @@ app.get("/next-race", async (req, res) => {
 app.get('/race-countdown', (req, res) => {
     res.render('public/race-countdown', { title: 'Race Countdown' });
 });
+
 app.get('/race-flags', (req, res) => {
-    res.render('public/race-flags', { title: 'Race Flags' });
+    const ACTIVE_STATUSES = ["ready", "safe", "hazard", "danger"];
+    const races = require('./services/raceStore').getAll(); // returns all non-finished races
+    const currentRace = races.find(r => ACTIVE_STATUSES.includes(r.raceStatus)) || null;
+
+    res.render('public/race-flags', {
+        currentRace,
+        title: 'Race Flags',
+        layout: false
+    });
 });
 
 module.exports = app;
