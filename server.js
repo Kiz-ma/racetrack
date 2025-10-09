@@ -298,46 +298,55 @@ io.on("connection", (socket) => {
       }
     });
 
-socket.on(`end-session`, (raceId) => {
-    try {
-        console.log("Ending session");
+    socket.on(`end-session`, (raceId) => {
+        try {
+            console.log("Ending session 1");
+            timerService.stopRaceTimer(raceId);
 
-        timerService.stopRaceTimer(raceId);
-        
+            console.log("Ending session 2");
+            let race;
+            try {
+                race = raceStore.finishRace(raceId);
+                console.log("Race finished successfully");
+            } catch (err) {
+                console.error("Error finishing race:", err);
+                race = raceStore.getRaceById(raceId);
+                race.raceStatus = "finished";
+            }
 
-        const race = raceStore.finishRace(raceId);
-        
-        // Update driver statistics using the driver store file
-        if (race && race.participants) {
-            const driverStore = require('./services/driverStore');
-            race.participants.forEach(participant => {
-                const lapData = lapTracking.getDriverLapData(raceId, participant.carNumber);
-                driverStore.updateDriverStats(participant.name, {
-                    raceId: raceId,
-                    fastestLap: lapData ? lapData.fastestLap : null
+            // Reset timers to zero for all clients
+            io.emit("timer-update", { timeRemaining: 0, totalTime: 0 });
+
+            // Update driver stats
+            if (race && race.participants) {
+                const driverStore = require('./services/driverStore');
+                race.participants.forEach(participant => {
+                    const lapData = lapTracking.getDriverLapData(raceId, participant.carNumber);
+                    driverStore.updateDriverStats(participant.name, {
+                        raceId,
+                        fastestLap: lapData ? lapData.fastestLap : null
+                    });
                 });
+            }
+
+            const nextRace = raceStore.getNextRace();
+            timerService.clearRaceTimer(raceId);
+
+            const updatedRaces = raceStore.getAll();
+
+            io.emit(`session-ended`, {
+                endedRace: race,
+                nextRace,
+                proceedToPaddock: !!nextRace,
+                raceList: updatedRaces
             });
+
+            console.log("Session ended cleanly");
+        } catch (error) {
+            console.error("Error in end-session:", error);
+            socket.emit(`error`, { message: error.message });
         }
-        
-        // Get next race
-        const nextRace = raceStore.getNextRace();
-        
-        // Clear timer data
-        timerService.clearRaceTimer(raceId);
-
-        const updatedRaces = raceStore.getAll();
-
-        // Emit session ended
-        io.emit(`session-ended`, {
-            endedRace: race,
-            nextRace: nextRace,
-            proceedToPaddock: !!nextRace,
-            raceList: updatedRaces
-        });
-    } catch (error) {
-        socket.emit(`error`, { message: error.message });
-    }
-});
+    });
 
     socket.on("create-driver", (driverData) => {
         try {

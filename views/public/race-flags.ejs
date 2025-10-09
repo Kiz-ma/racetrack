@@ -1,1 +1,115 @@
-<h1>race-flags</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="/images/icons/favicon-128.png" type="image/png">
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        window.socket = io();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Flag Display</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+        }
+
+        #flagDisplay {
+            width: 100%;
+            height: 100%;
+            transition: background 0.3s ease;
+        }
+
+        #fullscreenBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 18px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        #fullscreenBtn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<div id="flagDisplay"></div>
+<button id="fullscreenBtn">⛶ Fullscreen</button>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const flagDisplay = document.getElementById("flagDisplay");
+    const fsBtn = document.getElementById("fullscreenBtn");
+    let currentRace = <%- JSON.stringify(currentRace) %>;
+
+    function updateFlag(status) {
+        console.log(status);
+        switch(status) {
+            case "scheduled":
+                flagDisplay.style.background = "black"; break;
+            case "ready":
+                flagDisplay.style.background = "darkgreen"; break;
+            case "safe":
+                flagDisplay.style.background = "SpringGreen"; break;
+            case "hazard":
+                flagDisplay.style.background = "yellow"; break;
+            case "danger":
+                flagDisplay.style.background = "red"; break;
+            case "finished":
+                flagDisplay.style.background =
+                    `repeating-conic-gradient(black 0deg 90deg, white 90deg 180deg)`;
+                flagDisplay.style.backgroundSize = "80px 80px";
+                break;
+            default:
+                flagDisplay.style.background = "black";
+        }
+    }
+
+    // Initialize display: only active races
+    if (currentRace) {
+        updateFlag(currentRace.raceStatus);
+    } else {
+        updateFlag(null);
+    }
+
+    // Fullscreen button
+    fsBtn.addEventListener("click", () => {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    });
+    document.addEventListener("fullscreenchange", () => {
+        fsBtn.classList.toggle("hidden", !!document.fullscreenElement);
+    });
+
+    // Socket updates
+    const socket = io();
+    socket.on("race-status-updated", (updatedRace) => {
+        const ACTIVE_STATUSES = ["safe", "hazard", "danger", "ready"];
+
+        // Update only if this race is active or just finished
+        if (ACTIVE_STATUSES.includes(updatedRace.raceStatus)) {
+            currentRace = updatedRace;
+            updateFlag(updatedRace.raceStatus);
+        } else if (updatedRace.raceStatus === "finished" && currentRace && currentRace.id === updatedRace.id) {
+            updateFlag("finished");
+            currentRace = null;
+        } else if (updatedRace.raceStatus === "scheduled" && currentRace && currentRace.id === updatedRace.id) {
+            updateFlag("scheduled");
+            currentRace = null;
+        }
+    });
+</script>
+</body>
+</html>

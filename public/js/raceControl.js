@@ -11,11 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const driverList = document.getElementById("driver-list-body");
     const closeBtn = driverModal.querySelector(".close");
     const modeEl = document.querySelector(".current-mode");
+    const buttonContainer = document.querySelector(".button-container");
+    const finishedMsg = document.getElementById("race-finished-label");
 
     let currentRace = null;
 
     // --- Load a race into the panel ---
     function loadRace(race) {
+        finishedMsg.innerHTML = "";
         currentRace = race;
 
         titleEl.textContent = race.raceName;
@@ -114,13 +117,21 @@ document.addEventListener("DOMContentLoaded", () => {
             const dangerBtn = makeBtn("Danger", ["button-danger"]);
             const finishBtn = makeBtn("Finish", ["button-finish"]);
 
-            safeBtn.addEventListener("click", () => { socket.emit("set-race-status", { raceId: currentRace.id, status: "safe" }); });
-            hazardBtn.addEventListener("click", () => { socket.emit("set-race-status", { raceId: currentRace.id, status: "hazard" }); });
-            dangerBtn.addEventListener("click", () => { socket.emit("set-race-status", { raceId: currentRace.id, status: "danger" }); });
+            safeBtn.addEventListener("click", () =>
+                socket.emit("set-race-status", { raceId: currentRace.id, status: "safe" })
+            );
+            hazardBtn.addEventListener("click", () =>
+                socket.emit("set-race-status", { raceId: currentRace.id, status: "hazard" })
+            );
+            dangerBtn.addEventListener("click", () =>
+                socket.emit("set-race-status", { raceId: currentRace.id, status: "danger" })
+            );
+
             finishBtn.addEventListener("click", () => {
-                if (confirm("Finish this race?")) {
-                    socket.emit("set-race-status", { raceId: currentRace.id, status: "finished" });
-                    socket.emit("end-session", currentRace.id);
+                if (confirm("Finish this race visually (not final)?")) {
+                    // Just change the *local* UI to show finished
+                    currentRace.raceStatus = "finished";
+                    loadRace(currentRace); // reload the UI with the new 'finished' look
                 }
             });
 
@@ -129,10 +140,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // --- FINISHED ---
         else if (currentRace.raceStatus === "finished") {
-            const finishedMsg = document.createElement("div");
-            finishedMsg.textContent = "Race finished.";
-            finishedMsg.classList.add("race-finished-label");
-            buttonDiv.appendChild(finishedMsg);
+            finishedMsg.textContent = "Race finished (not yet ended).";
+
+            const endSessionBtn = document.createElement("button");
+            endSessionBtn.textContent = "End Race Session";
+            endSessionBtn.classList.add("button-finish");
+            endSessionBtn.classList.add("state");
+
+            endSessionBtn.addEventListener("click", () => {
+                if (confirm("End this race session for real?")) {
+                    socket.emit("set-race-status", { raceId: currentRace.id, status: "finished" });
+                    socket.emit("end-session", currentRace.id);
+                }
+            });
+
+            buttonContainer.appendChild(finishedMsg);
+            buttonDiv.appendChild(endSessionBtn);
         }
     }
 
@@ -159,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     socket.on('session-ended', (d) => {
+        console.log("Ending Session");
         raceList.style.display = "block";
         detailPanel.style.display = "none";
         timerEl.innerText = "--:--";

@@ -233,20 +233,21 @@ startRace(id) {
   return race;
 },
 
-finishRace(id) {
+  finishRace(id) {
+    const race = this.getRaceById(id);
+    if (!race) return null;
 
-  const race = this.getRaceById(id);
-  if (!race) return null;
+    // Allow finishing for all active states (safe/hazard/danger)
+    const inactiveStatuses = ["scheduled", "ready"];
+    if (inactiveStatuses.includes(race.raceStatus)) {
+      throw new Error(`Race must be active (safe/hazard/danger) to finish!`);
+    }
 
-  if (race.raceStatus === "scheduled" || race.raceStatus === "finished") {
-    throw new Error(`Race must be RUNNING to finish!`);
-  }
-
-  race.raceStatus = `finished`;
-  race.finishedAt = new Date().toISOString();
-  saveToFile();
-  return race;
-},
+    race.raceStatus = "finished";
+    race.finishedAt = new Date().toISOString();
+    saveToFile();
+    return race;
+  },
 
 clearFinishedRace() {
   const before = races.length;
