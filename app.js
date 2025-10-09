@@ -1,8 +1,26 @@
 const path = require("path");
 const fs = require("fs");
-const express = require('express');
-const expressLayouts = require('express-ejs-layouts');
+const express = require("express");
+const session = require("express-session");
+const expressLayouts = require("express-ejs-layouts");
+const { router: authRouter, requireAuth } = require("./authRoutes");
+
 const app = express();
+
+// Sessions
+app.use(session({
+    secret: "your_secret_here",
+    resave: false,
+    saveUninitialized: true
+}));
+
+// EJS setup
+app.set("view engine", "ejs");
+app.use(expressLayouts);
+app.set("layout", "layouts/main");
+
+// Include auth routes
+app.use(authRouter);
 
 // Serve static files from public directory
 app.use(express.static('public'));
@@ -22,7 +40,7 @@ app.get('/', (req, res) => {
 
 
 // Employee interfaces
-app.get('/front-desk', async (req, res) => {
+app.get('/front-desk', requireAuth("front-desk"), async (req, res) => {
     function safeReadJSON(filePath, fallback) {
         try {
             if (!fs.existsSync(filePath)) {
@@ -65,7 +83,7 @@ app.get('/front-desk', async (req, res) => {
         drivers: driverData.drivers
     });
 });
-app.get('/race-control', (req, res) => {
+app.get('/race-control', requireAuth("race-control"), (req, res) => {
     const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
     const raceData = JSON.parse(rawRaces);
 
@@ -74,7 +92,7 @@ app.get('/race-control', (req, res) => {
         races: raceData.races
     });
 });
-app.get('/lap-line-tracker', (req, res) => {
+app.get('/lap-line-tracker', requireAuth("lap-line-tracker"), (req, res) => {
     const rawRaces = fs.readFileSync(path.join(__dirname, "/data/races.json"), "utf8");
     const raceData = JSON.parse(rawRaces);
 
