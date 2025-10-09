@@ -55,6 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     currentModeEl.innerText = "⌚";
                     break;
 
+                case "ready":
+                    currentModeEl.innerText = "⏱️";
+                    break;
+
                 case "finished":
                     currentModeEl.innerText = "🏁";
                     break;

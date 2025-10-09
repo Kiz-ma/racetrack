@@ -508,11 +508,11 @@
           "carNumber": 3
         }
       ],
-      "raceStatus": "scheduled",
+      "raceStatus": "finished",
       "startTime": "2025-09-17T11:09:57.259Z",
-      "startedAt": "2025-10-02T18:20:52.132Z",
+      "startedAt": "2025-10-09T19:33:41.722Z",
       "scheduledAt": "2025-10-02T18:28:58.505Z",
-      "finishedAt": "2025-10-08T12:37:35.973Z"
+      "finishedAt": "2025-10-09T19:34:12.674Z"
     },
     {
       "id": 25,

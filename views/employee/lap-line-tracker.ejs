@@ -1,5 +1,5 @@
 <h1>Lap-line Tracker</h1>
-<%const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished")%>
+<%const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished" && race.raceStatus !== "ready")%>
 <h1 id="no-races-msg"<%if (!currentRace) {%>style="display: inline"<%} else {%>style="display: inline"<%}%>>No active races. 😔</h1>
 <div id="race-info-div" class="div-container"
 <% if (currentRace) { %>
