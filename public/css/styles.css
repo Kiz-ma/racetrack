@@ -102,25 +102,42 @@ h4{
 
 
 }
-.RaceControl-table {
+.CurrentlyRunning-table{
     border-collapse: separate;
     border-spacing: 0.4em;
     margin: 1px 1px;
     font-size: 0.9em;
-    min-width: 0;
-    width: 100%;
     text-align: center;
     background-color: rgba(255, 255, 255, 0.02);
-    border-radius: 10px;
+    border-radius: 12px;
+    padding: 1rem;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    table-layout: fixed;
+
+
+
 }
-.RaceControl-table td, .RaceControl-table th {
+.CurrentlyRunning-table th,
+.CurrentlyRunning-table td {
     padding: 12px 15px;
     border-radius: 10px;
     background-color: rgba(0, 0, 0, 0.15);
     font-size: 1.1rem;
     word-wrap: break-word;
     overflow-wrap: break-word;
-    max-width: 200px
+    text-align: center;
+    vertical-align: middle;
+
+
+
+}
+
+.CurrentlyRunning-table thead tr {
+    background-color: #8100EF;
+    color: white;
+    text-align: center;
 }
 
 
@@ -236,8 +253,10 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
     margin: 0 auto 1rem auto;
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     display: flex;
-    overflow: hidden;
+    overflow-x: hidden;
     flex-direction: column;
+    flex-wrap: wrap;
+
 
 
 }
@@ -339,6 +358,7 @@ select:hover, input[type=text]:hover, input[type=datetime-local]:hover {
     table-layout: fixed;
     flex: 1;
     margin-bottom: auto;
+
 
 }
 
@@ -481,21 +501,14 @@ input[type=datetime-local]:focus {
     box-shadow: 0 6px 20px rgba(0,0,0,0.4);
 }
 
-.button1 {
-    background-color: #3498db;
-}
-.button2 {
-    background-color: #e67e22;
-}
-.button3 {
-    background-color: #2ecc71;
-}
-.button4 {
-    background-color: #9b59b6;
-}
-.button5 {
-    background-color: #e74c3c;
-}
+.button1 {background-color: #3498db;}
+.button2 {background-color: #e67e22;}
+.button3 {background-color: #2ecc71;}
+.button4 {background-color: #9b59b6;}
+.button5 {background-color: #e74c3c;}
+.button6 {background-color: #fff207;}
+.button7 {background-color: #8e8e8e;}
+.button8 {background-color: #161616;}
 
 .site-header,
 .site-footer {
@@ -508,17 +521,24 @@ input[type=datetime-local]:focus {
     position: relative;
     z-index: 100
 }
+#race-info-table.div-container {
+    width: 100%;
+    max-width: none;
+}
 
 .leader-board th,
 .leader-board td {
     font-size: 25px;
     text-align: center;
     padding: 1rem;
+    width: auto;
+
+
 }
 
 .car-num {
     font-weight: bold;
-    color: #000000;
+    color: #f9f9f9;
     border-radius: 6px;
     width: 3rem;
 }
@@ -528,6 +548,9 @@ input[type=datetime-local]:focus {
 .car-num.num3 { background-color: #2ecc71; }
 .car-num.num4 { background-color: #9b59b6; }
 .car-num.num5 { background-color: #e74c3c; }
+.car-num.num6 { background-color: #fff207; }
+.car-num.num7 { background-color: #8e8e8e; }
+.car-num.num8 { background-color: #161616; }
 
 
 
@@ -541,61 +564,63 @@ input[type=datetime-local]:focus {
 .race-control-page .race-state-buttons .state {
     flex: 1 1 150px;
     padding: 3rem;
-    font-size: 1.5rem;
-    color: #030000;
+    font-size: 2.5rem;
     border-radius: 12px;
     cursor: pointer;
     transition: transform 0.2s;
+    width: 250px;
+    height: 250px;
+    border-width: 3px;
+
 }
 
 .race-control-page .race-state-buttons .state:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
 
 
 }
+.race-state-buttons .button-prepare, .race-state-buttons .button-start, .race-state-buttons .button-cancel {
+    background-color: rgba(129, 0, 239, 0.8);
+    color: #fff;
+    border: 6px solid #8100EF;
+    font-size: 2rem;
+    width: 200px;
+    height: 120px;
+    background: transparent;
+}
 
-.race-control-page .button-safe      { background-color: rgba(40,167,69,0.8); color:#000; }
-.race-control-page .button-hazard    { background-color: rgba(240,165,0,0.8); color:#000; }
+.race-control-page .button-safe      { background-color: rgba(40,167,69,0.8); color:#fff; }
+.race-control-page .button-hazard    { background-color: rgba(240,165,0,0.8); color:#fff; }
 .race-control-page .button-danger    { background-color: rgba(192,57,43,0.8); color:#fff; }
-.race-control-page .button-finish    { background-color: rgba(158,155,160,0.8); color:#000;}
+.race-control-page .button-finish    { background-color: rgba(158,155,160,0.8); color:#fff;}
 .race-control-page .button-disqualify{ background-color: rgba(0, 0, 0, 0.85); color:#fff; }
 
 .race-info-buttons {
     display: flex;
     gap: 0.5rem;
     margin-top: 0.5rem;
+
 }
 .race-info-button, .view-race {
     font-family: Arial, sans-serif;
     font-size: 1rem;
     padding: 0.5rem 1rem;
     border-radius: 16px;
-    border: 6px solid #8100EF ;
+    border: 4px solid #8100EF ;
     background: rgba(0,0,0,0.15);
     color: #c4c2c2;
     cursor: pointer;
     transition: all 0.2s;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
+    margin-top: 0.5rem;
+}
+.race-info-button:hover{
+    transform: scale(1.03);
 }
 .view-race {
     width: 100%;
 }
-
-.race-info-button:hover, .view-race:hover {
-    color: #fff;
-    transform: scale(1.05);
-
-}
-
-.race-control-page .race-state-buttons .state {
-    width: 250px;
-    height: 190px;
-    padding: 0;
-    border: 0.5px solid #cbcbcb;
-    color: #ffffff !important;
-}
-
 
 .next-race-container {
     display: flex;
@@ -614,10 +639,13 @@ input[type=datetime-local]:focus {
     border: 2px solid #8100EF;
     border-radius: 12px;
     padding: 1rem;
-    flex: 1 1 300px;
+    flex: 0 1 auto;
     color: #c4c2c2;
     box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    overflow: hidden;
+    overflow: visible;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    min-width: min-content;
+    width: auto;
 }
 
 
@@ -632,19 +660,30 @@ input[type=datetime-local]:focus {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0.4em;
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 0 auto 1rem auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    table-layout: auto;
 }
 
 .nr-table th,
 .nr-table td {
-    padding: 10px;
+    padding: 12px 15px;
     background-color: rgba(0,0,0,0.15);
     border-radius: 8px;
     text-align: center;
+    vertical-align: middle;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 
-.nr-timer-display {
-    font-size: 42rem;
+.nr-timer-display, .nr-countdown-display {
+    font-size: 15rem;
     text-align: center;
     font-weight: bold;
     text-wrap: balance;
@@ -655,6 +694,9 @@ input[type=datetime-local]:focus {
     background-color: rgba(255,255,255,0.03);
     box-shadow: 0 0 10px rgba(129,0,239,0.3);
     height: fit-content;
+}
+.nr-countdown-display{
+    font-size: 43rem;
 }
 
 
@@ -807,7 +849,6 @@ input[type=datetime-local]:focus {
     border-radius: 20px;
     padding: 2.5rem;
     margin: 2rem auto;
-
     box-shadow: 0 15px 40px rgba(129, 0, 239, 0.3);
     backdrop-filter: blur(10px);
 }
@@ -943,7 +984,6 @@ input[type=datetime-local]:focus {
     justify-content: center;
     z-index: 999;
     overflow: hidden;
-    animation: fadeIn 0.3s ease-out;
 }
 
 .modal-content {
@@ -969,7 +1009,7 @@ input[type=datetime-local]:focus {
     border-bottom: 2px solid #8100EF;
     padding-bottom: 0.5rem;
 }
-    
+
 .modal-content .close {
     position: absolute;
     top: 16px;
@@ -999,12 +1039,12 @@ input[type=datetime-local]:focus {
 }
 
 
-.modal-content .styled-table {
-    width: 100%;
+.modal-content .styled-table, .CurrentlyRunning-table {
     table-layout: fixed;
     border-spacing: 0.5em;
     background: transparent;
 }
+
 
 .modal-content .styled-table th {
     background: linear-gradient(135deg, #8100EF, #6a00cc);
@@ -1043,21 +1083,42 @@ input[type=datetime-local]:focus {
 
 #driver-list {
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.5rem;
-    margin-top: 1rem;
+    padding-left: 0;
 }
 
 #driver-list li {
-    background: rgba(255,255,255,0.05);
-    padding: 0.75rem 1rem;
-    border-radius: 8px;
-    border-left: 4px solid #8100EF;
-    transition: all 0.2s ease;
+    position: relative;
+    padding-left: 1.2em;
+}
+
+#driver-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0.1em;
+    color: #8100EF;
 }
 
 
+
+.dashboard-box .driver-listStyle {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+
+}
+
+.dashboard-box .driver-listStyle li {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.8rem 0.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #8100EF;
+    text-align: start;
+    display: flex;
+    align-items: center;
+    height: 60px;
+
+}
 
 
 

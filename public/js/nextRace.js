@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (diff === 0) {
                 clearInterval(countdownInterval);
-                timerDisplay.textContent = "0 seconds";
+                timerDisplay.textContent = "0 sec";
                 countdownInterval = null;
                 return;
             }
@@ -58,9 +58,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const parts = [];
             if (days > 0) parts.push(`${days} day${days !== 1 ? "s" : ""}`);
-            if (hours > 0) parts.push(`${hours} hour${hours !== 1 ? "s" : ""}`);
-            if (minutes > 0) parts.push(`${minutes} minute${minutes !== 1 ? "s" : ""}`);
-            if (seconds > 0) parts.push(`${seconds} second${seconds !== 1 ? "s" : ""}`);
+            if (hours > 0) parts.push(`${hours} h${hours !== 1 ? "s" : ""}`);
+            if (minutes > 0) parts.push(`${minutes} min${minutes !== 1 ? "s" : ""}`);
+            if (seconds > 0) parts.push(`${seconds} secs${seconds !== 1 ? "s" : ""}`);
 
             timerDisplay.textContent = parts.join(" ");
         }, 1000);
