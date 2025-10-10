@@ -1122,7 +1122,74 @@ input[type=datetime-local]:focus {
 
 
 
+form[method="POST"] {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 2px solid #8100EF;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
 
+form[method="POST"] h2 {
+    color: #8100EF;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+form[method="POST"] input[type="password"] {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(129, 0, 239, 0.3);
+    border-radius: 8px;
+    color: #c4c2c2;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+form[method="POST"] input[type="password"]:focus {
+    outline: none;
+    border-color: #6a00cc;
+    box-shadow: 0 0 0 3px rgba(129, 0, 239, 0.2);
+}
+
+form[method="POST"] input[type="password"]::placeholder {
+    color: #888;
+}
+
+form[method="POST"] button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    background:  #6a00cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+form[method="POST"] button[type="submit"]:hover {
+    transform: scale(1.02);
+}
+
+form[method="POST"] .error {
+    color: #ff6b6b;
+    text-align: center;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 107, 107, 0.3);
+}
 
 
 
