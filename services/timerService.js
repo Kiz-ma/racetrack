@@ -1,3 +1,5 @@
+const raceStore = require("../services/raceStore");
+
 class timerService {
   constructor(socketService) {
     this.timers = new Map();
@@ -11,33 +13,53 @@ class timerService {
 
     const countdown = setInterval(() => {
         timeLeft--;
-        
+
         // Broadcast INSIDE the interval
         this.socketService.broadcast('timer-update', {
             raceId: raceId,
             timeRemaining: timeLeft
         });
-        
+
         console.log(`Race ${raceId}: ${timeLeft} seconds left`);
 
-        if (timeLeft <= 0) {
-            clearInterval(countdown);
-            this.timers.delete(raceId);
-            
-            this.socketService.broadcast("timer-expired", {
-                raceId: raceId,
-                message: "Race time has expired"
-            });
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        this.timers.delete(raceId);
 
-            this.socketService.broadcast("flag-changed", {
-                flag: "finish"
-            });
+        console.log(`Race ${raceId} timer expired — ending race session...`);
+
+        try {
+          // Finish the race in raceStore
+          const endedRace = raceStore.finishRace(raceId);
+
+          // Broadcast full race object so clients can update UI
+          this.socketService.broadcast("race-status-updated", endedRace);
+
+          // Also broadcast timer-expired for countdown UI
+          this.socketService.broadcast("timer-expired", {
+            raceId,
+            message: "Race time has expired",
+          });
+
+          // Determine next race if any
+          const nextRace = raceStore.getNextRace();
+
+          // Broadcast session-ended
+          this.socketService.broadcast("session-ended", {
+            endedRace,
+            nextRace,
+            proceedToPaddock: !!nextRace,
+          });
+
+          console.log(`Race ${raceId} ended. Proceed to paddock.`);
+        } catch (err) {
+          console.error(`Failed to finish race ${raceId}:`, err.message);
         }
+      }
     }, 1000);
 
     this.timers.set(raceId, countdown);
-}
-
+  }
 
   stopRaceTimer(raceId) {
     const timer = this.timers.get(raceId);

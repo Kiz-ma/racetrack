@@ -1,0 +1,8 @@
+<form method="POST" action="/auth/<%= page %>">
+    <h2>Access Required: <%= page %></h2>
+    <input type="password" name="key" placeholder="Enter access key" required />
+    <button type="submit">Submit</button>
+    <% if (error) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
+</form>

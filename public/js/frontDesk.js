@@ -1,5 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
     const socket = window.socket;
+    window.socket = window.socket || io({
+        transports: ["websocket", "polling"],
+        reconnection: true,
+        reconnectionDelay: 1000,
+    });
     if (!socket) {
         console.error("Socket not initialized!");
         return;
