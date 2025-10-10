@@ -6,6 +6,8 @@ const express = require("express");
 // Load .env file
 dotenv.config();
 
+console.log("NODE_ENV = ", process.env.NODE_ENV);
+
 // checks for envoirement variables
 if (!process.env.receptionist_key || !process.env.observer_key || !process.env.safety_key) {
     console.error('Missing environment variables!');
