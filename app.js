@@ -41,7 +41,19 @@ function safeReadJSON(filePath, fallback = { races: [] }) {
 
 // Default landing
 app.get('/', (req, res) => {
-    res.render('index', { title: 'Home Page' });
+    const raceData = safeReadJSON(path.join(__dirname, "/data/races.json"), { races: [] });
+
+    const upcomingRaces = raceData.races
+        .filter(r => r.raceStatus === "scheduled")
+        .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+
+    const nextRace = upcomingRaces[0] || null;
+
+    res.render('index', {
+        title: 'Home Page',
+        nextRace,
+        upcomingRaces
+    });
 });
 
 // Employee interfaces

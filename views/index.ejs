@@ -1,53 +1,57 @@
+<% function getRandomInt(max){
+    return Math.floor(Math.random() * max);
+}
+const cityList = ["Shanghai", "Monaco", "Miami", "Bahrain", "Jeddah", "Las Vegas", "Baku", "Melbourne", "Austin", "Montreal"]%>
+
 <main class="frontpage">
     <section class="front-grid">
 
-        <div class="hero">
-            <img src="/images/sample_cars/img_1.jpg" alt="featured race" class="hero-img">
-            <div class="hero-overlay">
-                <h1>Next race:</h1>
-                <p>LOCATION: $(LOCATION)</p>
+        <!-- NEXT RACE -->
+        <% if (nextRace) { %>
+            <div class="hero">
+                <img src="/images/sample_cars/img_1.jpg" alt="featured race" class="hero-img">
+                <div class="hero-overlay">
+                    <h1>Next Race:</h1>
+                    <p><strong><%= nextRace.raceName %></strong></p>
+                    <p>Location: <%= cityList[getRandomInt(10)] || "TBD" %></p>
+                    <p><%= new Date(nextRace.startTime).toLocaleString() %></p>
+                </div>
             </div>
-        </div>
+        <% } else { %>
+            <div class="hero">
+                <img src="/images/sample_cars/img_1.jpg" alt="featured race" class="hero-img">
+                <div class="hero-overlay">
+                    <h1>No Upcoming Race</h1>
+                </div>
+            </div>
+        <% } %>
 
+        <!-- UPCOMING RACES -->
         <aside class="side-thumbs">
-            <div class="thumb">
-                <img src="/images/sample_cars/img_2.jpg" alt="Upcoming Race">
-                <div class="thumb-overlay">
-                    <h3>Upcoming Race</h3>
-                    <p>LOCATION: $(LOCATION)</p>
+            <% if (upcomingRaces && upcomingRaces.length > 0) { %>
+                <% upcomingRaces.slice(0, 5).forEach((race, i) => { %>
+                    <div class="thumb">
+                        <img src="/images/sample_cars/img_<%= i + 2 %>.jpg" alt="Upcoming Race">
+                        <div class="thumb-overlay">
+                            <h3><%= race.raceName %></h3>
+<!--                            Random locations for now as a placeholder-->
+                            <p>Location: <%= cityList[getRandomInt(10)] || "TBD" %></p>
+                            <p><%= new Date(race.startTime).toLocaleString() %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="thumb">
+                    <div class="thumb-overlay">
+                        <h3>No more scheduled races</h3>
+                    </div>
                 </div>
-            </div>
-            <div class="thumb">
-                <img src="/images/sample_cars/img_3.jpg" alt="Upcoming Race">
-                <div class="thumb-overlay">
-                    <h3>Upcoming Race</h3>
-                    <p>LOCATION: $(LOCATION)</p>
-                </div>
-            </div>
-            <div class="thumb">
-                <img src="/images/sample_cars/img_4.jpg" alt="Upcoming Race">
-                <div class="thumb-overlay">
-                    <h3>Upcoming Race</h3>
-                    <p>LOCATION: $(LOCATION)</p>
-                </div>
-            </div>
-            <div class="thumb">
-                <img src="/images/sample_cars/img_5.jpg" alt="Upcoming Race">
-                <div class="thumb-overlay">
-                    <h3>Upcoming Race</h3>
-                    <p>LOCATION: $(LOCATION)</p>
-                </div>
-            </div>
-            <div class="thumb">
-                <img src="/images/sample_cars/img_6.jpg" alt="Upcoming Race">
-                <div class="thumb-overlay">
-                    <h3>Upcoming Race</h3>
-                    <p>LOCATION: $(LOCATION)</p>
-                </div>
-            </div>
+            <% } %>
         </aside>
 
     </section>
+
+    <!-- HALL OF FAME -->
     <section class="hall-of-fame">
         <h2>Hall Of Fame</h2>
         <div class="hof-columns">
@@ -59,7 +63,6 @@
                             1. Max Verstappen – 0:58.23
                         </a>
                     </li>
-
                     <li>2. Fernando Alonso – 0:59.11</li>
                     <li>3. Kai Drift – 0:59.44</li>
                 </ol>
@@ -74,5 +77,4 @@
             </div>
         </div>
     </section>
-
 </main>
