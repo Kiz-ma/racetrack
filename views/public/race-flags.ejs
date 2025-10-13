@@ -110,6 +110,11 @@
             currentRace = null;
         }
     });
+
+    socket.on("session-ended", (session) => {
+        updateFlag("finished");
+        currentRace = null;
+    })
 </script>
 </body>
 </html>
