@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const noRacesDiv = document.getElementById("race-info-div");
     const tbody = document.querySelector(".leader-board tbody");
     const timerEl = document.getElementById("race-timer");
+    const currentModeEl = document.querySelector(".current-mode");
+    const currentRace = window.currentRace;
 
     let leaderboardData = [];
 
@@ -21,8 +23,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderLeaderboard(drivers) {
         console.log("Rendering leaderboard", drivers);
         drivers.sort((a, b) => {
-            if (a.bestLap != null && b.bestLap != null) {
-                return a.bestLap - b.bestLap;
+            if (a.currentLap != null && b.currentLap != null) {
+                return b.currentLap - a.currentLap;
             }
             return 0; // keep original order if no laps yet
         });
@@ -31,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         drivers.forEach((driver, index) => {
             const row = document.createElement("tr");
             row.innerHTML = `
-                <td class="car-num num${index + 1}">#${driver.carNumber}</td>
+                <td class="car-num num${driver.carNumber%8}">#${driver.carNumber}</td>
                 <td>${driver.name}</td>
                 <td>${driver.currentLap || 0}</td>
                 <td>${formatLap(driver.lastLap)}</td>
@@ -40,6 +42,43 @@ document.addEventListener("DOMContentLoaded", () => {
             tbody.appendChild(row);
         });
     }
+
+    function setRaceInfo() {
+        console.log("currentRace: " + currentRace);
+        if (currentRace){
+            switch (currentRace.raceStatus) {
+                case "scheduled":
+                    currentModeEl.innerText = "⌚";
+                    break;
+
+                case "ready":
+                    currentModeEl.innerText = "⏱️";
+                    break;
+
+                case "finished":
+                    currentModeEl.innerText = "🏁";
+                    break;
+
+                case "safe":
+                    currentModeEl.innerText = "🟢";
+                    break;
+
+                case "hazard":
+                    currentModeEl.innerText = "⚠️";
+                    break;
+
+                case "danger":
+                    currentModeEl.innerText = "🛑";
+                    break;
+
+                default:
+                    currentModeEl.innerText = "ts broken bruz 😭";
+                    break;
+            }
+        }
+    }
+
+    setRaceInfo();
 
     // Socket Events
     socket.on("race-started", race => {
@@ -59,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         console.log(leaderboardData);
 
+        setRaceInfo();
         renderLeaderboard(leaderboardData);
     });
 
@@ -71,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bestLap: d.bestLap
         }));
 
+        setRaceInfo();
         renderLeaderboard(leaderboardData);
     });
 
@@ -79,6 +120,28 @@ document.addEventListener("DOMContentLoaded", () => {
             timerEl.innerText =
                 `${String(Math.floor(d.timeRemaining / 60)).padStart(2, "0")}:` +
                 `${String(d.timeRemaining % 60).padStart(2, "0")}`;
+        }
+    });
+
+    socket.on('race-status-updated', (d) => {
+        switch (d.raceStatus) {
+            case "scheduled":
+                currentModeEl.textContent = "⌚";
+                break;
+            case "finished":
+                currentModeEl.textContent = "🏁";
+                break;
+            case "safe":
+                currentModeEl.textContent = "🟢";
+                break;
+            case "hazard":
+                currentModeEl.textContent = "⚠️";
+                break;
+            case "danger":
+                currentModeEl.textContent = "🛑";
+                break;
+            default:
+                currentModeEl.textContent = "😎";
         }
     });
 
@@ -103,6 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bestLap: null
         }));
 
+        setRaceInfo();
         renderLeaderboard(leaderboardData);
     }
 });

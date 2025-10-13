@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         currentRace.participants.forEach(driver => {
             const driverButton = document.createElement("button");
-            driverButton.classList.add(`button${driver.carNumber}`);
+            driverButton.classList.add(`button${driver.carNumber%8}`);
             driverButton.innerText = `#${driver.carNumber}`;
 
             driverButton.addEventListener("click", () => {
@@ -156,22 +156,22 @@ document.addEventListener("DOMContentLoaded", () => {
         currentRace = d;
         switch (d.raceStatus) {
             case "scheduled":
-                modeEl.textContent = "⌚";
+                currentModeEl.textContent = "⌚";
                 break;
             case "finished":
-                modeEl.textContent = "🏁";
+                currentModeEl.textContent = "🏁";
                 break;
             case "safe":
-                modeEl.textContent = "🟢";
+                currentModeEl.textContent = "🟢";
                 break;
             case "hazard":
-                modeEl.textContent = "⚠️";
+                currentModeEl.textContent = "⚠️";
                 break;
             case "danger":
-                modeEl.textContent = "🛑";
+                currentModeEl.textContent = "🛑";
                 break;
             default:
-                modeEl.textContent = "😎";
+                currentModeEl.textContent = "😎";
         }
     })
 

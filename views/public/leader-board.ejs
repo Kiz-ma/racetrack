@@ -1,6 +1,6 @@
 <div class="div-container">
     <div class="dark-div-container">
-        <% const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished") %>
+        <% const currentRace = races.find(race => race.raceStatus !== "scheduled" && race.raceStatus !== "finished" && race.raceStatus !== "ready") %>
         <div id="race-info-div" class="div-container" style="display: <%= currentRace ? 'none' : 'inline' %>">
             <h1 id="no-races-msg">No active races. 😔</h1>
         </div>
@@ -27,5 +27,22 @@
     </div>
 </div>
 
-<script src="/socket.io/socket.io.js"></script>
+<div class="div-container">
+    <div class="dark-div-container"
+    <% if (currentRace) { %> style="display: inline;"<% } else { %> style="display: none;"<% } %>>
+        <h1>Time remaining:</h1>
+        <h1 class="time-remaining" id="race-timer">--:--</h1>
+    </div>
+
+    <div class="dark-div-container"
+    <% if (currentRace) { %> style="display: inline;" <% } else { %> style="display: none;" <% } %>>
+        <h1>Current mode:</h1>
+        <h1 class="current-mode"></h1>
+    </div>
+
+</div>
+
+<script>
+    window.currentRace = <%- JSON.stringify(currentRace || null) %>;
+</script>
 <script src="/js/leaderBoard.js"></script>
