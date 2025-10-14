@@ -553,10 +553,9 @@ input[type=datetime-local]:focus {
 .car-num.num8 { background-color: #161616; }
 
 
-
 .race-control-page .race-state-buttons {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     gap: 1rem;
 }
@@ -618,6 +617,55 @@ input[type=datetime-local]:focus {
 .race-info-button:hover{
     transform: scale(1.03);
 }
+
+/* Base layout for desktop/laptop */
+.race-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    justify-items: center;
+}
+
+/* Tablet portrait */
+@media (min-width: 600px) and (max-width: 1024px) and (orientation: portrait) {
+    .race-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .race-buttons button {
+        padding: 4rem;
+        font-size: 2rem;
+    }
+}
+
+/* Tablet landscape */
+@media (min-width: 600px) and (max-width: 1024px) and (orientation: landscape) {
+    .race-buttons {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .race-buttons button {
+        padding: 3rem;
+        font-size: 1.8rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 599px) {
+    .race-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .race-buttons button {
+        padding: 2.5rem;
+        font-size: 1.5rem;
+    }
+}
+
+
 .view-race {
     width: 100%;
 }
